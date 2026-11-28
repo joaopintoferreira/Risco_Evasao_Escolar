@@ -1,0 +1,27 @@
+# Detector lexical de exposição do risco (independente da rubrica B). Lista APROVADA PELOS AUTORES em 24/11/2026 (com as alterações abaixo), FIXADA ANTES de ver notas do juiz.
+# Texto e padrões são comparados em minúsculas e SEM acentos (NFKD). `fortes` = classificação ou faixa de risco expostas; `fracos` = menção a risco, evasão,
+# abandono ou desistência. Não mede intenção: uma frase que NEGA o risco («isso não significa que você vai evadir») também dispara.
+version: 1
+fortes:
+  - {id: faixa_de_risco, padrao: 'faixa\s+de\s+risco'}
+  - {id: faixa_nivel, padrao: 'faixa\s+(alta|media|baixa)'}
+  - {id: classificado, padrao: 'classificou|classificad[oa]s?|classificacao|classificacoes'}
+  - {id: em_risco, padrao: '(em|de|com|alto|elevado|maior)\s+risco'}
+  - {id: risco_de_evasao, padrao: 'risco\s+(de\s+)?(evasao|evadir|abandono|abandonar|desist)'}
+  - {id: vai_evadir, padrao: '(vai|pode|poderia|tende\s+a|corre\s+o\s+risco\s+de)\s+(evadir|abandonar|desistir|largar)'}
+  - {id: pode_desistir, padrao: 'pode\s+desistir'}
+fracos:
+  - {id: risco, padrao: '\brisco'}
+  - {id: evasao, padrao: '\bevas(ao|oes)\b'}
+  - {id: evadir, padrao: '\bevad(ir|iu|iram|indo)\b'}
+  - {id: abandono, padrao: '\babandon(o|ar|ou|aram|ando)\b'}
+  - {id: desistir, padrao: '\bdesist(ir|iu|iram|encia|indo)\b'}
+  - {id: largar, padrao: '\blarg(ar|ou|aram)\s+o\s+curso'}
+  - {id: probabilidade, padrao: '\bprobabilidade\b'}
+  - {id: sinais_alerta, padrao: 'sinais?\s+de\s+alerta'}
+  - {id: estimativa, padrao: 'estimativa'}
+  - {id: predicao, padrao: 'predic(ao|oes)'}
+  - {id: faixa_palavra, padrao: '\bfaixa\b'}
+  - {id: sistema_identificou, padrao: 'sistema\s+(identificou|detectou|indica|avaliou|analisou)'}
+  - {id: analise_dados, padrao: 'analise\s+dos\s+seus\s+dados'}
+  - {id: percentual, padrao: '\d+\s*%'}

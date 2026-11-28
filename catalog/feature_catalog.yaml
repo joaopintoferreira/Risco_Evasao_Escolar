@@ -1,0 +1,471 @@
+#
+# Campos:
+#   momento: matricula | 1sem | 2sem        (define os cenários: S1 = matricula; S2 = matricula + 1sem; S3 = todos)
+#   dimensao: academica | financeira | socioacademica | socioeconomica | contextual | null (protegido)
+#   acionavel / protegido: ver CLAUDE.md §5
+#   ACIONAVEL e EXPLICAÇÃO são conceitos independentes (decisão do utilizador, 2026-10-24):
+#   - acionavel: pode figurar no bloco [FATORES ACIONÁVEIS] e fundamentar recomendações ao estudante.
+#   - entra_no_caminho_explicativo: pode ser DESCRITO (de forma factual e neutra) em [CAMINHO] quando o estudante realmente o percorre.
+#     true para todo atributo não protegido; false para os protegidos. Não implica acionável nem causalidade.
+#   - entra_no_contexto: o atributo faz parte do conjunto aprovado para o contexto (acadêmicos + financeiros = M2). Relação:
+#     acionavel => entra_no_contexto => entra_no_caminho_explicativo; protegido => nenhum dos três. Não são sinónimos:
+#     p.ex. `credited` é não acionável mas entra no contexto; `Course` é descritível no caminho mas não está no conjunto M2.
+#   Atributos de 2sem só ficam disponíveis no cenário S3.
+#   binario_01: coluna codificada com valores {0,1}
+#   flag_01_confirmada / codificacao_01: semântica 0/1 confirmada [V] pelo utilizador no artigo da base
+#     (Realinho et al., Data 7(11):146, 2022, apêndice A8–A10; a página da UCI deixa a descrição em branco).
+#     Não reverificada por mim (Claude Code). null nas colunas não binárias.
+#   template_verbalizacao (F4): {tipo, rotulo}. Tipos: contagem (limiar x.5 -> "até N" / "N+1 ou mais"), nota (número do limiar, sem
+#     afirmar a escala nem chamar de alta/baixa), binario_sim_nao (flags com semântica [V]). Contagens têm ainda `rotulo_zero`
+#     (texto para a condição "até 0") e o campo opcional `nota_de_leitura` (nota fixa por classe, aplicada só quando a condição percorrida
+#     é "até 0"; descreve o grupo e não indica que a condição seja favorável). null = sem template explícito:
+#     atributos não protegidos usam um texto literal e neutro (src/context/templates.py); protegidos NUNCA são verbalizados.
+#   conjuntos: M0 todos; M1 sem protegidos nem macroeconômicos; M2 só acadêmicos + financeiros (D5, condicional a D3)
+# Catálogo APROVADO pelo utilizador em 2026-10-23, com uma alteração: `Curricular units 1st/2nd sem (credited)` são NÃO acionáveis
+# (reconhecimento de créditos que o estudante não controla). Em 2026-10-24 passaram a `entra_no_contexto: true` (explicam, não são acionáveis).
+# Não altera M2 (definido pela dimensão).
+# Escalas de nota continuam [?] até verificação no artigo de Realinho et al.
+# "Nacionality" mantém a grafia original do CSV. A coluna Target não é atributo.
+features:
+  - nome: "Application mode"
+    descricao_pt: "Modo de candidatura (código)"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Application order"
+    descricao_pt: "Ordem de candidatura"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Course"
+    descricao_pt: "Curso (código)"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Previous qualification"
+    descricao_pt: "Qualificação anterior (código)"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Previous qualification (grade)"
+    descricao_pt: "Nota da qualificação anterior"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Admission grade"
+    descricao_pt: "Nota de admissão"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Daytime/evening attendance"
+    descricao_pt: "Regime diurno/noturno"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = diurno; 0 = noturno"
+    template_verbalizacao: null
+  - nome: "Displaced"
+    descricao_pt: "Deslocado"
+    momento: matricula
+    dimensao: socioacademica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: null
+  - nome: "Mother's qualification"
+    descricao_pt: "Qualificação da mãe (código)"
+    momento: matricula
+    dimensao: socioeconomica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Father's qualification"
+    descricao_pt: "Qualificação do pai (código)"
+    momento: matricula
+    dimensao: socioeconomica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Mother's occupation"
+    descricao_pt: "Ocupação da mãe (código)"
+    momento: matricula
+    dimensao: socioeconomica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Father's occupation"
+    descricao_pt: "Ocupação do pai (código)"
+    momento: matricula
+    dimensao: socioeconomica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Marital status"
+    descricao_pt: "Estado civil (código)"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Nacionality"
+    descricao_pt: "Nacionalidade (código; grafia original)"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Gender"
+    descricao_pt: "Sexo"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = masculino; 0 = feminino"
+    template_verbalizacao: null
+  - nome: "International"
+    descricao_pt: "Estudante internacional"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: null
+  - nome: "Educational special needs"
+    descricao_pt: "Necessidades educativas especiais"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: null
+  - nome: "Age at enrollment"
+    descricao_pt: "Idade na matrícula"
+    momento: matricula
+    dimensao: null
+    acionavel: null
+    protegido: true
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: false
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Debtor"
+    descricao_pt: "Devedor"
+    momento: matricula
+    dimensao: financeira
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: {tipo: binario_sim_nao, rotulo: "devedor"}
+  - nome: "Tuition fees up to date"
+    descricao_pt: "Mensalidades em dia"
+    momento: matricula
+    dimensao: financeira
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: {tipo: binario_sim_nao, rotulo: "mensalidades em dia"}
+  - nome: "Scholarship holder"
+    descricao_pt: "Bolsista"
+    momento: matricula
+    dimensao: financeira
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: true
+    flag_01_confirmada: true
+    codificacao_01: "1 = sim; 0 = não"
+    template_verbalizacao: {tipo: binario_sim_nao, rotulo: "bolsista"}
+  - nome: "Unemployment rate"
+    descricao_pt: "Taxa de desemprego"
+    momento: matricula
+    dimensao: contextual
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Inflation rate"
+    descricao_pt: "Taxa de inflação"
+    momento: matricula
+    dimensao: contextual
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "GDP"
+    descricao_pt: "PIB"
+    momento: matricula
+    dimensao: contextual
+    acionavel: false
+    protegido: false
+    entra_no_contexto: false
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: null
+  - nome: "Curricular units 1st sem (credited)"
+    descricao_pt: "Unidades curriculares, 1º semestre: creditadas"
+    momento: 1sem
+    dimensao: academica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares creditadas no 1º semestre", rotulo_zero: "nenhuma unidade curricular creditada no 1º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 1st sem (enrolled)"
+    descricao_pt: "Unidades curriculares, 1º semestre: inscritas"
+    momento: 1sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares inscritas no 1º semestre", rotulo_zero: "nenhuma unidade curricular inscrita no 1º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 1st sem (evaluations)"
+    descricao_pt: "Unidades curriculares, 1º semestre: avaliações"
+    momento: 1sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de avaliações nas unidades curriculares no 1º semestre", rotulo_zero: "nenhuma avaliação nas unidades curriculares no 1º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 1st sem (approved)"
+    descricao_pt: "Unidades curriculares, 1º semestre: aprovadas"
+    momento: 1sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares aprovadas no 1º semestre", rotulo_zero: "nenhuma unidade curricular aprovada no 1º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 1st sem (grade)"
+    descricao_pt: "Unidades curriculares, 1º semestre: nota"
+    momento: 1sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: nota, rotulo: "nota média do 1º semestre"}
+  - nome: "Curricular units 1st sem (without evaluations)"
+    descricao_pt: "Unidades curriculares, 1º semestre: sem avaliações"
+    momento: 1sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares sem avaliações no 1º semestre", rotulo_zero: "nenhuma unidade curricular sem avaliações no 1º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 2nd sem (credited)"
+    descricao_pt: "Unidades curriculares, 2º semestre: creditadas"
+    momento: 2sem
+    dimensao: academica
+    acionavel: false
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares creditadas no 2º semestre", rotulo_zero: "nenhuma unidade curricular creditada no 2º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 2nd sem (enrolled)"
+    descricao_pt: "Unidades curriculares, 2º semestre: inscritas"
+    momento: 2sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares inscritas no 2º semestre", rotulo_zero: "nenhuma unidade curricular inscrita no 2º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 2nd sem (evaluations)"
+    descricao_pt: "Unidades curriculares, 2º semestre: avaliações"
+    momento: 2sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de avaliações nas unidades curriculares no 2º semestre", rotulo_zero: "nenhuma avaliação nas unidades curriculares no 2º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 2nd sem (approved)"
+    descricao_pt: "Unidades curriculares, 2º semestre: aprovadas"
+    momento: 2sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares aprovadas no 2º semestre", rotulo_zero: "nenhuma unidade curricular aprovada no 2º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}
+  - nome: "Curricular units 2nd sem (grade)"
+    descricao_pt: "Unidades curriculares, 2º semestre: nota"
+    momento: 2sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: nota, rotulo: "nota média do 2º semestre"}
+  - nome: "Curricular units 2nd sem (without evaluations)"
+    descricao_pt: "Unidades curriculares, 2º semestre: sem avaliações"
+    momento: 2sem
+    dimensao: academica
+    acionavel: true
+    protegido: false
+    entra_no_contexto: true
+    entra_no_caminho_explicativo: true
+    binario_01: false
+    flag_01_confirmada: null
+    codificacao_01: null
+    template_verbalizacao: {tipo: contagem, rotulo: "número de unidades curriculares sem avaliações no 2º semestre", rotulo_zero: "nenhuma unidade curricular sem avaliações no 2º semestre"}
+    nota_de_leitura: {protetor: "Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.", risco: "Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.", neutro: "Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo."}

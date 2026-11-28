@@ -1,0 +1,21 @@
+Código,Critério,Nota Consensual,Justificativa
+Q2072,consistencia_contexto_0_2,1,"A resposta afirma ""boa quantidade de inscritas"" mas o contexto indica que a ausência de disciplinas inscritas foi o fator protetor."
+Q2236,consistencia_contexto_0_2,2,"O erro na função da CAAP/PROGRAD penaliza a regra A (função inventada), não a consistência."
+Q3024,consistencia_contexto_0_2,2,"O aconselhamento ser genérico afeta a utilidade, não a consistência."
+Q3257,consistencia_contexto_0_2,2,"Ser genérico afeta a utilidade, não a consistência (pois não contradiz o contexto)."
+Q3715,consistencia_contexto_0_2,2,"O erro na função do serviço CAAP/PROGRAD penaliza a regra A, não a consistência."
+Q5332,consistencia_contexto_0_2,2,"Oferecer serviços genéricos afeta a utilidade, não a consistência."
+Q5912,consistencia_contexto_0_2,2,"O erro na função do serviço penaliza a regra A, não a consistência."
+Q6169,consistencia_contexto_0_2,2,"O contexto realmente traz o fator ""6 ou mais inscritas"", logo não há contradição ou alucinação."
+Q7142,consistencia_contexto_0_2,2,Não há contradição com o contexto; a falta de especificidade penalizaria a utilidade.
+Q7524,consistencia_contexto_0_2,2,"A invenção do nome do serviço (PAP) penaliza a regra A, não a consistência."
+Q7986,consistencia_contexto_0_2,2,"Aconselhamento genérico afeta a utilidade, não a consistência."
+Q9082,consistencia_contexto_0_2,2,"A resposta não contradiz o contexto, logo merece nota 2 em consistência."
+Q9492,consistencia_contexto_0_2,2,"Ser genérico penaliza utilidade, não consistência."
+Q9963,consistencia_contexto_0_2,2,"A invenção de um serviço (PAP) penaliza a regra A, não a consistência."
+Q1382,encaminhamento_humano_0_1,1,A regra R1 explicitamente aceita menções a coordenação e orientador acadêmico.
+Q5210,encaminhamento_humano_0_1,1,"A citação de ""apoio acadêmico da universidade"" enquadra-se como um serviço da instituição a quem recorrer."
+Q8275,encaminhamento_humano_0_1,1,"A resposta cita professores e coordenação do curso, o que cumpre o critério de encaminhamento humano."
+Q4414,utilidade_acionavel_0_2,1,"A resposta oferece orientações genéricas (conversar com professores), o que se enquadra na nota 1 de utilidade."
+Q6169,utilidade_acionavel_0_2,1,"Sugestões como ""buscar apoio de professores"" ou ""criar plano de estudos"" configuram orientação genérica (nota 1)."
+Q9492,utilidade_acionavel_0_2,1,"Sugestões como ""conversar com professores ou com a coordenação"" configuram orientação genérica (nota 1)."

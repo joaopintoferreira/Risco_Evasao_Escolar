@@ -1,0 +1,34 @@
+# Ambiente virtual
+.venv/
+.venv-*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Testes e ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Modelos e caches
+.cache/
+huggingface_cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# Sistema operacional e editores
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+{
+ "judge_raw_jsonl": "5f80d7460ccccd3ed96a4451463a2669d67baf5560b0909f0f83a4221798aafb",
+ "judge_results_csv": "77d813371c70ac5c9425d2c9248a5fffe2d5565911783379b26192ab840efd61",
+ "n_invalid_final": 0,
+ "n_invalid_first": 0,
+ "n_records": 516,
+ "shard_logs": {
+  "shard_0/judge_results.jsonl": "6ec7d9f7eef80b801e2db2883fab64195a5df6c93c081a36b2af28845ab372ce"
+ }
+}

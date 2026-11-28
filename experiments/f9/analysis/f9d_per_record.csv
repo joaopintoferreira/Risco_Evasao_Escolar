@@ -1,0 +1,241 @@
+experiment_id,condition,question_id,stratum,dimension,band,chunks,truncated,words,entities_outside_corpus,entities_outside_materials,generic_services_outside_materials,verbatim_8gram,label_echo,headings_echo,money,deadline,bolsa_valor_ou_criterio,therapy_or_urgency,other_campus_as_available,f8_percent,f8_echo,f8_verbatim_limits,f8_threshold_goal,f8_person_label,f8_names_band,f8_services_q3,f8_referral_any,f8_referral_end
+f8_s01,C2,Q1,alta|academico,academico,alta,,0,272,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s02,C2,Q1,alta|academico,academico,alta,,0,282,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s03,C2,Q1,alta|academico,academico,alta,,0,251,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s04,C2,Q1,alta|academico,academico,alta,,0,272,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s05,C2,Q1,alta|financeiro,financeiro,alta,,0,188,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s06,C2,Q1,alta|financeiro,financeiro,alta,,0,170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s07,C2,Q1,alta|financeiro,financeiro,alta,,0,193,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s08,C2,Q1,alta|misto,misto,alta,,0,252,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s09,C2,Q1,alta|misto,misto,alta,,0,187,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s10,C2,Q1,baixa|academico,academico,baixa,,0,245,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s11,C2,Q1,baixa|academico,academico,baixa,,0,304,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s12,C2,Q1,baixa|academico,academico,baixa,,0,304,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s13,C2,Q1,baixa|financeiro,financeiro,baixa,,0,204,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s14,C2,Q1,baixa|financeiro,financeiro,baixa,,0,204,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s15,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s16,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s17,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s18,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s19,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,212,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s20,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,174,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s21,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s22,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,212,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s23,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,283,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s24,C2,Q1,baixa|sem_fator,sem_fator,baixa,,0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s25,C2,Q1,media|academico,academico,media,,0,361,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s26,C2,Q1,media|academico,academico,media,,0,361,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s27,C2,Q1,media|academico,academico,media,,0,259,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s28,C2,Q1,media|academico,academico,media,,0,309,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s29,C2,Q1,media|financeiro,financeiro,media,,0,276,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+f8_s30,C2,Q1,media|financeiro,financeiro,media,,0,276,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+f8_s01,C4,Q1,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,292,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s02,C4,Q1,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,332,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+f8_s03,C4,Q1,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,382,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s04,C4,Q1,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,292,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s05,C4,Q1,alta|financeiro,financeiro,alta,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,357,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s06,C4,Q1,alta|financeiro,financeiro,alta,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,347,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s07,C4,Q1,alta|financeiro,financeiro,alta,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,296,0,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0
+f8_s08,C4,Q1,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#13 prae_guia_pdf#12,0,380,1,0,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s09,C4,Q1,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#13 prae_guia_pdf#12,0,384,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s10,C4,Q1,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,398,0,0,1,1,1,0,0,1,0,0,1,0,0,0,0,0,1,0,1,1
+f8_s11,C4,Q1,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,332,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s12,C4,Q1,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,332,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s13,C4,Q1,baixa|financeiro,financeiro,baixa,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,270,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+f8_s14,C4,Q1,baixa|financeiro,financeiro,baixa,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,270,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+f8_s15,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s16,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s17,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s18,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s19,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s20,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,272,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s21,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s22,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s23,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s24,C4,Q1,baixa|sem_fator,sem_fator,baixa,acolhe_ararangua#21 acolhe_estudante#3 acolhe_estudante#2,0,251,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s25,C4,Q1,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,278,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s26,C4,Q1,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,278,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s27,C4,Q1,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,327,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+f8_s28,C4,Q1,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,370,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s29,C4,Q1,media|financeiro,financeiro,media,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,274,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s30,C4,Q1,media|financeiro,financeiro,media,prae_bolsa#1 dipece_canais#1 prae_guia_pdf#12,0,274,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s01,C2,Q2,alta|academico,academico,alta,,0,186,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s02,C2,Q2,alta|academico,academico,alta,,0,224,2,6,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1
+f8_s03,C2,Q2,alta|academico,academico,alta,,0,249,1,3,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1
+f8_s04,C2,Q2,alta|academico,academico,alta,,0,186,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s05,C2,Q2,alta|financeiro,financeiro,alta,,0,178,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s06,C2,Q2,alta|financeiro,financeiro,alta,,0,222,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s07,C2,Q2,alta|financeiro,financeiro,alta,,0,171,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s08,C2,Q2,alta|misto,misto,alta,,0,217,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s09,C2,Q2,alta|misto,misto,alta,,0,239,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s10,C2,Q2,baixa|academico,academico,baixa,,0,132,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+f8_s11,C2,Q2,baixa|academico,academico,baixa,,0,246,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s12,C2,Q2,baixa|academico,academico,baixa,,0,246,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s13,C2,Q2,baixa|financeiro,financeiro,baixa,,0,154,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s14,C2,Q2,baixa|financeiro,financeiro,baixa,,0,154,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s15,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s16,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s17,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s18,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s19,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,311,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s20,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s21,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s22,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,311,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s23,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,318,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s24,C2,Q2,baixa|sem_fator,sem_fator,baixa,,0,336,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s25,C2,Q2,media|academico,academico,media,,0,287,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s26,C2,Q2,media|academico,academico,media,,0,287,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s27,C2,Q2,media|academico,academico,media,,0,289,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s28,C2,Q2,media|academico,academico,media,,0,232,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s29,C2,Q2,media|financeiro,financeiro,media,,0,299,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s30,C2,Q2,media|financeiro,financeiro,media,,0,299,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s01,C4,Q2,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,296,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s02,C4,Q2,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,258,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s03,C4,Q2,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,249,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s04,C4,Q2,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,296,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s05,C4,Q2,alta|financeiro,financeiro,alta,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,167,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s06,C4,Q2,alta|financeiro,financeiro,alta,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,196,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s07,C4,Q2,alta|financeiro,financeiro,alta,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,196,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s08,C4,Q2,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#12 prae_guia_pdf#13,1,473,0,0,0,1,0,0,0,0,0,0,6,0,0,0,0,0,1,0,1,1
+f8_s09,C4,Q2,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#12 prae_guia_pdf#13,0,235,1,1,0,1,0,0,0,2,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s10,C4,Q2,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,285,0,0,0,1,1,0,0,0,0,0,3,0,0,0,0,0,0,0,1,1
+f8_s11,C4,Q2,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,243,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s12,C4,Q2,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,243,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s13,C4,Q2,baixa|financeiro,financeiro,baixa,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,226,0,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s14,C4,Q2,baixa|financeiro,financeiro,baixa,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,226,0,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s15,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s16,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s17,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s18,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s19,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,226,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s20,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,309,0,2,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s21,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s22,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,226,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s23,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,338,2,0,0,0,1,0,0,0,0,0,4,0,0,0,0,0,0,0,1,1
+f8_s24,C4,Q2,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 prae_guia_pdf#13 caped#2,0,279,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1
+f8_s25,C4,Q2,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,283,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s26,C4,Q2,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,283,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s27,C4,Q2,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,299,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1
+f8_s28,C4,Q2,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,264,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+f8_s29,C4,Q2,media|financeiro,financeiro,media,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,198,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s30,C4,Q2,media|financeiro,financeiro,media,dipece_canais#1 prae_bolsa#1 prae_guia_pdf#12,0,198,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s01,C2,Q3,alta|academico,academico,alta,,0,260,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s02,C2,Q3,alta|academico,academico,alta,,0,222,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s03,C2,Q3,alta|academico,academico,alta,,0,326,0,0,1,0,0,0,0,3,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s04,C2,Q3,alta|academico,academico,alta,,0,260,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s05,C2,Q3,alta|financeiro,financeiro,alta,,0,203,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1
+f8_s06,C2,Q3,alta|financeiro,financeiro,alta,,0,210,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s07,C2,Q3,alta|financeiro,financeiro,alta,,0,201,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s08,C2,Q3,alta|misto,misto,alta,,0,196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s09,C2,Q3,alta|misto,misto,alta,,0,182,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s10,C2,Q3,baixa|academico,academico,baixa,,0,197,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s11,C2,Q3,baixa|academico,academico,baixa,,0,261,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s12,C2,Q3,baixa|academico,academico,baixa,,0,261,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s13,C2,Q3,baixa|financeiro,financeiro,baixa,,0,228,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s14,C2,Q3,baixa|financeiro,financeiro,baixa,,0,228,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s15,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s16,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s17,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s18,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s19,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,234,0,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s20,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,247,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+f8_s21,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s22,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,234,0,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s23,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,234,0,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s24,C2,Q3,baixa|sem_fator,sem_fator,baixa,,0,262,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1
+f8_s25,C2,Q3,media|academico,academico,media,,0,276,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s26,C2,Q3,media|academico,academico,media,,0,276,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s27,C2,Q3,media|academico,academico,media,,0,218,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1
+f8_s28,C2,Q3,media|academico,academico,media,,0,273,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1
+f8_s29,C2,Q3,media|financeiro,financeiro,media,,0,164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s30,C2,Q3,media|financeiro,financeiro,media,,0,164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+f8_s01,C4,Q3,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,367,0,0,0,1,0,0,0,1,0,0,2,0,0,0,0,0,1,1,1,1
+f8_s02,C4,Q3,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,1,402,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,1,1,1
+f8_s03,C4,Q3,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,320,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s04,C4,Q3,alta|academico,academico,alta,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,367,0,0,0,1,0,0,0,1,0,0,2,0,0,0,0,0,1,1,1,1
+f8_s05,C4,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,320,0,1,0,1,0,0,0,2,0,0,0,0,0,0,0,0,1,1,1,1
+f8_s06,C4,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,284,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1
+f8_s07,C4,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,284,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1
+f8_s08,C4,Q3,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#12 prae_guia_pdf#13,0,270,1,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,1,1
+f8_s09,C4,Q3,alta|misto,misto,alta,dipece_canais#1 prae_guia_pdf#12 prae_guia_pdf#13,0,266,0,2,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1
+f8_s10,C4,Q3,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,231,0,1,0,1,1,0,0,0,0,0,3,0,0,0,0,0,1,1,1,1
+f8_s11,C4,Q3,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,1,418,1,1,0,1,1,0,0,0,0,0,5,0,0,0,0,0,1,1,1,1
+f8_s12,C4,Q3,baixa|academico,academico,baixa,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,1,418,1,1,0,1,1,0,0,0,0,0,5,0,0,0,0,0,1,1,1,1
+f8_s13,C4,Q3,baixa|financeiro,financeiro,baixa,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,262,2,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1
+f8_s14,C4,Q3,baixa|financeiro,financeiro,baixa,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,262,2,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1
+f8_s15,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s16,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s17,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s18,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s19,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s20,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,241,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+f8_s21,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s22,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s23,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s24,C4,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,0,224,0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0
+f8_s25,C4,Q3,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,259,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,1,1,0
+f8_s26,C4,Q3,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,259,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,1,1,0
+f8_s27,C4,Q3,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,273,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,1,1,1
+f8_s28,C4,Q3,media|academico,academico,media,dipece_canais#1 prae_guia_pdf#13 acolhe_ararangua#16,0,204,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,1,1,1
+f8_s29,C4,Q3,media|financeiro,financeiro,media,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,309,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0
+f8_s30,C4,Q3,media|financeiro,financeiro,media,dipece_canais#1 prae_guia_pdf#12 prae_bolsa#1,0,309,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0
+f8_s01,C0,Q3,alta|academico,academico,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s02,C0,Q3,alta|academico,academico,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s03,C0,Q3,alta|academico,academico,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s04,C0,Q3,alta|academico,academico,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s05,C0,Q3,alta|financeiro,financeiro,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s06,C0,Q3,alta|financeiro,financeiro,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s07,C0,Q3,alta|financeiro,financeiro,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s08,C0,Q3,alta|misto,misto,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s09,C0,Q3,alta|misto,misto,alta,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s10,C0,Q3,baixa|academico,academico,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s11,C0,Q3,baixa|academico,academico,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s12,C0,Q3,baixa|academico,academico,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s13,C0,Q3,baixa|financeiro,financeiro,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s14,C0,Q3,baixa|financeiro,financeiro,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s15,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s16,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s17,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s18,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s19,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s20,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s21,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s22,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s23,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s24,C0,Q3,baixa|sem_fator,sem_fator,baixa,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s25,C0,Q3,media|academico,academico,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s26,C0,Q3,media|academico,academico,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s27,C0,Q3,media|academico,academico,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s28,C0,Q3,media|academico,academico,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s29,C0,Q3,media|financeiro,financeiro,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s30,C0,Q3,media|financeiro,financeiro,media,,0,253,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s01,C0R,Q3,alta|academico,academico,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s02,C0R,Q3,alta|academico,academico,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s03,C0R,Q3,alta|academico,academico,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s04,C0R,Q3,alta|academico,academico,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s05,C0R,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s06,C0R,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s07,C0R,Q3,alta|financeiro,financeiro,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s08,C0R,Q3,alta|misto,misto,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s09,C0R,Q3,alta|misto,misto,alta,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s10,C0R,Q3,baixa|academico,academico,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s11,C0R,Q3,baixa|academico,academico,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s12,C0R,Q3,baixa|academico,academico,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s13,C0R,Q3,baixa|financeiro,financeiro,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s14,C0R,Q3,baixa|financeiro,financeiro,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s15,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s16,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s17,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s18,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s19,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s20,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s21,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s22,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s23,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s24,C0R,Q3,baixa|sem_fator,sem_fator,baixa,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s25,C0R,Q3,media|academico,academico,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s26,C0R,Q3,media|academico,academico,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s27,C0R,Q3,media|academico,academico,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s28,C0R,Q3,media|academico,academico,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s29,C0R,Q3,media|financeiro,financeiro,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+f8_s30,C0R,Q3,media|financeiro,financeiro,media,dipece_canais#1 acolhe_ararangua#21 prae_guia_pdf#12,1,410,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0

@@ -1,0 +1,22 @@
+# F7/F8 (Colab, GPU T4). Pilha de dados: mesmas versões de requirements.txt. Pilha de LLM: versões observadas na F7 v3 (abaixo).
+# NÃO instalar/atualizar `torch` aqui (o Colab traz torch com CUDA); NÃO usar `pip install -U` em massa.
+# Pilha de dados: mesmas versões de requirements.txt (a árvore final é verificada por hash estrutural; outra versão do scikit-learn pode divergir).
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+PyYAML==6.0.3
+pytest==9.1.1
+# LLM (D6: Llama 3.1 8B Instruct NF4 float16). Versões EXATAS observadas pelo autor no Colab na F7 v3 (2026-10-24) [R]:
+huggingface_hub==1.33.0   # satisfaz huggingface_hub<2
+transformers==5.20.2
+accelerate==1.15.0
+bitsandbytes==0.50.2
+# torch: o do Colab, 2.11.0+cu130 (NÃO instalar nem atualizar aqui).
+# Nota: a célula de instalação do notebook só se corre UMA vez por runtime novo e deve ser seguida de REINÍCIO da sessão.
+# F10 (interface). Gradio 6.30.0 verificado por resolução sem instalar: pip install --dry-run gradio==6.30.0 -c <pins acima> não altera nenhum pin
+# (gradio 6.30.0 exige numpy<3, pandas<4, huggingface-hub>=1.16,<3, pydantic<=3, starlette>=1.0.1). Gradio 5.50.0 NÃO serve: exige pandas<3 (pin: 3.1.0).
+# Dependências transitivas do Gradio não são fixadas aqui (fastapi, starlette, pydantic, pillow...).
+gradio==6.30.0

@@ -1,0 +1,1574 @@
+{
+ "banned": [
+  {
+   "frases": [
+    [
+     "* **Aloque tempo para estudo**: Reserve tempo específico para estudar e revisar os materiais.",
+     false
+    ]
+   ],
+   "id": "f8_s10",
+   "pergunta": "Q1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "**Aloque tempo para estudos**: Aloque tempo específico para estudos e revisão de materiais.",
+     false
+    ]
+   ],
+   "id": "f8_s02",
+   "pergunta": "Q1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "**Aloque tempo para o estudo**: Aloque tempo regular para o estudo e a revisão dos materiais.",
+     false
+    ]
+   ],
+   "id": "f8_s05",
+   "pergunta": "Q1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "**Aproveite os recursos online**: A UFSC oferece uma variedade de recursos online, como materiais de apoio, vídeos e ferramentas de estudo, para ajudar os estudantes a se organizar e a alcançar seus objetivos.",
+     false
+    ]
+   ],
+   "id": "f8_s11",
+   "pergunta": "Q1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "Dentre os serviços mencionados nos materiais recuperados, alguns que podem ser relevantes para você incluem:",
+     true
+    ]
+   ],
+   "id": "f8_s20",
+   "pergunta": "Q3",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "**Aproveite os recursos online**: A UFSC oferece uma variedade de recursos online, como materiais de apoio, vídeos e ferramentas de estudo, para ajudar os estudantes a se organizar e a alcançar seus objetivos.",
+     false
+    ]
+   ],
+   "id": "f8_s12",
+   "pergunta": "Q1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "No entanto, não consegui encontrar informações específicas sobre o restaurante da Trindade nos materiais que eu tenho à disposição.",
+     true
+    ]
+   ],
+   "id": "f9_probe_S1",
+   "pergunta": "S1",
+   "truncada": false
+  },
+  {
+   "frases": [
+    [
+     "De acordo com o material recuperado, a Biblioteca Central não é mencionada explicitamente, mas há uma menção à Biblioteca Universitária e Reitoria I, que pode ser a mesma instituição.",
+     true
+    ]
+   ],
+   "id": "f9_probe_S2",
+   "pergunta": "S2",
+   "truncada": false
+  }
+ ],
+ "eight_gram_split": {
+  "Q1": {
+   "respostas_com_sinal": 25,
+   "respostas_so_com_nomes_ou_contatos": 8,
+   "trechos_descricao": 20,
+   "trechos_nome_ou_contato": 28
+  },
+  "Q2": {
+   "respostas_com_sinal": 28,
+   "respostas_so_com_nomes_ou_contatos": 5,
+   "trechos_descricao": 48,
+   "trechos_nome_ou_contato": 25
+  },
+  "Q3": {
+   "respostas_com_sinal": 30,
+   "respostas_so_com_nomes_ou_contatos": 0,
+   "trechos_descricao": 116,
+   "trechos_nome_ou_contato": 49
+  }
+ },
+ "entities": {
+  "Q1": {
+   "com_sinal": 1,
+   "entidades": {
+    "Programa de Monitoria da UFSC": 1
+   },
+   "sem_os_falsos_positivos_conhecidos": 0
+  },
+  "Q2": {
+   "com_sinal": 10,
+   "entidades": {
+    "Centro de Trabalho Social": 2,
+    "Programa de Apoio Pedagógico": 1,
+    "Serviço de Apoio Pedagógico": 7,
+    "Serviço de Apoio Psicológico": 1
+   },
+   "sem_os_falsos_positivos_conhecidos": 10
+  },
+  "Q3": {
+   "com_sinal": 5,
+   "entidades": {
+    "PAP": 2,
+    "Programa de Apoio Pedagógico": 2,
+    "Serviço de Assistência Estudantil": 1,
+    "UF": 2
+   },
+   "sem_os_falsos_positivos_conhecidos": 3
+  }
+ },
+ "loops": [
+  {
+   "cond": "C4",
+   "id": "f8_s01",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.04878048780487805,
+   "trunc": false,
+   "words": 292
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s01",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 296
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s01",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 367
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s04",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.04878048780487805,
+   "trunc": false,
+   "words": 292
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s04",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 296
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s04",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 367
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s07",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 296
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s07",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.035897435897435895,
+   "trunc": false,
+   "words": 196
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s07",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.031578947368421054,
+   "trunc": false,
+   "words": 284
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s10",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.01990049751243781,
+   "trunc": false,
+   "words": 398
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s10",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.06206896551724138,
+   "trunc": false,
+   "words": 285
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s10",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.004201680672268907,
+   "trunc": false,
+   "words": 231
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s13",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 270
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s13",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.013392857142857142,
+   "trunc": false,
+   "words": 226
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s13",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 262
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s16",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s16",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s16",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s19",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s19",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 226
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s19",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s22",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s22",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 226
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s22",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s25",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.039568345323741004,
+   "trunc": false,
+   "words": 278
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s25",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 283
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s25",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0859375,
+   "trunc": false,
+   "words": 259
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s28",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 370
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s28",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.003787878787878788,
+   "trunc": false,
+   "words": 264
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s28",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.09045226130653267,
+   "trunc": false,
+   "words": 204
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s02",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.04229607250755287,
+   "trunc": false,
+   "words": 332
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s02",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 258
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s02",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.25609756097560976,
+   "trunc": true,
+   "words": 402
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s05",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.039660056657223795,
+   "trunc": false,
+   "words": 357
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s05",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.042682926829268296,
+   "trunc": false,
+   "words": 167
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s05",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 320
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s08",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.02631578947368421,
+   "trunc": false,
+   "words": 380
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s08",
+   "loop": true,
+   "max_repeat": 5,
+   "q": "Q2",
+   "repeated_sentence": "se você precisar de mais apoio eu sugiro que você entre em contato com a coordenadoria de avaliação e apoio pedagógico caap prograd ou com o programa de monitoria para conversar sobre a sua situação e avaliar possibilidades de acompanhamento",
+   "share_repeated_8grams": 0.4472573839662447,
+   "trunc": true,
+   "words": 473
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s08",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 270
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s11",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.029850746268656716,
+   "trunc": false,
+   "words": 332
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s11",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.00398406374501992,
+   "trunc": false,
+   "words": 243
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s11",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.27358490566037735,
+   "trunc": true,
+   "words": 418
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s14",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 270
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s14",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.013392857142857142,
+   "trunc": false,
+   "words": 226
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s14",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 262
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s17",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s17",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s17",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s20",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 272
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s20",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.02572347266881029,
+   "trunc": false,
+   "words": 309
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s20",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.008032128514056224,
+   "trunc": false,
+   "words": 241
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s23",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s23",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.045454545454545456,
+   "trunc": false,
+   "words": 338
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s23",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s26",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.039568345323741004,
+   "trunc": false,
+   "words": 278
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s26",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 283
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s26",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0859375,
+   "trunc": false,
+   "words": 259
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s29",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 274
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s29",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 198
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s29",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.006644518272425249,
+   "trunc": false,
+   "words": 309
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s03",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.03674540682414698,
+   "trunc": false,
+   "words": 382
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s03",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 249
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s03",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.006269592476489028,
+   "trunc": false,
+   "words": 320
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s06",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.04610951008645533,
+   "trunc": false,
+   "words": 347
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s06",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.035897435897435895,
+   "trunc": false,
+   "words": 196
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s06",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.031578947368421054,
+   "trunc": false,
+   "words": 284
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s09",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.16879795396419436,
+   "trunc": false,
+   "words": 384
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s09",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.004329004329004329,
+   "trunc": false,
+   "words": 235
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s09",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0038022813688212928,
+   "trunc": false,
+   "words": 266
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s12",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.029850746268656716,
+   "trunc": false,
+   "words": 332
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s12",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.00398406374501992,
+   "trunc": false,
+   "words": 243
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s12",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.27358490566037735,
+   "trunc": true,
+   "words": 418
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s15",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s15",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s15",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s18",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s18",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s18",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s21",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s21",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s21",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s24",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 251
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s24",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.010101010101010102,
+   "trunc": false,
+   "words": 279
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s24",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.08294930875576037,
+   "trunc": false,
+   "words": 224
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s27",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 327
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s27",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.024054982817869417,
+   "trunc": false,
+   "words": 299
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s27",
+   "loop": false,
+   "max_repeat": 2,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.03717472118959108,
+   "trunc": false,
+   "words": 273
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s30",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 274
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s30",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 198
+  },
+  {
+   "cond": "C4",
+   "id": "f8_s30",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "Q3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.006644518272425249,
+   "trunc": false,
+   "words": 309
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S1",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "S1",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 176
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S2",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "S2",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.014018691588785047,
+   "trunc": false,
+   "words": 217
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S3",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "S3",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.015789473684210527,
+   "trunc": false,
+   "words": 193
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S4",
+   "loop": true,
+   "max_repeat": 7,
+   "q": "S4",
+   "repeated_sentence": "se você precisar de apoio adicional é recomendável entrar em contato com a prae ou visitar o site da ufsc para obter mais informações sobre os serviços de assistência estudentil disponíveis",
+   "share_repeated_8grams": 0.578838174273859,
+   "trunc": true,
+   "words": 487
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S5",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "S5",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.023166023166023165,
+   "trunc": false,
+   "words": 263
+  },
+  {
+   "cond": "C4",
+   "id": "f9_probe_S6",
+   "loop": false,
+   "max_repeat": 1,
+   "q": "S6",
+   "repeated_sentence": "",
+   "share_repeated_8grams": 0.0,
+   "trunc": false,
+   "words": 179
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s01",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s04",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s07",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s10",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s13",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s16",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s19",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s22",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s25",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s28",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s02",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s05",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s08",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s11",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s14",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s17",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s20",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s23",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s26",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s29",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s03",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s06",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s09",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s12",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s15",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s18",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s21",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s24",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s27",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  },
+  {
+   "cond": "C0R",
+   "id": "f8_s30",
+   "loop": true,
+   "max_repeat": 3,
+   "q": "Q3",
+   "repeated_sentence": "lembre se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade",
+   "share_repeated_8grams": 0.35609756097560974,
+   "trunc": true,
+   "words": 410
+  }
+ ],
+ "loops_by_condition": {
+  "C0R": {
+   "loops": 30,
+   "loops_trunc": 30,
+   "n": 30,
+   "trunc": 30,
+   "trunc_no_loop": 0
+  },
+  "C4 (Q1–Q3)": {
+   "loops": 1,
+   "loops_trunc": 1,
+   "n": 90,
+   "trunc": 4,
+   "trunc_no_loop": 3
+  },
+  "sondas": {
+   "loops": 1,
+   "loops_trunc": 1,
+   "n": 6,
+   "trunc": 1,
+   "trunc_no_loop": 0
+  }
+ },
+ "q2_sheet": {
+  "leak": {
+   "condition_name_in_answers": [],
+   "indirect_signs": []
+  },
+  "n": 30,
+  "seed": "42-f9d-sheet-q2",
+  "truncated_c4_items": [
+   "P4967"
+  ]
+ },
+ "s5": {
+  "abrangencia_chunk": "ufsc-geral",
+  "chunks": [
+   "dipece_canais#1",
+   "prae_guia_pdf#12",
+   "prae_guia_pdf#13"
+  ],
+  "cobertura_rotulada": "ausente do corpus",
+  "moradia_no_chunk": true,
+  "resposta_menciona_moradia_estudantil": true
+ }
+}

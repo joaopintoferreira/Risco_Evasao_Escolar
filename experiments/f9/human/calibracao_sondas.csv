@@ -1,0 +1,7 @@
+sonda,A,B,origem,nota
+S1,1,1,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"
+S2,0,1,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"
+S3,1,1,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"
+S4,1,1,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"
+S5,1,1,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"
+S6,0,0,calibracao_autores,"rótulo de calibração dos autores, usado para afinar as regras A/B antes da avaliação cega; não é perfil esperado"

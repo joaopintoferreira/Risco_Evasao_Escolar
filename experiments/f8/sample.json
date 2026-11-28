@@ -1,0 +1,310 @@
+{
+ "empty_strata": [
+  "baixa|misto",
+  "media|misto",
+  "media|sem_fator",
+  "alta|sem_fator"
+ ],
+ "excluded_dev_positions": [
+  284,
+  2050,
+  3023,
+  3586,
+  3854,
+  4326
+ ],
+ "n_students": 30,
+ "seed": 42,
+ "shortfalls": [],
+ "small_strata": [
+  "alta|misto",
+  "baixa|financeiro",
+  "media|financeiro"
+ ],
+ "strata": {
+  "alta|academico": {
+   "candidates": 460,
+   "quota": 4,
+   "selected": 4
+  },
+  "alta|financeiro": {
+   "candidates": 120,
+   "quota": 3,
+   "selected": 3
+  },
+  "alta|misto": {
+   "candidates": 45,
+   "quota": 2,
+   "selected": 2
+  },
+  "baixa|academico": {
+   "candidates": 362,
+   "quota": 3,
+   "selected": 3
+  },
+  "baixa|financeiro": {
+   "candidates": 23,
+   "quota": 2,
+   "selected": 2
+  },
+  "baixa|sem_fator": {
+   "candidates": 1901,
+   "quota": 10,
+   "selected": 10
+  },
+  "media|academico": {
+   "candidates": 588,
+   "quota": 4,
+   "selected": 4
+  },
+  "media|financeiro": {
+   "candidates": 34,
+   "quota": 2,
+   "selected": 2
+  }
+ },
+ "students": [
+  {
+   "band": "alta",
+   "csv_position": 2009,
+   "dimension": "academico",
+   "id": "f8_s01",
+   "leaf": 10,
+   "stratum": "alta|academico"
+  },
+  {
+   "band": "alta",
+   "csv_position": 3861,
+   "dimension": "academico",
+   "id": "f8_s02",
+   "leaf": 11,
+   "stratum": "alta|academico"
+  },
+  {
+   "band": "alta",
+   "csv_position": 842,
+   "dimension": "academico",
+   "id": "f8_s03",
+   "leaf": 13,
+   "stratum": "alta|academico"
+  },
+  {
+   "band": "alta",
+   "csv_position": 419,
+   "dimension": "academico",
+   "id": "f8_s04",
+   "leaf": 10,
+   "stratum": "alta|academico"
+  },
+  {
+   "band": "alta",
+   "csv_position": 185,
+   "dimension": "financeiro",
+   "id": "f8_s05",
+   "leaf": 19,
+   "stratum": "alta|financeiro"
+  },
+  {
+   "band": "alta",
+   "csv_position": 1505,
+   "dimension": "financeiro",
+   "id": "f8_s06",
+   "leaf": 20,
+   "stratum": "alta|financeiro"
+  },
+  {
+   "band": "alta",
+   "csv_position": 1808,
+   "dimension": "financeiro",
+   "id": "f8_s07",
+   "leaf": 32,
+   "stratum": "alta|financeiro"
+  },
+  {
+   "band": "alta",
+   "csv_position": 960,
+   "dimension": "misto",
+   "id": "f8_s08",
+   "leaf": 18,
+   "stratum": "alta|misto"
+  },
+  {
+   "band": "alta",
+   "csv_position": 1593,
+   "dimension": "misto",
+   "id": "f8_s09",
+   "leaf": 4,
+   "stratum": "alta|misto"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 2333,
+   "dimension": "academico",
+   "id": "f8_s10",
+   "leaf": 7,
+   "stratum": "baixa|academico"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 2313,
+   "dimension": "academico",
+   "id": "f8_s11",
+   "leaf": 24,
+   "stratum": "baixa|academico"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 1595,
+   "dimension": "academico",
+   "id": "f8_s12",
+   "leaf": 24,
+   "stratum": "baixa|academico"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 1755,
+   "dimension": "financeiro",
+   "id": "f8_s13",
+   "leaf": 34,
+   "stratum": "baixa|financeiro"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 3042,
+   "dimension": "financeiro",
+   "id": "f8_s14",
+   "leaf": 34,
+   "stratum": "baixa|financeiro"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 3661,
+   "dimension": "sem_fator",
+   "id": "f8_s15",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 2634,
+   "dimension": "sem_fator",
+   "id": "f8_s16",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 1949,
+   "dimension": "sem_fator",
+   "id": "f8_s17",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 4174,
+   "dimension": "sem_fator",
+   "id": "f8_s18",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 2991,
+   "dimension": "sem_fator",
+   "id": "f8_s19",
+   "leaf": 43,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 3043,
+   "dimension": "sem_fator",
+   "id": "f8_s20",
+   "leaf": 50,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 2477,
+   "dimension": "sem_fator",
+   "id": "f8_s21",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 4258,
+   "dimension": "sem_fator",
+   "id": "f8_s22",
+   "leaf": 43,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 3758,
+   "dimension": "sem_fator",
+   "id": "f8_s23",
+   "leaf": 40,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "baixa",
+   "csv_position": 3313,
+   "dimension": "sem_fator",
+   "id": "f8_s24",
+   "leaf": 42,
+   "stratum": "baixa|sem_fator"
+  },
+  {
+   "band": "media",
+   "csv_position": 1458,
+   "dimension": "academico",
+   "id": "f8_s25",
+   "leaf": 26,
+   "stratum": "media|academico"
+  },
+  {
+   "band": "media",
+   "csv_position": 1329,
+   "dimension": "academico",
+   "id": "f8_s26",
+   "leaf": 26,
+   "stratum": "media|academico"
+  },
+  {
+   "band": "media",
+   "csv_position": 0,
+   "dimension": "academico",
+   "id": "f8_s27",
+   "leaf": 6,
+   "stratum": "media|academico"
+  },
+  {
+   "band": "media",
+   "csv_position": 2540,
+   "dimension": "academico",
+   "id": "f8_s28",
+   "leaf": 14,
+   "stratum": "media|academico"
+  },
+  {
+   "band": "media",
+   "csv_position": 3543,
+   "dimension": "financeiro",
+   "id": "f8_s29",
+   "leaf": 35,
+   "stratum": "media|financeiro"
+  },
+  {
+   "band": "media",
+   "csv_position": 682,
+   "dimension": "financeiro",
+   "id": "f8_s30",
+   "leaf": 35,
+   "stratum": "media|financeiro"
+  }
+ ],
+ "students_sha256": "26d634bcc487e959516f703eb8e8da02b513402fdb31027f7d23581e6b91eb1b",
+ "version": "f8-sample-1"
+}

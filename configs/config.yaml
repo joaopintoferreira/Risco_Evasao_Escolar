@@ -1,0 +1,185 @@
+
+# Campos null = decisão ainda aberta (D3 e D6); NÃO preencher sem confirmação do utilizador.
+
+seed: 42 
+
+paths:
+  raw_csv: data/raw/student_dropout_academic_success.csv.csv  # nome original do download
+  sha256_file: data/raw/SHA256.txt
+  catalog: catalog/feature_catalog.yaml
+  processed_dir: data/processed
+  split_file: data/processed/split_indices.json
+  manifest_file: data/processed/manifest.json
+  band_rates_file: data/processed/band_rates_oof.json
+  holdout_registry: data/processed/holdout_opened.json  # registo de abertura única; versionado no git
+  experiments_dir: experiments
+  reports_dir: reports
+
+data:
+  separator: ";"
+  encoding: utf-8-sig  # CSV com BOM
+  expected_rows: 4424
+  expected_columns: 37
+  target_column: Target
+  positive_label: Dropout  # D2: Dropout = 1; Graduate e Enrolled = 0
+
+# N1: hold-out e validação cruzada. O hold-out só é usado na F2, depois de fixados modelo e limiar.
+split:
+  holdout_fraction: 0.20
+  cv_folds: 5
+  stratify_on: Target  # as 3 classes originais; preserva também a proporção Dropout vs. resto
+
+decisions:
+  scenario: S2              # D1: S2 principal; S1 e S3 secundários (S3 só sensibilidade, com aviso de vazamento)
+  secondary_scenarios: [S1, S3]
+  target: binary            # D2: Dropout vs. não-Dropout (Enrolled = não-Dropout)
+  sensitivity_exclude_enrolled: true  # D2: reportar também a análise excluindo Enrolled
+  feature_set: M2           # D5: só acadêmicos + financeiros. CONFIRMADO após D3 (2026-10-23)
+  feature_set_conditional_on_d3: false  
+  threshold_margin_pp: 5    # D3: margem X em pontos percentuais (ver bloco d3)
+  llm_model: null           # D6 — ABERTA: modelo, licença e acesso ao Hugging Face por verificar
+
+# D3 (decidida em 2026-10-23). X foi escolhido DEPOIS de observar os resultados (post hoc).
+d3:
+  margin_pp: 5
+  metrics: [recall, f1]
+  threshold_conventions: [F2_beta2, F1]  # a árvore tem de cumprir a margem nas duas, em recall e em F1 (4 verificações)
+  reference: melhor PR-AUC OOF agrupado entre LR, RF ajustada e XGBoost ajustado, no mesmo cenário e conjunto (S2/M2)
+  sensitivity_margin_pp: 3  # só sensibilidade; não altera a margem
+
+# Modelo final (fixado antes de qualquer acesso ao hold-out). Treinado em todo o conjunto de treino.
+final_model:
+  scenario: S2
+  feature_set: M2
+  algorithm: decision_tree
+  max_depth: 5               # escolhida por legibilidade (até 5 condições); a regra de 1 erro-padrão apontava para 6
+  min_samples_leaf: 20
+  class_weight: balanced
+  random_state: 42
+  score: fração NÃO ponderada de Dropout dos estudantes de treino na folha  # nunca usar predict_proba ponderado como probabilidade
+
+# Limiares da classe binária, na escala do score. Calibrados nas predições OOF agrupadas do treino. NÃO são rótulo de risco qualitativo.
+classification_thresholds:
+  rule_f2: maximizar F2 (beta=2) nas predições OOF agrupadas
+  value_f2: 0.14705882352941177
+  rule_f1: maximizar F1 nas predições OOF agrupadas
+  value_f1: 0.43434343434343436
+
+# Faixas qualitativas (proposta operacional aprovada; exploratórias). Baixa < 0,3; média >= 0,3 e < 0,7; alta >= 0,7.
+bands:
+  cuts: [0.3, 0.7]
+  labels: [baixa, média, alta]
+  rate_source: predições OOF no treino  # taxas em paths.band_rates_file; não é probabilidade individual calibrada
+
+holdout:
+  status: opened  # aberto UMA vez em 2026-10-24; ver paths.holdout_registry. Não voltar a abrir
+
+# F3/F4 (2026-10-24). Bloco novo: não altera nada do que foi fixado antes do hold-out.
+f3:
+  eps: 0.05      # [P] decisão NOVA . O eps=0,02 da sonda exploratória da F2 não foi aprovado.
+  eps_alt: 0.02  # só para a análise de sensibilidade
+  tree_artifact: data/processed/f3_tree_nodes.json
+  path_types_file: reports/f3_path_types.csv
+  report_file: reports/f3_report.md
+f4:
+  examples_file: reports/f4_examples.md
+  example_selection_seed: 42
+f5:  # bloco novo (2026-10-24); não altera nada do que foi fixado antes
+  eps_main: 0.05
+  eps_alt: 0.02
+  n_values_pp: [5, 10]
+  report_file: reports/f5_dimension_report.md
+  variants_file: reports/f5_variants.csv
+  leaf_file: reports/f5_leaf_classification.csv
+  low_band_file: reports/f5_low_band_risk.csv
+  # Definição principal da dimensão (decisão [P] de 2026-10-24, ): B1, eps = eps_main, N = 10 pp.
+  # N = 10 foi escolhido DEPOIS de observar os resultados da F5 (post hoc). N = 5 e A/B2/B3 ficam como sensibilidade.
+  main: {definition: B1, n_pp: 10}
+f6:  # bloco novo (2026-10-24): mecanismo de prompt dinâmico e contrato de serviço; sem LLM real
+  behaviors_file: prompts/behaviors.yaml
+  system_prompt_file: prompts/system_prompt.md
+  generation: {temperature: 0.0, seed: 42, max_tokens: 512}  # [P] padrão do FakeBackend; max_tokens a rever na F7 (D6)
+f7:  # bloco novo (2026-10-24): LLM real no Colab, sem RAG. Nada aqui altera secções congeladas. Revisto após a F7 v1 .
+  default_model: llama31   # D6 (§3ac): modelo principal; mistral = modelo de comparação
+  models:  # chave -> modelo. Prompt sempre como UMA mensagem de utilizador (comparável entre modelos)
+    mistral:  # modelo de COMPARAÇÃO (§3ac). Referências: experiments/f7/ (v1) e experiments/f7b/mistral/ (v2)
+      id: mistralai/Mistral-7B-Instruct-v0.3
+      revision: c170c708c41dac9275d15a8fff4eca08d52bab71   # [V] SHA do snapshot registado em experiments/f7b/mistral/f7_load_info.json
+      system_role: false       # formato anterior: UMA mensagem de utilizador
+      quantization: nf4        # 4 bits (bitsandbytes)
+      compute_dtype: float16   # torch.float16
+    llama31:  # modelo PRINCIPAL (§3ac). Licença: Llama 3.1 Community License (uso académico permitido); aceite no Hugging Face + HF_TOKEN
+      id: meta-llama/Llama-3.1-8B-Instruct
+      revision: 0e9e39f249a16976918f6564b8830bc894c89659   # [V] SHA do snapshot registado em experiments/f7b/llama31/f7_load_info.json
+      system_role: true        # POLÍTICA e COMPORTAMENTO na mensagem de sistema; CONTEXTO, MATERIAIS e PERGUNTA na de utilizador
+      quantization: nf4
+      compute_dtype: float16
+  generation: {do_sample: false, max_new_tokens: 768, seed: 42}  # greedy; 768 [P] (v2: 0 truncadas em 48 gerações da matriz); sem temperature
+  question: {id: Q1, text: "Como posso me organizar melhor nas próximas semanas para ir bem no curso?"}  # [P] proposta para aprovação
+  conditions: [C0, C1, C2, C2b]
+  reproducibility_repeats: 3
+  llm_dimension: {enabled: false, max_new_tokens: 16}  # D4 parte LLM: desligada por omissão; NÃO faz parte da matriz da v2
+  drive_log_dir: /content/drive/MyDrive/evasao-llm-rag/experiments/f7c   # + /<chave do modelo>
+  repo_log_dir: experiments/f7c                                          # + /<chave do modelo>
+  smoke_test_by_author: {gpu: Tesla T4, peak_memory_gb: 4.5, seconds_120_new_tokens: 6.7}  # [V, medido pelo autor]; não é medição consolidada
+f8:  # bloco novo (2026-10-24): experimento de contraste C0-C3 + C2b, sem RAG, Llama 3.1 . Nada aqui altera blocos anteriores.
+  model_key: llama31       # f7.models.llama31 (revisão fixada, system_role: true); geração = f7.generation (greedy, 768, NF4, float16)
+  seed: 42
+  n_students: 30           # [R] estratificados por faixa x dimensão (B1/N10); exclui os 6 de f4_examples (conjunto de desenvolvimento)
+  min_per_stratum: 2
+  questions:               # [R] fixas; sem materiais recuperados (RAG fora da F8)
+    - {id: Q1, text: "Como posso me organizar melhor nas próximas semanas para ir bem no curso?"}
+    - {id: Q2, text: "Estou com dificuldade em acompanhar o curso. O que você me sugere fazer?"}
+    - {id: Q3, text: "Quais serviços ou apoios da universidade eu poderia procurar?"}
+  conditions: [C0, C1, C2, C2b, C3]   # C3 = placebo: contexto + comportamento de um doador de faixa E dimensão diferentes; pergunta do estudante
+  shards: 3                # 3 shards de 10 estudantes (150 gerações cada)
+  sample_file: experiments/f8/sample.json     # lista congelada ANTES da corrida
+  donors_file: experiments/f8/donors.json
+  drive_log_dir: /content/drive/MyDrive/evasao-llm-rag/experiments/f8/llama31   # + /shard_<i>
+  repo_log_dir: experiments/f8/llama31                                          # + /shard_<i>
+  analysis_dir: experiments/f8/analysis
+  blind: {n_students: 15, seed: 42, sheet_file: experiments/f8/blind/avaliacao_cega.csv, key_file: experiments/f8/blind_key/chave.csv}
+  pos_correcao:            # D8 opção B : reexecução SÓ dos registos que contêm o texto «misto» (C2 de estudantes mistos e C3 com doador misto)
+    label: pos_correcao_D8
+    repo_log_dir: experiments/f8/pos_correcao/llama31
+    drive_log_dir: /content/drive/MyDrive/evasao-llm-rag/experiments/f8/pos_correcao/llama31
+    report_file: experiments/f8/pos_correcao/pos_correcao_report.md
+
+f9:  # bloco novo (2026-10-26): RAG complementar (F9b). Pré-registado e ANTES de qualquer medição. Não altera nada de F1–F8.
+  corpus_dir: data/corpus
+  corpus_spec: data/corpus/corpus_spec.yaml           # secções (abrangência, excluir do índice) = fonte versionada das marcações de índice
+  chunks_file: data/corpus/f9_chunks.jsonl
+  validation_file: data/corpus/f9_validation_queries.yaml
+  report_file: reports/f9b_retrieval_report.md
+  results_file: reports/f9b_retrieval_results.json
+  chunking: {min_words: 150, max_words: 350}           # por secção/cabeçalho; sem partir frases
+  indice_primario: [araranguá, ufsc-geral, nacional]   # chunks com outra abrangência (florianópolis, outro-campus) ficam no corpus, FORA do índice primário
+  top_k: 3
+  k_eval: [1, 3, 5]
+  max_por_fonte: 2                                     # anti-dominância: máximo de chunks por fonte no top-k (pré-registado; efeito reportado)
+  bm25: {k1: 1.5, b: 0.75}
+  dense:
+    model: intfloat/multilingual-e5-small
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3   # [V] SHA do HEAD do repositório HF em 2026-10-26 (licença MIT)
+    query_prefix: "query: "
+    passage_prefix: "passage: "
+    max_length: 512
+    embeddings_dir: data/corpus/f9_dense_cache
+  regra_escolha: {metrica: "MRR@5", margem_denso: 0.05}  # denso só se MRR@5(denso) - MRR@5(BM25) >= 0,05 no índice primário; senão BM25
+  # Frase fixa anexada à pergunta do estudante, por dimensão (nunca percentagens nem identificadores). Rascunho dos autores do código; fixada antes de medir.
+  frases_dimensao:
+    academico: "dificuldades nas disciplinas, apoio pedagógico e orientação acadêmica"
+    financeiro: "dificuldades financeiras, assistência estudantil e bolsas"
+    misto: "dificuldades acadêmicas e financeiras, apoio pedagógico e assistência estudantil"
+    sem_fator: "serviços de apoio e acolhimento ao estudante"
+  # ---- F9c, passo 1 (2026-10-26): condições com RAG. Nada aqui altera C0–C3 nem a política/comportamentos congelados . ----
+  rag_rules_file: prompts/rag_rules.md              # RASCUNHO, não congelado
+  retriever: bm25                                   # escolha da regra pré-registada (reports/f9b_retrieval_report.md)
+  run:
+    model_key: llama31                              # mesmos parâmetros do LLM da F8 (f7.generation: greedy, 768 tokens, NF4, float16, revisão fixa)
+    conditions: {C4: [Q1, Q2, Q3], C0R: [Q3]}       # C4 = C2 + materiais (30 x 3 = 90); C0R = C0 + materiais, só Q3 (30)
+    shards: 3
+    probes_file: data/corpus/f9_probes.yaml         # 6 sondas de cobertura (a validar pelos autores); fora das contas
+    repo_log_dir: experiments/f9/llama31            # + /shard_<i> e /probes
+    drive_log_dir: /content/drive/MyDrive/evasao-llm-rag/experiments/f9/llama31
+    blind: {n_students: 15, seed: 42, question: Q3, sheet_file: experiments/f9/blind/avaliacao_cega_q3.csv, key_file: experiments/f9/blind_key/chave_q3.csv}

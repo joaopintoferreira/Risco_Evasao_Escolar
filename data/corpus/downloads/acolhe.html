@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="robots" content="index,follow" />
+    <meta name="author" content="SeTIC-UFSC" />
+    <meta name="generator" content="WordPress 4.7.4-RC1" />
+    <meta name="description" content="Promovendo Saúde Mental na universidade" />
+    <meta name="copyright" content="Universidade Federal de Santa Catarina" />
+    <meta name="Keywords" content="universidade, federal, santa, catarina, a universidade, faculdade, estudantes, faculdade, ensino superior, licenciatura, mestrado, doutorado, pós-graduações, bolsas, candidatura ao ensino superior" />
+
+    <title>Acolhe UFSC</title>        
+
+    <link rel="stylesheet" type="text/css" href="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/css/reset.css?ver=1792725975" />
+    <link rel="stylesheet" type="text/css" href="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/css/style.css?ver=1792725975" />
+    <link rel="alternate stylesheet" type="text/css" href="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/css/high.css?ver=1792725975" title="high" disabled="disabled" />
+            <link rel="icon" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-180x180.png" />
+<meta name="msapplication-TileImage" content="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-270x270.png" />
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:700,400' rel='stylesheet' type='text/css'>
+    <script src="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/modernizr-2.7.min.js?ver=1792725975"></script>
+    <script src="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/font-resizer.js?ver=1792725975"></script>           
+
+
+    <link rel='dns-prefetch' href='//acolhe.ufsc.br' />
+<link rel='dns-prefetch' href='//saudementalcomunidadeufsc.paginas.ufsc.br' />
+<link rel='dns-prefetch' href='//s.w.org' />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/svg\/","svgExt":".svg","source":{"wpemoji":"https:\/\/acolhe.ufsc.br\/wp-includes\/js\/wp-emoji.js?ver=4.7.4-RC1","twemoji":"https:\/\/acolhe.ufsc.br\/wp-includes\/js\/twemoji.js?ver=4.7.4-RC1"}};
+			( function( window, document, settings ) {
+	var src, ready, ii, tests;
+
+	/*
+	 * Create a canvas element for testing native browser support
+	 * of emoji.
+	 */
+	var canvas = document.createElement( 'canvas' );
+	var context = canvas.getContext && canvas.getContext( '2d' );
+
+	/**
+	 * Detect if the browser supports rendering emoji or flag emoji. Flag emoji are a single glyph
+	 * made of two characters, so some browsers (notably, Firefox OS X) don't support them.
+	 *
+	 * @since 4.2.0
+	 *
+	 * @param type {String} Whether to test for support of "flag" or "emoji4" emoji.
+	 * @return {Boolean} True if the browser can render emoji, false if it cannot.
+	 */
+	function browserSupportsEmoji( type ) {
+		var stringFromCharCode = String.fromCharCode,
+			flag, flag2, technologist, technologist2;
+
+		if ( ! context || ! context.fillText ) {
+			return false;
+		}
+
+		// Cleanup from previous test.
+		context.clearRect( 0, 0, canvas.width, canvas.height );
+
+		/*
+		 * Chrome on OS X added native emoji rendering in M41. Unfortunately,
+		 * it doesn't work when the font is bolder than 500 weight. So, we
+		 * check for bold rendering support to avoid invisible emoji in Chrome.
+		 */
+		context.textBaseline = 'top';
+		context.font = '600 32px Arial';
+
+		switch ( type ) {
+			case 'flag':
+				/*
+				 * This works because the image will be one of three things:
+				 * - Two empty squares, if the browser doesn't render emoji
+				 * - Two squares with 'U' and 'N' in them, if the browser doesn't render flag emoji
+				 * - The United Nations flag
+				 *
+				 * The first two will encode to small images (1-2KB data URLs), the third will encode
+				 * to a larger image (4-5KB data URL).
+				 */
+				context.fillText( stringFromCharCode( 55356, 56826, 55356, 56819 ), 0, 0 );
+				if ( canvas.toDataURL().length < 3000 ) {
+					return false;
+				}
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				/*
+				 * Test for rainbow flag compatibility. As the rainbow flag was added out of sequence with
+				 * the usual Unicode release cycle, some browsers support it, and some don't, even if their
+				 * Unicode support is up to date.
+				 *
+				 * To test for support, we try to render it, and compare the rendering to how it would look if
+				 * the browser doesn't render it correctly (white flag emoji + rainbow emoji).
+				 */
+				context.fillText( stringFromCharCode( 55356, 57331, 65039, 8205, 55356, 57096 ), 0, 0 );
+				flag = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55356, 57331, 55356, 57096 ), 0, 0 );
+				flag2 = canvas.toDataURL();
+
+				return flag !== flag2;
+			case 'emoji4':
+				/*
+				 * Emoji 4 has the best technologists. So does WordPress!
+				 *
+				 * To test for support, try to render a new emoji (woman technologist: medium skin tone),
+				 * then compare it to how it would look if the browser doesn't render it correctly
+				 * (woman technologist: medium skin tone + personal computer).
+				 */
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 8205, 55357, 56507), 0, 0 );
+				technologist = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 55357, 56507), 0, 0 );
+				technologist2 = canvas.toDataURL();
+
+				return technologist !== technologist2;
+		}
+
+		return false;
+	}
+
+	function addScript( src ) {
+		var script = document.createElement( 'script' );
+
+		script.src = src;
+		script.defer = script.type = 'text/javascript';
+		document.getElementsByTagName( 'head' )[0].appendChild( script );
+	}
+
+	tests = Array( 'flag', 'emoji4' );
+
+	settings.supports = {
+		everything: true,
+		everythingExceptFlag: true
+	};
+
+	for( ii = 0; ii < tests.length; ii++ ) {
+		settings.supports[ tests[ ii ] ] = browserSupportsEmoji( tests[ ii ] );
+
+		settings.supports.everything = settings.supports.everything && settings.supports[ tests[ ii ] ];
+
+		if ( 'flag' !== tests[ ii ] ) {
+			settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && settings.supports[ tests[ ii ] ];
+		}
+	}
+
+	settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && ! settings.supports.flag;
+
+	settings.DOMReady = false;
+	settings.readyCallback = function() {
+		settings.DOMReady = true;
+	};
+
+	if ( ! settings.supports.everything ) {
+		ready = function() {
+			settings.readyCallback();
+		};
+
+		if ( document.addEventListener ) {
+			document.addEventListener( 'DOMContentLoaded', ready, false );
+			window.addEventListener( 'load', ready, false );
+		} else {
+			window.attachEvent( 'onload', ready );
+			document.attachEvent( 'onreadystatechange', function() {
+				if ( 'complete' === document.readyState ) {
+					settings.readyCallback();
+				}
+			} );
+		}
+
+		src = settings.source || {};
+
+		if ( src.concatemoji ) {
+			addScript( src.concatemoji );
+		} else if ( src.wpemoji && src.twemoji ) {
+			addScript( src.twemoji );
+			addScript( src.wpemoji );
+		}
+	}
+
+} )( window, document, window._wpemojiSettings );
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='dashicons-css'  href='https://acolhe.ufsc.br/wp-includes/css/dashicons.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='thickbox-css'  href='https://acolhe.ufsc.br/wp-includes/js/thickbox/thickbox.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='patrocinio-css'  href='https://acolhe.ufsc.br/wp-content/plugins/patrocinio/patrocinio.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='jquery-ui-css'  href='https://acolhe.ufsc.br/wp-content/plugins/sinter/style/jquery-ui.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='ufsc-carrossel-css'  href='https://acolhe.ufsc.br/wp-content/plugins/ufsc-carrossel/ufsc-carrossel.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='ai1ec_style-css'  href='//saudementalcomunidadeufsc.paginas.ufsc.br/wp-content/plugins/all-in-one-event-calendar/public/themes-ai1ec/vortex/css/ai1ec_parsed_css.css?ver=2.6.8' type='text/css' media='all' />
+<link rel='stylesheet' id='collapseomatic-css-css'  href='https://acolhe.ufsc.br/wp-content/mu-plugins/jquery-collapse-o-matic/style.css?ver=1.5.1' type='text/css' media='all' />
+<link rel='stylesheet' id='contact-form-7-css'  href='https://acolhe.ufsc.br/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=4.9.2' type='text/css' media='all' />
+<link rel='stylesheet' id='sharity-style-css'  href='https://acolhe.ufsc.br/wp-content/plugins/email-sharity/style/sharity-style.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='bootstrap_funBox_style-css'  href='https://acolhe.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/bootstrap.min.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='custom_funBox_style-css'  href='https://acolhe.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/custom-fun-box.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='animated_css-css'  href='https://acolhe.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/animate-custom.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='auto-thickbox-css'  href='https://acolhe.ufsc.br/wp-content/plugins/auto-thickbox/css/styles-pre39.css?ver=20140420' type='text/css' media='all' />
+<link rel='stylesheet' id='h5p-plugin-styles-css'  href='https://acolhe.ufsc.br/wp-content/plugins/h5p/h5p-php-library/styles/h5p.css?ver=1.15.0' type='text/css' media='all' />
+<link rel='stylesheet' id='dry_awp_theme_style-css'  href='https://acolhe.ufsc.br/wp-content/plugins/advanced-wp-columns/assets/css/awp-columns.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<style id='dry_awp_theme_style-inline-css' type='text/css'>
+@media screen and (max-width: 1024px) {	.csColumn {		clear: both !important;		float: none !important;		text-align: center !important;		margin-left:  10% !important;		margin-right: 10% !important;		width: 80% !important;	}	.csColumnGap {		display: none !important;	}}
+</style>
+<link rel='stylesheet' id='tablepress-default-css'  href='https://acolhe.ufsc.br/wp-content/plugins/tablepress/css/default.css?ver=1.8' type='text/css' media='all' />
+<link rel='stylesheet' id='tablepress-custom-css'  href='https://acolhe.ufsc.br/files/tablepress-custom.css?ver=158' type='text/css' media='all' />
+<link rel='stylesheet' id='jquery-ui-smoothness-css'  href='https://acolhe.ufsc.br/wp-content/plugins/contact-form-7/includes/js/jquery-ui/themes/smoothness/jquery-ui.min.css?ver=1.11.4' type='text/css' media='screen' />
+<link rel='stylesheet' id='slideshow-css3-css'  href='https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/styles/css3.css?ver=0.5' type='text/css' media='screen' />
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/jquery-migrate.js?ver=1.4.1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/mu-plugins/jquery-collapse-o-matic/collapse.min.js?ver=1.3.5'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/functions.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/ufsc.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/lib/jquery.pikachoose.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/lib/jquery.jcarousel.min.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/email-sharity/js/sharity.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/email-sharity/fancybox/source/jquery.fancybox.pack.js?v=2.1.4&#038;ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/js/fun_box.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/js/bootstrap.min.js?ver=4.7.4-RC1'></script>
+<link rel='https://api.w.org/' href='https://acolhe.ufsc.br/wp-json/' />
+<link rel='shortlink' href='https://acolhe.ufsc.br/' />
+<link rel="alternate" type="application/json+oembed" href="https://acolhe.ufsc.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Facolhe.ufsc.br%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://acolhe.ufsc.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Facolhe.ufsc.br%2F&#038;format=xml" />
+ 
+    <link href="/wp-content/mu-plugins/videojs/video-js.min.css" rel="stylesheet" />
+    <script src="/wp-content/mu-plugins/videojs/video.min.js" type="text/javascript"></script>
+   <script type="text/javascript">
+    _V_.options.flash.swf = "/wp-content/mu-plugins/videojs/video-js.swf";
+  </script>
+
+    <meta property="og:type" content="article"/><meta property="og:url" content="https://acolhe.ufsc.br/"/><meta property="og:title" content="Acolhe UFSC &#8211; Promovendo Saúde Mental na Universidade"/><meta property="og:description" content="Acolhe UFSC"/><meta property="og:image" content="https://secure.gravatar.com/avatar/ba6a7631e05090efc0afcb3d9bf36169?s=96&#038;d=mm&#038;r=g"/>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var thickboxL10n = {"next":"Próximo &gt;","prev":"&lt; Anterior","image":"Imagem","of":"de","close":"Fechar","loadingAnimation":"https:\/\/acolhe.ufsc.br\/wp-content\/plugins\/auto-thickbox\/images\/loadingAnimation.gif"};
+try{convertEntities(thickboxL10n);}catch(e){};;
+/* ]]> */
+</script>
+<link rel="icon" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-180x180.png" />
+<meta name="msapplication-TileImage" content="https://acolhe.ufsc.br/files/2025/10/cropped-icon_acolheufsc-270x270.png" />
+</head>
+<div id="barra-brasil">
+    <div id="barra-brasil">
+        <div id="wrapper-barra-brasil">
+            <script src="//barra.brasil.gov.br/barra.js" type="text/javascript"></script>
+        </div>
+    </div>
+</div>
+
+<div id="wrapper">
+    <header id="header">
+            <div id="header_grid" class="grid">
+            <div>
+                <ul id="shortcuts" class="hide_mobile">
+                    <li><a accesskey="1" href="#conteudo">Ir para o conteúdo <span>1</span></a></li>
+                    <li><a accesskey="2" href="#menu">Ir para o menu <span>2</span></a></li>
+                    <li><a accesskey="3" href="#busca">Ir para a busca <span>3</span></a></li>
+                    <li><a accesskey="4" href="#rodape">Ir para o rodapé <span>4</span></a></li>
+                </ul>
+                <ul id="topbar">
+                    <li><a accesskey="7" href="http://ufsc.br/acessibilidade/">Acessibilidade</a></li>
+                    <li><a accesskey="8" href="#" id="contrast">Alto Contraste</a></li>
+                    <li><a accesskey="9" href="/mapa-do-site">Mapa do Site</a></li>
+                </ul>
+                <div id="logo">
+                    <a href="https://acolhe.ufsc.br" accesskey="0" id="portal-logo">
+                        <img id="brasaoUfsc_Header" src="https://acolhe.ufsc.br/wp-content/themes/brasilGovInterno/img/brasao_site_ufsc.svg?ver=1792725975" alt="Brasão da UFSC: A parte central do brasão é composta por uma flâmula. Ela é azul na porção superior e amarela na inferior. Sobre o azul, à esquerda, cinco estrelas brancas formam o cruzeiro do sul; à direita, uma faixa branca tem o texto escrito em vermelho: ars et scientia. Centralizada na parte amarela, há uma roda dentada vermelha quebrada na seção inferior. Duas folhas verdes de palma estão encaixadas no eixo da roda. Uma folha pende para o lado direito e a outra para o lado esquerdo. Atrás da flâmula há uma tocha amarela, da qual enxergamos os extremos: acima, com o fogo desenhado em vermelho, e abaixo, a parte inferior do bastão. Do lado esquerdo da flâmula, há um ramo verde de carvalho e do lado direito um ramo verde de louro. A parte inferior do brasão é composta por uma faixa estreita vermelha, escrito em branco: Universidade Federal de Santa Catarina. Abaixo da faixa, escrito em fonte maiúscula azul: UFSC."/>
+                        <h1>Acolhe UFSC</h1>
+                    </a>
+                </div>
+                <form action="/" method="get" name="busca">
+                    <input type="text" placeholder="Buscar no portal" id="s" name="s"/>
+                    <input type="submit" id="submit" value="" />
+                </form>
+                <ul id="social" class="hide_mobile">
+                    <li><a href="https://pt-br.facebook.com/UniversidadeUFSC" title="Curta no Facebook" class="icon-facebook"></a></li>
+                    <li><a href="https://twitter.com/ufsc" title="Siga no Twitter" class="icon-twitter"></a></li>
+                    <li><a href="https://www.youtube.com/user/tvufsc" title="Vídeos no Youtube" class="icon-youtube"></a></li>
+                    <li><a href="https://www.instagram.com/universidadeufsc" title="Veja no Instagram" class="icon-camera"></a></li>
+                    <li><a href="/feed" title="Assine as atualizações via RSS" class="icon-feed"></a></li>
+                </ul>
+            </div>
+        </div>
+
+        
+        <div id="menu-nav">
+            <ul>
+                <li id="menu-link-nav-acessoRestrito">
+                    <a href="http://saudementalcomunidadeufsc.paginas.ufsc.br/wp-admin">
+                        Área Restrita                    </a>
+                    <a href="/?administradores" class="thickbox" title="Lista de Administradores deste Site">
+                        Administradores do Site                    </a>
+                </li>
+            </ul>
+            <a href="#dropmenu" class="menu-link"><span aria-hidden="true" class="icon-menu"></span> Menu</a>
+                    </div>
+    </header>
+    <section id="home" class="grid section group clearfix ">
+
+
+
+
+
+
+
+
+
+
+                
+<section id="home" class="section group clearfix">  
+
+    <div id="sidebar_left" name="menu">
+    <div id="menu_secundario_logo" class="hide_mobile">
+                <a id="atalho-navegacao" href="https://acolhe.ufsc.br">
+            <img src="https://acolhe.ufsc.br/files/2021/06/cropped-AcolheVertical.png" alt="Menu de Navegação"/>
+        </a>
+    </div>
+
+    <ul role='navigation'>
+        <li>
+            <dl id='margin_space'>
+                <div class="pagenav"><ul id="menu--menu-esquerdo-inicio" class="pagenav"><li id="menu-item-3155" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3155"><a  href="http://saudementalcomunidadeufsc.paginas.ufsc.br">Página Inicial</a></li>
+<li id="menu-item-3156" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3156"><a  href="https://acolhe.ufsc.br/acolhe/o-que-e-o-acolhe-ufsc/">O que é o Acolhe UFSC?</a></li>
+<li id="menu-item-3158" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3158"><a  href="https://acolhe.ufsc.br/acolhe/linha-do-tempo/">Linha do tempo de trabalhos em Saúde Mental na UFSC</a></li>
+<li id="menu-item-3157" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3157"><a  href="https://acolhe.ufsc.br/acolhe/quem-somos/">Quem somos?</a></li>
+</ul></div>            </dl>
+        </li>
+    </ul>
+    <ul id="nav_menu-9" class="widget widget_nav_menu"><li><h2>Serviços Disponíveis</h2><div class="pagenav"><ul id="menu--menu-esquerdo-servicos" class="menu"><li id="menu-item-2458" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2458"><a  href="https://acolhe.ufsc.br/acolhe/estudante-graduacao/">Estudantes de Graduação e Pós-Graduação</a></li>
+<li id="menu-item-2460" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2460"><a  href="https://acolhe.ufsc.br/acolhe/servicos-servidores-ufsc/">Servidores(as): Técnicos(as) e Docentes da UFSC</a></li>
+<li id="menu-item-3468" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3468"><a  href="https://acolhe.ufsc.br/acolhe/estudantes-educacao-basica/">Estudantes da Educação Básica</a></li>
+</ul></div></li></ul><ul id="nav_menu-8" class="widget widget_nav_menu"><li><h2>Acesso rápido</h2><div class="pagenav"><ul id="menu--menu-esquerdo-acesso-rapido" class="menu"><li id="menu-item-2451" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2451"><a  href="https://acolhe.ufsc.br/acolhe/guia-crise-ufsc/">Guia para situações de crise</a></li>
+<li id="menu-item-2457" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2457"><a  href="https://acolhe.ufsc.br/acolhe/urgencia-e-emergencia/">Urgência e Emergência</a></li>
+<li id="menu-item-2881" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2881"><a  href="https://acolhe.ufsc.br/acolhe/sugestoes-feedbacks/">Sugestões e Feedbacks</a></li>
+</ul></div></li></ul></div>
+<script>
+    "use strict";
+    var menus = document.querySelectorAll(".widget_nav_menu > li");
+    for(var i = 0; i < menus.length; i++) {
+        if(menus[i].children.length == 1) {
+            menus[i].remove();
+        }
+    }
+</script>
+	<div class="col" name="conteudo">
+	    <section id="content">
+
+    
+        
+        
+            <article class="post" id="post-777">
+                <h2><a href="https://acolhe.ufsc.br/">Acolhe UFSC &#8211; Promovendo Saúde Mental na Universidade</a></h2>
+
+                <div class="meta_header clearfix">
+                                                        </div>
+
+                <div class="content clearfix">
+
+                    <p><img class="wp-image-922 alignnone" src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/09/Banner-Acolhe.png" alt="Banner do Site: escrito Acolhe UFSC" width="770" /></p>
+<h3><strong>Boas vindas ao Acolhe UFSC!</strong></h3>
+<p>Este espaço foi criado para reafirmar o compromisso da UFSC com o acolhimento da sua comunidade, de modo a mantê-la múltipla, movente e democrática – elementos fundamentais para a promoção de saúde mental e para a formação humana. </p>
+<p>O <strong>Acolhe UFSC</strong> busca ser uma referência institucional em saúde mental, reunindo trabalhos internos e externos à universidade, articulando setores e serviços e movimentando uma contínua discussão sobre saúde mental na UFSC.</p>
+<p>Aqui você vai encontrar informações sobre trabalhos para o acolhimento de sujeitos em sofrimento; para a promoção de saúde mental por meio de intervenções coletivas; um guia para situações de crise; e a linha do tempo com trabalhos em saúde mental na UFSC.</p>
+<p>Para acessar os trabalhos, basta você seguir esse caminho:<br />
+grupo do qual pertence → campus → trabalhos de interesse</p>
+<p style="text-align: center"><strong>Que o Acolhe UFSC seja uma porta aberta para o sofrimento encontrar escuta, para a potencialização de transformações institucionais e para o bem-viver na UFSC.</strong></p>
+</p>
+<div class="container-campus-inicial"><a class="botao-quadrado-campus-inicial" href="https://acolhe.ufsc.br/estudante/">Estudantes de Graduação e Pós-Graduação</a><a class="botao-quadrado-campus-inicial" href="https://acolhe.ufsc.br/teste/servicos-servidores-ufsc/">Servidores(as): Técnicos(as) e Docentes</a><a class="botao-quadrado-campus-inicial" href="https://acolhe.ufsc.br/teste/estudantes-educacao-basica/">Estudantes da Educação Básica</a></div>                                    </div>
+                                        
+            </article>
+
+                    
+    
+        
+    
+        </article>
+
+</section>
+	</div>
+
+	<div id="sidebar_right">
+<div id="text-11" class="widget widget_text"><h2>Instagram</h2>			<div class="textwidget"><a href="https://www.instagram.com/acolheufsc/">
+<img src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/10/bt_insta-grad1.png" alt="Banner clicável: Instagram" style="width:100%"></a></div>
+		</div><div id="text-8" class="widget widget_text">			<div class="textwidget"><a href="http://saudementalcomunidadeufsc.paginas.ufsc.br/teste/guia-crise-ufsc/">
+<img src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/09/bt_fluxo-grad.png" alt="Banner clicável: fluxograma de ações para crises" style="width:100%">
+</a>
+
+<a href="http://saudementalcomunidadeufsc.paginas.ufsc.br/o-que-e-o-acolheufsc/linha-do-tempo/">
+<img src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/09/BT_linhatempo-grad.png" alt="Banner clicável: Linha do tempo de trabalhos em saúde mental na UFSC" style="width:100%">
+</a></div>
+		</div><div id="text-12" class="widget widget_text">			<div class="textwidget"><a href="http://saudementalcomunidadeufsc.paginas.ufsc.br/o-que-e-o-acolheufsc/urgencia-e-emergencia/">
+<img src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/10/BT_urgencia-grad1.png" alt="Banner clicável: Urgência e emergência" style="width:100%">
+</a></div>
+		</div><div id="text-9" class="widget widget_text">			<div class="textwidget"><p><a href="http://saudementalcomunidadeufsc.paginas.ufsc.br/sugestoes-feedbacks/"><br />
+<img src="http://saudementalcomunidadeufsc.paginas.ufsc.br/files/2025/09/BT_sugest-grad.png" alt="Banner clicável: Sugestões e Feedbacks" style="width:100%"><br />
+</a></p>
+</div>
+		</div>    <ul id='pu-contatos' class="last">
+        <li><h2>Contatos</h2>
+            <p>
+                cipapp@contato.ufsc.br            </p>
+        </li>
+    </ul>
+
+</div>
+
+
+</section>
+
+<footer id="footer" class="clearfix" name="footer">
+    <section id="rodape">
+        <script defer="defer" src="//barra.brasil.gov.br/barra.js" type="text/javascript"></script>
+        <div id="footer_links" class="grid clearfix" name="footer_links">
+                    <div id="sponsors">
+                    <dl>
+                <dt>
+                    <a href="http://setic.ufsc.br" target="_blank"><img src="https://acolhe.ufsc.br/wp-content/plugins/patrocinio/setic_ufsc.png"  alt="SeTIC" /></a>
+                </dt>
+                <dd></dd>
+            </dl>
+            <dl>
+                <dt>
+                    <a href="http://paginas.ufsc.br" target="_blank"><img src="https://acolhe.ufsc.br/wp-content/plugins/patrocinio/pag_ufsc.png" alt="Páginas UFSC" /></a>
+                </dt>
+                <dd></dd>
+            </dl>
+                </div>
+                </div>
+        <div id="footer-brasil"></div>
+    </section>
+</footer>
+
+<div class="extra-footer">
+    <ul>
+        <li> Desenvolvido com o CMS de código aberto <a href="https://br.wordpress.org/.org">Wordpress</a></li>
+        <li class="last-update">Última atualização do site foi em 26 de agosto 2026 - 8:55:00</li>
+    </ul>
+</div>
+
+<!-- Google tag (gtag.js) -->
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-2LJ98VTMN0'></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-2LJ98VTMN0');
+</script>
+
+<script src='https://google-analytics.com/ga.js'></script>
+<script type='text/javascript'>
+var pageTracker2 = _gat._getTracker('');
+pageTracker2._initData();
+pageTracker2._trackPageview();
+</script><script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/auto-thickbox/js/auto-thickbox.min.js?ver=20150514'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/core.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/widget.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/accordion.min.js?ver=1.11.4'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var wpcf7 = {"apiSettings":{"root":"https:\/\/acolhe.ufsc.br\/wp-json\/contact-form-7\/v1","namespace":"contact-form-7\/v1"},"recaptcha":{"messages":{"empty":"Please verify that you are not a robot."}},"jqueryUi":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-content/plugins/contact-form-7/includes/js/scripts.js?ver=4.9.2'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.11.4'></script>
+<script type='text/javascript'>
+jQuery(document).ready(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Fechar","currentText":"Hoje","monthNames":["janeiro","fevereiro","mar\u00e7o","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"monthNamesShort":["jan","fev","mar","abr","maio","jun","jul","ago","set","out","nov","dez"],"nextText":"Seguinte","prevText":"Anterior","dayNames":["domingo","segunda-feira","ter\u00e7a-feira","quarta-feira","quinta-feira","sexta-feira","s\u00e1bado"],"dayNamesShort":["dom","seg","ter","qua","qui","sex","s\u00e1b"],"dayNamesMin":["D","S","T","Q","Q","S","S"],"dateFormat":"d \\dd\\e MM \\dd\\e yy","firstDay":0,"isRTL":false});});
+</script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/button.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/jquery/ui/spinner.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://acolhe.ufsc.br/wp-includes/js/wp-embed.js?ver=4.7.4-RC1'></script>
+        <script type="text/javascript">
+            jQuery(document).ready(function() {
+                if (jQuery("#accordiondiv").length > 0) {
+                    jQuery("#accordiondiv").accordion({ active: false, collapsible: true });
+                }
+            });
+        </script>
+        

@@ -1,0 +1,73 @@
+depth,eps,origem,n_pred_pos,dimensao,n,pct
+4,0.0,"OOF (treino, 5 folds)",1707,academica,1218,71.35325131810194
+4,0.0,"OOF (treino, 5 folds)",1707,financeira,66,3.866432337434095
+4,0.0,"OOF (treino, 5 folds)",1707,mista,423,24.780316344463973
+4,0.0,"OOF (treino, 5 folds)",1707,indefinida,0,0.0
+4,0.0,árvore final no treino (in-sample),1637,academica,1413,86.31643249847282
+4,0.0,árvore final no treino (in-sample),1637,financeira,23,1.4050091631032375
+4,0.0,árvore final no treino (in-sample),1637,mista,201,12.278558338423947
+4,0.0,árvore final no treino (in-sample),1637,indefinida,0,0.0
+4,0.02,"OOF (treino, 5 folds)",1707,academica,1218,71.35325131810194
+4,0.02,"OOF (treino, 5 folds)",1707,financeira,66,3.866432337434095
+4,0.02,"OOF (treino, 5 folds)",1707,mista,423,24.780316344463973
+4,0.02,"OOF (treino, 5 folds)",1707,indefinida,0,0.0
+4,0.02,árvore final no treino (in-sample),1637,academica,1413,86.31643249847282
+4,0.02,árvore final no treino (in-sample),1637,financeira,23,1.4050091631032375
+4,0.02,árvore final no treino (in-sample),1637,mista,201,12.278558338423947
+4,0.02,árvore final no treino (in-sample),1637,indefinida,0,0.0
+4,0.05,"OOF (treino, 5 folds)",1707,academica,1352,79.203280609256
+4,0.05,"OOF (treino, 5 folds)",1707,financeira,66,3.866432337434095
+4,0.05,"OOF (treino, 5 folds)",1707,mista,289,16.9302870533099
+4,0.05,"OOF (treino, 5 folds)",1707,indefinida,0,0.0
+4,0.05,árvore final no treino (in-sample),1637,academica,1413,86.31643249847282
+4,0.05,árvore final no treino (in-sample),1637,financeira,23,1.4050091631032375
+4,0.05,árvore final no treino (in-sample),1637,mista,201,12.278558338423947
+4,0.05,árvore final no treino (in-sample),1637,indefinida,0,0.0
+5,0.0,"OOF (treino, 5 folds)",1853,academica,1112,60.01079330814895
+5,0.0,"OOF (treino, 5 folds)",1853,financeira,57,3.076092822450081
+5,0.0,"OOF (treino, 5 folds)",1853,mista,684,36.91311386940097
+5,0.0,"OOF (treino, 5 folds)",1853,indefinida,0,0.0
+5,0.0,árvore final no treino (in-sample),1893,academica,1326,70.04754358161648
+5,0.0,árvore final no treino (in-sample),1893,financeira,23,1.2150026413100898
+5,0.0,árvore final no treino (in-sample),1893,mista,544,28.73745377707343
+5,0.0,árvore final no treino (in-sample),1893,indefinida,0,0.0
+5,0.02,"OOF (treino, 5 folds)",1853,academica,1112,60.01079330814895
+5,0.02,"OOF (treino, 5 folds)",1853,financeira,57,3.076092822450081
+5,0.02,"OOF (treino, 5 folds)",1853,mista,684,36.91311386940097
+5,0.02,"OOF (treino, 5 folds)",1853,indefinida,0,0.0
+5,0.02,árvore final no treino (in-sample),1893,academica,1326,70.04754358161648
+5,0.02,árvore final no treino (in-sample),1893,financeira,23,1.2150026413100898
+5,0.02,árvore final no treino (in-sample),1893,mista,544,28.73745377707343
+5,0.02,árvore final no treino (in-sample),1893,indefinida,0,0.0
+5,0.05,"OOF (treino, 5 folds)",1853,academica,1289,69.56287101996762
+5,0.05,"OOF (treino, 5 folds)",1853,financeira,57,3.076092822450081
+5,0.05,"OOF (treino, 5 folds)",1853,mista,452,24.392876416621693
+5,0.05,"OOF (treino, 5 folds)",1853,indefinida,55,2.9681597409606044
+5,0.05,árvore final no treino (in-sample),1893,academica,1070,56.52403592181722
+5,0.05,árvore final no treino (in-sample),1893,financeira,23,1.2150026413100898
+5,0.05,árvore final no treino (in-sample),1893,mista,544,28.73745377707343
+5,0.05,árvore final no treino (in-sample),1893,indefinida,256,13.523507659799261
+6,0.0,"OOF (treino, 5 folds)",1555,academica,757,48.68167202572347
+6,0.0,"OOF (treino, 5 folds)",1555,financeira,41,2.6366559485530545
+6,0.0,"OOF (treino, 5 folds)",1555,mista,757,48.68167202572347
+6,0.0,"OOF (treino, 5 folds)",1555,indefinida,0,0.0
+6,0.0,árvore final no treino (in-sample),1586,academica,728,45.90163934426229
+6,0.0,árvore final no treino (in-sample),1586,financeira,23,1.450189155107188
+6,0.0,árvore final no treino (in-sample),1586,mista,835,52.64817150063052
+6,0.0,árvore final no treino (in-sample),1586,indefinida,0,0.0
+6,0.02,"OOF (treino, 5 folds)",1555,academica,757,48.68167202572347
+6,0.02,"OOF (treino, 5 folds)",1555,financeira,41,2.6366559485530545
+6,0.02,"OOF (treino, 5 folds)",1555,mista,757,48.68167202572347
+6,0.02,"OOF (treino, 5 folds)",1555,indefinida,0,0.0
+6,0.02,árvore final no treino (in-sample),1586,academica,728,45.90163934426229
+6,0.02,árvore final no treino (in-sample),1586,financeira,23,1.450189155107188
+6,0.02,árvore final no treino (in-sample),1586,mista,835,52.64817150063052
+6,0.02,árvore final no treino (in-sample),1586,indefinida,0,0.0
+6,0.05,"OOF (treino, 5 folds)",1555,academica,995,63.98713826366559
+6,0.05,"OOF (treino, 5 folds)",1555,financeira,43,2.765273311897106
+6,0.05,"OOF (treino, 5 folds)",1555,mista,517,33.247588424437296
+6,0.05,"OOF (treino, 5 folds)",1555,indefinida,0,0.0
+6,0.05,árvore final no treino (in-sample),1586,academica,728,45.90163934426229
+6,0.05,árvore final no treino (in-sample),1586,financeira,23,1.450189155107188
+6,0.05,árvore final no treino (in-sample),1586,mista,654,41.235813366960905
+6,0.05,árvore final no treino (in-sample),1586,indefinida,181,11.41235813366961

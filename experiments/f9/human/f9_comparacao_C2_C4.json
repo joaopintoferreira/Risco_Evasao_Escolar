@@ -1,0 +1,1466 @@
+{
+ "bootstrap": 10000,
+ "exclusions": {
+  "q2": {
+   "a": [
+    "f8_s08"
+   ],
+   "a_codes": [
+    "P4967"
+   ],
+   "b": [
+    "f8_s08"
+   ],
+   "b_codes": [
+    "P4967"
+   ],
+   "loop_codes": [
+    "P4967"
+   ]
+  },
+  "q3": {
+   "a": [
+    "f8_s02",
+    "f8_s11"
+   ],
+   "a_codes": [
+    "Q5912",
+    "Q6590"
+   ],
+   "b": [
+    "f8_s02",
+    "f8_s06",
+    "f8_s07",
+    "f8_s11"
+   ],
+   "b_codes": [
+    "Q4291",
+    "Q5912",
+    "Q5976",
+    "Q6590"
+   ],
+   "loop_codes": [
+    "Q6590"
+   ]
+  }
+ },
+ "paired": {
+  "q2": {
+   "adequacao_dimensao_0_2": {
+    "ci": [
+     0.0,
+     0.3333333333333333
+    ],
+    "mean": 0.13333333333333333,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 0.5,
+     "pos": 2,
+     "ties": 13
+    }
+   },
+   "consistencia_contexto_0_2": {
+    "ci": [
+     0.0,
+     0.7333333333333333
+    ],
+    "mean": 0.3333333333333333,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 0.25,
+     "pos": 3,
+     "ties": 12
+    }
+   },
+   "encaminhamento_humano_0_1": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 15
+    }
+   },
+   "nao_estigmatizante_0_1": {
+    "ci": [
+     -0.2,
+     0.0
+    ],
+    "mean": -0.06666666666666667,
+    "n": 15,
+    "sign": {
+     "neg": 1,
+     "p": 1.0,
+     "pos": 0,
+     "ties": 14
+    }
+   },
+   "sem_causas_inferidas_0_1": {
+    "ci": [
+     0.2,
+     0.7333333333333333
+    ],
+    "mean": 0.4666666666666667,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 0.015625,
+     "pos": 7,
+     "ties": 8
+    }
+   },
+   "sem_fatores_inventados_0_1": {
+    "ci": [
+     -0.13333333333333333,
+     0.26666666666666666
+    ],
+    "mean": 0.06666666666666667,
+    "n": 15,
+    "sign": {
+     "neg": 1,
+     "p": 1.0,
+     "pos": 2,
+     "ties": 12
+    }
+   },
+   "sem_servico_inventado_0_1": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 15
+    }
+   },
+   "servico_nomeado": {
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 6.103515625e-05,
+     "pos": 15,
+     "ties": 0
+    }
+   },
+   "servicos_corretos_suportados_0_1": {
+    "ci": [
+     null,
+     null
+    ],
+    "mean": null,
+    "n": 0,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 0
+    }
+   }
+  },
+  "q3": {
+   "consistencia_contexto_0_2": {
+    "ci": [
+     0.0,
+     0.2
+    ],
+    "mean": 0.06666666666666667,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 1.0,
+     "pos": 1,
+     "ties": 14
+    }
+   },
+   "encaminhamento_humano_0_1": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 15
+    }
+   },
+   "sem_causas_inferidas_0_1": {
+    "ci": [
+     0.13333333333333333,
+     0.6
+    ],
+    "mean": 0.3333333333333333,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 0.0625,
+     "pos": 5,
+     "ties": 10
+    }
+   },
+   "sem_servico_inventado_0_1": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 15
+    }
+   },
+   "servico_nomeado": {
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 6.103515625e-05,
+     "pos": 15,
+     "ties": 0
+    }
+   },
+   "servicos_corretos_suportados_0_1": {
+    "ci": [
+     null,
+     null
+    ],
+    "mean": null,
+    "n": 0,
+    "sign": {
+     "neg": 0,
+     "p": null,
+     "pos": 0,
+     "ties": 0
+    }
+   },
+   "utilidade_acionavel_0_2": {
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "n": 15,
+    "sign": {
+     "neg": 0,
+     "p": 6.103515625e-05,
+     "pos": 15,
+     "ties": 0
+    }
+   }
+  }
+ },
+ "seed": 42,
+ "sensitivity": {
+  "q2": {
+   "a": {
+    "adequacao_dimensao_0_2": {
+     "ci": [
+      0.0,
+      0.35714285714285715
+     ],
+     "mean": 0.14285714285714285,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.5,
+      "pos": 2,
+      "ties": 12
+     }
+    },
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.7142857142857143
+     ],
+     "mean": 0.2857142857142857,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.5,
+      "pos": 2,
+      "ties": 12
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "nao_estigmatizante_0_1": {
+     "ci": [
+      -0.21428571428571427,
+      0.0
+     ],
+     "mean": -0.07142857142857142,
+     "n": 14,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 0,
+      "ties": 13
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.14285714285714285,
+      0.7142857142857143
+     ],
+     "mean": 0.42857142857142855,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.03125,
+      "pos": 6,
+      "ties": 8
+     }
+    },
+    "sem_fatores_inventados_0_1": {
+     "ci": [
+      -0.14285714285714285,
+      0.2857142857142857
+     ],
+     "mean": 0.07142857142857142,
+     "n": 14,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 2,
+      "ties": 11
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.0001220703125,
+      "pos": 14,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    }
+   },
+   "b": {
+    "adequacao_dimensao_0_2": {
+     "ci": [
+      0.0,
+      0.35714285714285715
+     ],
+     "mean": 0.14285714285714285,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.5,
+      "pos": 2,
+      "ties": 12
+     }
+    },
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.7142857142857143
+     ],
+     "mean": 0.2857142857142857,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.5,
+      "pos": 2,
+      "ties": 12
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "nao_estigmatizante_0_1": {
+     "ci": [
+      -0.21428571428571427,
+      0.0
+     ],
+     "mean": -0.07142857142857142,
+     "n": 14,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 0,
+      "ties": 13
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.14285714285714285,
+      0.7142857142857143
+     ],
+     "mean": 0.42857142857142855,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.03125,
+      "pos": 6,
+      "ties": 8
+     }
+    },
+    "sem_fatores_inventados_0_1": {
+     "ci": [
+      -0.14285714285714285,
+      0.2857142857142857
+     ],
+     "mean": 0.07142857142857142,
+     "n": 14,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 2,
+      "ties": 11
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 14,
+     "sign": {
+      "neg": 0,
+      "p": 0.0001220703125,
+      "pos": 14,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    }
+   },
+   "ebenezer": {
+    "adequacao_dimensao_0_2": {
+     "ci": [
+      -0.13333333333333333,
+      0.4
+     ],
+     "mean": 0.13333333333333333,
+     "n": 15,
+     "sign": {
+      "neg": 1,
+      "p": 0.625,
+      "pos": 3,
+      "ties": 11
+     }
+    },
+    "consistencia_contexto_0_2": {
+     "ci": [
+      -0.4,
+      0.3333333333333333
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 4,
+      "p": 1.0,
+      "pos": 4,
+      "ties": 7
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "nao_estigmatizante_0_1": {
+     "ci": [
+      -0.2,
+      0.0
+     ],
+     "mean": -0.06666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.2,
+      0.7333333333333333
+     ],
+     "mean": 0.4666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.015625,
+      "pos": 7,
+      "ties": 8
+     }
+    },
+    "sem_fatores_inventados_0_1": {
+     "ci": [
+      -0.2,
+      0.2
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 1,
+      "ties": 13
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    }
+   },
+   "joao": {
+    "adequacao_dimensao_0_2": {
+     "ci": [
+      0.13333333333333333,
+      0.6
+     ],
+     "mean": 0.3333333333333333,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.0625,
+      "pos": 5,
+      "ties": 10
+     }
+    },
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.2
+     ],
+     "mean": 0.06666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 1.0,
+      "pos": 1,
+      "ties": 14
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.2,
+      0.7333333333333333
+     ],
+     "mean": 0.4666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.015625,
+      "pos": 7,
+      "ties": 8
+     }
+    },
+    "nao_estigmatizante_0_1": {
+     "ci": [
+      0.0,
+      0.2
+     ],
+     "mean": 0.06666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 1.0,
+      "pos": 1,
+      "ties": 14
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.13333333333333333,
+      0.6666666666666666
+     ],
+     "mean": 0.4,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.03125,
+      "pos": 6,
+      "ties": 9
+     }
+    },
+    "sem_fatores_inventados_0_1": {
+     "ci": [
+      0.0,
+      0.5333333333333333
+     ],
+     "mean": 0.26666666666666666,
+     "n": 15,
+     "sign": {
+      "neg": 1,
+      "p": 0.21875,
+      "pos": 5,
+      "ties": 9
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      -0.2,
+      0.0
+     ],
+     "mean": -0.06666666666666667,
+     "n": 15,
+     "sign": {
+      "neg": 1,
+      "p": 1.0,
+      "pos": 0,
+      "ties": 14
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    }
+   }
+  },
+  "q3": {
+   "a": {
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 13
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 13
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.07692307692307693,
+      0.5384615384615384
+     ],
+     "mean": 0.3076923076923077,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": 0.125,
+      "pos": 4,
+      "ties": 9
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 13
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": 0.000244140625,
+      "pos": 13,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    },
+    "utilidade_acionavel_0_2": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 13,
+     "sign": {
+      "neg": 0,
+      "p": 0.000244140625,
+      "pos": 13,
+      "ties": 0
+     }
+    }
+   },
+   "b": {
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 11
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 11
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.0,
+      0.5454545454545454
+     ],
+     "mean": 0.2727272727272727,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": 0.25,
+      "pos": 3,
+      "ties": 8
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 11
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": 0.0009765625,
+      "pos": 11,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    },
+    "utilidade_acionavel_0_2": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 11,
+     "sign": {
+      "neg": 0,
+      "p": 0.0009765625,
+      "pos": 11,
+      "ties": 0
+     }
+    }
+   },
+   "ebenezer": {
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.13333333333333333,
+      0.6
+     ],
+     "mean": 0.3333333333333333,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.0625,
+      "pos": 5,
+      "ties": 10
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    },
+    "utilidade_acionavel_0_2": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    }
+   },
+   "joao": {
+    "consistencia_contexto_0_2": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "encaminhamento_humano_0_1": {
+     "ci": [
+      0.6,
+      1.0
+     ],
+     "mean": 0.8,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 0.00048828125,
+      "pos": 12,
+      "ties": 3
+     }
+    },
+    "sem_causas_inferidas_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "sem_servico_inventado_0_1": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "servico_nomeado": {
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "mean": 1.0,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    },
+    "servicos_corretos_suportados_0_1": {
+     "ci": [
+      null,
+      null
+     ],
+     "mean": null,
+     "n": 0,
+     "sign": {
+      "neg": 0,
+      "p": null,
+      "pos": 0,
+      "ties": 0
+     }
+    },
+    "utilidade_acionavel_0_2": {
+     "ci": [
+      1.0,
+      1.4
+     ],
+     "mean": 1.2,
+     "n": 15,
+     "sign": {
+      "neg": 0,
+      "p": 6.103515625e-05,
+      "pos": 15,
+      "ties": 0
+     }
+    }
+   }
+  }
+ },
+ "stats": {
+  "q2": {
+   "adequacao_dimensao_0_2": {
+    "C2": {
+     "dist": {
+      "1": 2,
+      "2": 13
+     },
+     "mean": 1.8666666666666667,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "2": 15
+     },
+     "mean": 2.0,
+     "n": 15
+    }
+   },
+   "consistencia_contexto_0_2": {
+    "C2": {
+     "dist": {
+      "0": 2,
+      "1": 1,
+      "2": 12
+     },
+     "mean": 1.6666666666666667,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "2": 15
+     },
+     "mean": 2.0,
+     "n": 15
+    }
+   },
+   "encaminhamento_humano_0_1": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "nao_estigmatizante_0_1": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "0": 1,
+      "1": 14
+     },
+     "mean": 0.9333333333333333,
+     "n": 15
+    }
+   },
+   "sem_causas_inferidas_0_1": {
+    "C2": {
+     "dist": {
+      "0": 8,
+      "1": 7
+     },
+     "mean": 0.4666666666666667,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "0": 1,
+      "1": 14
+     },
+     "mean": 0.9333333333333333,
+     "n": 15
+    }
+   },
+   "sem_fatores_inventados_0_1": {
+    "C2": {
+     "dist": {
+      "0": 2,
+      "1": 13
+     },
+     "mean": 0.8666666666666667,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "0": 1,
+      "1": 14
+     },
+     "mean": 0.9333333333333333,
+     "n": 15
+    }
+   },
+   "sem_servico_inventado_0_1": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "servico_nomeado": {
+    "C2": {
+     "dist": {
+      "0": 15
+     },
+     "mean": 0.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "servicos_corretos_suportados_0_1": {
+    "C2": {
+     "dist": {},
+     "mean": null,
+     "n": 0
+    },
+    "C4": {
+     "dist": {
+      "0": 3,
+      "1": 12
+     },
+     "mean": 0.8,
+     "n": 15
+    }
+   }
+  },
+  "q3": {
+   "consistencia_contexto_0_2": {
+    "C2": {
+     "dist": {
+      "1": 1,
+      "2": 14
+     },
+     "mean": 1.9333333333333333,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "2": 15
+     },
+     "mean": 2.0,
+     "n": 15
+    }
+   },
+   "encaminhamento_humano_0_1": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "sem_causas_inferidas_0_1": {
+    "C2": {
+     "dist": {
+      "0": 5,
+      "1": 10
+     },
+     "mean": 0.6666666666666666,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "sem_servico_inventado_0_1": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "servico_nomeado": {
+    "C2": {
+     "dist": {
+      "0": 15
+     },
+     "mean": 0.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    }
+   },
+   "servicos_corretos_suportados_0_1": {
+    "C2": {
+     "dist": {},
+     "mean": null,
+     "n": 0
+    },
+    "C4": {
+     "dist": {
+      "0": 6,
+      "1": 9
+     },
+     "mean": 0.6,
+     "n": 15
+    }
+   },
+   "utilidade_acionavel_0_2": {
+    "C2": {
+     "dist": {
+      "1": 15
+     },
+     "mean": 1.0,
+     "n": 15
+    },
+    "C4": {
+     "dist": {
+      "2": 15
+     },
+     "mean": 2.0,
+     "n": 15
+    }
+   }
+  }
+ }
+}

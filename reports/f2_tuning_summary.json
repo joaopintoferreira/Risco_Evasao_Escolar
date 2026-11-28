@@ -1,0 +1,35 @@
+{
+  "best_config": {
+    "RF": {
+      "config_id": 10,
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 10,
+        "max_features": 0.7,
+        "max_depth": 8
+      },
+      "selected_is_previous": false
+    },
+    "XGB": {
+      "config_id": 4,
+      "params": {
+        "subsample": 0.8,
+        "reg_lambda": 5.0,
+        "n_estimators": 100,
+        "min_child_weight": 1,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.8
+      },
+      "selected_is_previous": false
+    }
+  },
+  "best_reference": "XGB_tuned",
+  "n_configs_evaluated": 42,
+  "elapsed_s": 82.4,
+  "tree_depth": 5,
+  "tree_thresholds": {
+    "f2": 0.14705882352941177,
+    "f1": 0.43434343434343436
+  }
+}

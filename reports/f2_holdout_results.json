@@ -1,0 +1,66 @@
+{
+  "n": 885,
+  "n_dropout": 284,
+  "prevalence": 0.32090395480225986,
+  "auc": 0.8806449344988401,
+  "pr_auc": 0.8000674292190394,
+  "thresholds": {
+    "F2": {
+      "threshold": 0.14705882352941177,
+      "precision": 0.5234215885947047,
+      "recall": 0.9049295774647887,
+      "f1": 0.6632258064516129,
+      "n_pred_pos": 491
+    },
+    "F1": {
+      "threshold": 0.43434343434343436,
+      "precision": 0.7651515151515151,
+      "recall": 0.7112676056338029,
+      "f1": 0.7372262773722628,
+      "n_pred_pos": 264
+    }
+  },
+  "bands": {
+    "baixa": {
+      "n": 570,
+      "n_dropout": 65,
+      "taxa_holdout": 0.11403508771929824,
+      "ic95": [
+        0.09048406112381369,
+        0.14275382194356934
+      ],
+      "ic95_meia_largura": 0.026134880409877825,
+      "taxa_oof_treino": 0.11540130151843818,
+      "oof_dentro_do_ic": true
+    },
+    "média": {
+      "n": 157,
+      "n_dropout": 79,
+      "taxa_holdout": 0.5031847133757962,
+      "ic95": [
+        0.42583733690582143,
+        0.5803799601118655
+      ],
+      "ic95_meia_largura": 0.07727131160302206,
+      "taxa_oof_treino": 0.47007042253521125,
+      "oof_dentro_do_ic": true
+    },
+    "alta": {
+      "n": 158,
+      "n_dropout": 140,
+      "taxa_holdout": 0.8860759493670886,
+      "ic95": [
+        0.8271111290942389,
+        0.926712362517312
+      ],
+      "ic95_meia_largura": 0.04980061671153657,
+      "taxa_oof_treino": 0.9069069069069069,
+      "oof_dentro_do_ic": true
+    }
+  },
+  "criterio": {
+    "taxas_crescentes": true,
+    "oof_dentro_do_ic_em_todas": true,
+    "faixas_mantêm-se": true
+  }
+}

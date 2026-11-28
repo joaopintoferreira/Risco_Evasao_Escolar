@@ -1,0 +1,18 @@
+{
+  "csv_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "rows": 4424,
+  "columns": 37,
+  "transformations": [
+    "strip() nos nomes das colunas"
+  ],
+  "class_counts": {
+    "Graduate": 2209,
+    "Dropout": 1421,
+    "Enrolled": 794
+  },
+  "split_file": "data/processed/split_indices.json",
+  "split_file_sha256": "c63132aa020cf5d8d25ba08ac79d423257b4bacc7532556a35ef35a6d2795cfa",
+  "n_train": 3539,
+  "n_test": 885,
+  "seed": 42
+}

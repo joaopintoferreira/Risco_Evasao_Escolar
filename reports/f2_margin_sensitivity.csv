@@ -1,0 +1,7 @@
+X_pp,convention,d_recall_pp,recall_ok,d_f1_pp,f1_ok
+5,F2 (beta=2),0.17590149516271136,True,-4.796705271013558,True
+5,F1,-3.8698328935795945,True,-2.1257715601478155,True
+5,TODAS (as 4 verificações),,True,,
+3,F2 (beta=2),0.17590149516271136,True,-4.796705271013558,False
+3,F1,-3.8698328935795945,False,-2.1257715601478155,True
+3,TODAS (as 4 verificações),,False,,

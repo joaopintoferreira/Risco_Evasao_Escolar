@@ -1,0 +1,545 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+
+\sloppy
+
+\title{Desenvolvimento de um Sistema Inteligente Integrando Machine Learning, LLM e RAG para Predição do Risco de Evasão e Personalização do Apoio à Aprendizagem}
+
+\author{João Pinto Ferreira, Ebenézer Pedro}
+
+\address{Curso da Engenharia de Computação\\{}
+  Universidade Federal de Santa Catarina (UFSC), Campus Araranguá\\{}
+  Araranguá -- SC, Brasil
+  \email{jocifer95@gmail.com, mariamaoca503@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{resumo}
+  A evasão estudantil é um dos problemas mais persistentes da educação, com impactos econômicos, sociais e institucionais relevantes. Este artigo apresenta a proposta de um sistema inteligente cujo eixo central é o uso de modelos preditivos explicáveis como contexto para um agente conversacional baseado em Grandes Modelos de Linguagem (LLM). Um modelo de \textit{Machine Learning}, treinado com conjuntos de dados da literatura, estima o risco de evasão e fornece informações explicativas -- como o caminho de classificação de uma árvore de decisão e os fatores associados à predição --, que são estruturadas e incorporadas ao contexto do LLM para personalizar o apoio à aprendizagem, de modo que predições distintas levem a respostas distintas. A recuperação de materiais educacionais (RAG) complementa esse contexto. São apresentados trabalhos relacionados, uma fundamentação teórica (predição de evasão, técnicas de ML, explicabilidade, LLM, integração e RAG), a justificativa preliminar da técnica escolhida, a estratégia de integração e exemplos ilustrativos. As decisões descritas são propostas de projeto fundamentadas na literatura; a implementação e a avaliação experimental permanecem como etapas futuras.
+\end{resumo}
+
+\begin{abstract}
+  Student dropout remains one of the most persistent problems in education, with relevant economic, social, and institutional impacts. This paper presents a proposal for an intelligent system whose central axis is the use of explainable predictive models as context for a conversational agent based on Large Language Models (LLM). A Machine Learning model, trained on datasets from the literature, estimates dropout risk and provides explanatory information -- such as the classification path of a decision tree and the factors associated with the prediction --, which are structured and added to the LLM context to personalize learning support, so that different predictions lead to different responses. Retrieval of educational materials (RAG) complements this context. The paper presents related work, a theoretical background (dropout prediction, ML techniques, explainability, LLMs, integration, and RAG), the preliminary justification of the chosen technique, the integration strategy, and illustrative examples. The decisions described are project proposals grounded in the literature; implementation and experimental evaluation remain future steps.
+\end{abstract}
+
+\section{Introdução}
+
+A evasão escolar e acadêmica é um fenômeno multidimensional que compromete a eficácia dos sistemas educacionais em todos os níveis de ensino, gerando prejuízos individuais (interrupção de trajetórias de formação e de mobilidade social) e institucionais (perda de recursos financeiros, comprometimento de indicadores de qualidade e de legitimidade das instituições) \cite{carballo2025,nti2026}. Estudos recentes mostram que fatores acadêmicos, socioeconômicos, demográficos e comportamentais interagem de forma complexa na determinação do risco de abandono, o que torna a simples observação de notas ou frequência insuficiente para uma atuação preventiva eficaz \cite{nti2026}.
+
+Nesse contexto, o uso de técnicas de \textit{Machine Learning} (ML) tem se consolidado como uma abordagem eficaz para a predição precoce do risco de evasão, permitindo às instituições de ensino direcionar recursos de forma proativa, em vez de reagir somente após o surgimento de sinais explícitos de desengajamento, como reprovações ou faltas recorrentes \cite{carballo2025}. Algoritmos de conjunto (\textit{ensemble}), como \textit{Random Forest} e XGBoost, têm apresentado desempenho superior a modelos mais simples (como regressão logística) na maioria dos estudos revisados, sobretudo quando combinados a técnicas de Inteligência Artificial Explicável (XAI), como SHAP (\textit{SHapley Additive exPlanations}), que permitem interpretar quais variáveis mais influenciam a predição de cada estudante e, assim, fundamentar intervenções pedagógicas personalizadas \cite{nti2026,carballo2025}.
+
+Paralelamente, o avanço dos Grandes Modelos de Linguagem (\textit{Large Language Models} -- LLM) tem impulsionado o desenvolvimento de assistentes conversacionais (\textit{chatbots}) capazes de oferecer suporte educacional individualizado, tirando dúvidas, orientando processos acadêmicos e fornecendo explicações didáticas em linguagem natural \cite{swacha2025}. Contudo, LLMs de uso geral estão sujeitos a alucinações -- a geração de conteúdo incorreto ou não fundamentado em fontes confiáveis --, o que é particularmente problemático em contextos acadêmicos, nos quais a confiabilidade e a rastreabilidade da informação são essenciais \cite{petrillo2025}. A técnica de Geração Aumentada por Recuperação (\textit{Retrieval-Augmented Generation} -- RAG) surge como resposta a essa limitação, ancorando as respostas do modelo em documentos previamente validados (como materiais didáticos, regulamentos institucionais ou registros acadêmicos), o que reduz alucinações e aumenta a transparência e a verificabilidade das respostas geradas \cite{swacha2025,petrillo2025}.
+
+Embora existam trabalhos consistentes tanto na predição de evasão via ML \cite{nti2026,carballo2025} quanto na construção de chatbots educacionais baseados em RAG \cite{swacha2025,petrillo2025}, a literatura recente começa a combinar as duas frentes, em geral na forma de relatórios, mensagens ou painéis gerados a partir das explicações de um modelo preditivo \cite{susnjak2024,davazdahemami2025,rodrigues2026,wang2025} (Subseção~\ref{sec:integracao}). Menos explorado, nos trabalhos que identificamos, é o uso das informações explicativas da própria predição -- como o caminho de classificação de uma árvore de decisão -- como contexto estruturado de um agente conversacional que dialoga com o estudante, de modo que predições distintas produzam comportamentos distintos e verificáveis do agente.
+
+Este é o foco do presente trabalho, e a orientação recebida do professor o reforça: utilizar modelos preditivos explicáveis e conjuntos de dados da literatura, incorporando a predição ao contexto de um agente conversacional e demonstrando como predições diferentes fazem o LLM responder de maneira diferente. O problema de pesquisa é, assim, \textbf{como integrar modelos de \textit{Machine Learning} para predição do risco de evasão com um assistente educacional baseado em LLM e RAG, de forma a identificar padrões de risco e oferecer apoio personalizado à aprendizagem, com ênfase em como as predições e suas explicações podem ser fornecidas como contexto ao LLM}. Os papéis são distintos: o modelo preditivo estima o risco e fornece informações explicativas; o LLM as utiliza para formular respostas personalizadas em linguagem natural, tratando a predição como uma estimativa, e não como uma certeza.
+
+O objetivo geral é propor e fundamentar a arquitetura de um sistema que utilize a saída explicável de um modelo preditivo de risco de evasão como contexto de um agente conversacional baseado em LLM e RAG. Os objetivos específicos são:
+
+\begin{itemize}
+  \item revisar a literatura e os conjuntos de dados disponíveis sobre predição de evasão, explicabilidade, LLM e RAG;
+  \item comparar, na fundamentação teórica, técnicas de ML aplicáveis à classificação do risco, avaliando a árvore de decisão como candidata inicial;
+  \item definir uma estratégia para estruturar a classificação, o caminho de decisão e os fatores explicativos como contexto do LLM;
+  \item demonstrar, por meio de exemplos, como predições distintas orientam respostas distintas do agente;
+  \item avaliar a viabilidade técnica da proposta, considerando ferramentas e modelos que não dependam de APIs pagas.
+\end{itemize}
+
+O restante deste artigo está organizado da seguinte forma: a Seção~\ref{sec:relacionados} apresenta os trabalhos relacionados, tanto na predição de evasão quanto em chatbots educacionais baseados em RAG e na integração entre ambos; a Seção~\ref{sec:fundamentacao} traz a fundamentação teórica; a Seção~\ref{sec:desenvolvimento} descreve o desenvolvimento proposto, incluindo as escolhas realizadas, a justificativa da técnica, a estratégia de integração, exemplos ilustrativos, a viabilidade técnica e as decisões em aberto; por fim, são apresentadas as considerações finais desta etapa do projeto.
+
+\section{Trabalhos Relacionados}
+\label{sec:relacionados}
+
+Os trabalhos relacionados identificados para este projeto foram organizados em três frentes complementares: (i) predição de evasão por meio de \textit{Machine Learning}, com foco em explicabilidade e em sistemas de alerta precoce; (ii) \textit{chatbots} educacionais baseados em LLM e RAG; e (iii) integração entre predição explicável e LLM no contexto educacional.
+
+\subsection{Predição de evasão com Machine Learning e explicabilidade}
+
+Nti e Ramanayake \cite{nti2026} propõem um \textit{framework} de IA explicável para predição de evasão em plataformas de educação online personalizada, treinando modelos \textit{Random Forest} e XGBoost sobre um conjunto de dados público contendo informações demográficas, padrões de aprendizagem e preferências individuais dos estudantes. Os autores aplicam SHAP para gerar explicações tanto globais quanto em nível de instância, permitindo identificar os fatores que mais influenciam o risco de evasão de cada estudante e propor um \textit{framework} de intervenção com quatro categorias (apoio acadêmico, engajamento comportamental, alertas orientados por dados e apoio ao bem-estar/orientação). Um resultado relevante do estudo é que o estilo de aprendizagem (\textit{learning style}), embora usado pelo modelo como preditor, não apresenta diferença significativa nas taxas reais de evasão entre grupos, reforçando a literatura que já questiona a validade instrucional desse construto.
+
+Carballo-Mendívil et al. \cite{carballo2025} apresentam um sistema de alerta precoce baseado exclusivamente em dados coletados no momento da matrícula (antes do início das aulas), utilizando XGBoost sobre um conjunto histórico de quase 40.000 estudantes de uma universidade pública mexicana. O modelo final alcançou AUC-ROC de 0,69 e \textit{recall} de 88\% para a classe de evasão, priorizando a sensibilidade (minimizar falsos negativos) sobre a precisão, decisão justificada pelo custo institucional mais alto de não identificar um estudante em risco real. Os autores também utilizam SHAP para identificar os principais preditores (idade, desempenho no ensino médio, admissão condicionada, sobrecarga familiar e restrições econômicas) e discutem a integração do modelo a um sistema institucional de acompanhamento de trajetória estudantil, reforçando a importância de vincular a predição a fluxos de intervenção reais.
+
+Buscas complementares na literatura em português confirmam a robustez desse campo de pesquisa: revisões sistemáticas recentes \cite{remi2026} apontam que fatores socioeconômicos, acadêmicos e institucionais são consistentemente identificados como preditores críticos de evasão, e que árvores de decisão, redes neurais e SVMs alcançam boa acurácia na identificação precoce de estudantes em risco, ainda que a heterogeneidade dos conjuntos de dados e a falta de padronização das métricas de avaliação permaneçam desafios. Também foram localizados diversos trabalhos aplicando ML à evasão em instituições brasileiras (institutos federais, universidades públicas e redes de ensino privadas), reforçando a viabilidade prática dessa abordagem, em geral limitando-se à sinalização de risco; a combinação com LLM é discutida na Subseção~\ref{sec:integracao}.
+
+\subsection{Chatbots educacionais baseados em LLM e RAG}
+
+Swacha e Gracel \cite{swacha2025} realizam uma revisão sistemática de 47 trabalhos sobre \textit{chatbots} RAG aplicados à educação, classificando-os quanto ao público-alvo (estudantes ou professores), ao propósito de suporte (aprendizagem, acesso a conhecimento-fonte, questões organizacionais, seleção de disciplinas, geração de questões, entre outros), ao escopo temático e ao LLM utilizado (predominando variantes do GPT da OpenAI). Um achado central da revisão é a ausência, na literatura analisada, de estudos que avaliem o efeito real desses \textit{chatbots} sobre os objetivos educacionais a que se destinam (por exemplo, melhoria de desempenho ou retenção), o que os autores apontam como uma lacuna crítica a ser preenchida por pesquisas futuras -- lacuna que o projeto aqui proposto também busca considerar ao vincular o \textit{chatbot} a um indicador objetivo (o risco de evasão).
+
+Petrillo, Awasare e Rehman \cite{petrillo2025} apresentam o ALES (\textit{Augmented LLM-Based Engagement System}), um \textit{chatbot} acadêmico de domínio específico que integra RAG a partir de fontes acadêmicas validadas (DOAJ, CORE, PubMed Central, repositórios institucionais), geração automática de citações em formatos acadêmicos (APA, IEEE) e salvaguardas éticas (recusa de pedidos que configurem desonestidade acadêmica, sinalização de conteúdo gerado por IA). O trabalho é fundamentado em uma revisão sistemática de 76 estudos, que revelou que apenas 18\% dos sistemas revisados ofereciam formatação estruturada de citações e menos de 10\% implementavam salvaguardas éticas robustas, evidenciando um cenário fragmentado que a arquitetura modular do ALES busca endereçar.
+
+Buscas adicionais indicam a existência de iniciativas nacionais na mesma linha, como o assistente ``Sabiá'', um \textit{chatbot} de IA generativa baseado em LLM e RAG voltado ao suporte de estudantes de ensino superior no acesso a informações institucionais dispersas em documentos e sítios eletrônicos da universidade, com arquitetura replicável para diferentes contextos institucionais \cite{sabia2025}. De modo geral, os trabalhos desta subseção evidenciam que chatbots RAG têm sido empregados majoritariamente para acesso a conhecimento (institucional ou de domínio) e apoio pontual à aprendizagem, sem condicionar o comportamento do assistente a um perfil de risco calculado por um modelo preditivo. Os trabalhos que se aproximam dessa combinação são discutidos a seguir.
+
+\subsection{Integração entre predição explicável e LLM}
+\label{sec:integracao}
+
+Fora do domínio educacional, há iniciativas que usam LLM para tornar acessíveis as saídas de modelos preditivos. O TalkToModel \cite{slack2022} é um sistema de diálogo para explicar modelos tabulares, no qual um LLM traduz as perguntas do usuário em operações sobre o modelo (como predição e explicação) e compõe as respostas em linguagem natural. Martens et al. \cite{martens2024} propõem as XAIstories, narrativas geradas por LLM a partir de explicações SHAP, e relatam que mais de 90\% do público geral consultado considerou convincentes as narrativas de SHAP. Zytek et al. \cite{zytek2024} apresentam o Explingo, composto por um narrador (que transforma explicações em texto) e um avaliador, e concluem que LLMs podem gerar narrativas de alta qualidade, sobretudo quando guiados por poucos exemplos, embora a avaliação automática em domínios complexos permaneça desafiadora.
+
+No domínio educacional, Susnjak \cite{susnjak2024} propõe um framework que une ML transparente e análise prescritiva (incluindo simulações do tipo ``e se'') e utiliza o ChatGPT para gerar feedback legível a estudantes em risco de não conclusão, em dois estudos de caso sobre cerca de 7.000 estudantes. Davazdahemami, Delen e Delen \cite{davazdahemami2025} combinam redes neurais profundas (acurácia de 86\% sobre 13 anos de dados de calouros), SHAP e IA generativa que traduz as atribuições em recomendações de intervenção apresentadas em um painel para gestores. Rodrigues et al. \cite{rodrigues2026}, em um estudo brasileiro sobre educação a distância ($N$ = 1.591.482), extraem explicações de um modelo de evasão e as fornecem ao GPT-4o para gerar relatórios para estudantes, professores e gestores; 30 relatórios foram avaliados por 20 professores e 10 representantes administrativos, com alta intenção de uso. Wang et al. \cite{wang2025}, em um curso online conduzido por agentes LLM, propõem um framework de predição de evasão adaptado ao progresso do curso e um agente que gera e-mails personalizados para reengajar estudantes em risco, aplicado a mais de 3.000 estudantes. Por fim, Mihoubi et al. \cite{mihoubi2025}, em um preprint, combinam RAG e \textit{prompt engineering} para recuperar estratégias de intervenção associadas ao risco previsto.
+
+Esses trabalhos mostram que explicações de modelos preditivos podem ser convertidas em linguagem natural por LLM e que isso é bem aceito por usuários. Nos trabalhos identificados, porém, a saída costuma ser um relatório, um e-mail ou um painel dirigido a gestores e docentes; as explicações são em geral atribuições \textit{post hoc} (SHAP); alguns recorrem a LLM proprietários (ChatGPT \cite{susnjak2024}, GPT-4o \cite{rodrigues2026}); e a avaliação é predominantemente perceptiva. Menos explorados, até onde esta busca (não exaustiva) alcançou, são: (a) o uso do caminho de decisão intrínseco de uma árvore como contexto estruturado de um agente que dialoga com o estudante; (b) a demonstração controlada de que, para a mesma pergunta, predições distintas produzem respostas distintas; (c) o uso de modelos abertos, sem APIs pagas; e (d) o tratamento explícito da predição como estimativa incerta pelo agente. Esses pontos delimitam a contribuição pretendida por este projeto.
+
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+Esta seção discute as técnicas estudadas para tratar o problema do projeto e relaciona cada uma delas ao contexto educacional, destacando vantagens, limitações e requisitos.
+
+\subsection{Predição do risco de evasão acadêmica}
+
+Do ponto de vista computacional, a predição de evasão é um problema de classificação supervisionada: dado o vetor de atributos de um estudante, estima-se sua classe (por exemplo, evasão ou permanência) ou a probabilidade associada. A própria definição de evasão varia entre estudos: Carballo-Mendívil et al. \cite{carballo2025} consideram evadido quem não se matricula em quatro períodos consecutivos; Nti e Ramanayake \cite{nti2026} usam uma variável binária; e o conjunto de Realinho et al. \cite{realinho2022} adota três classes (evasão, matriculado e graduado). Essa operacionalização simplifica um fenômeno complexo e deve ser explicitada em qualquer experimento \cite{carballo2025}.
+
+As variáveis relevantes são orientadas por teorias de integração acadêmica e social e de fatores externos \cite{tinto1975,bean1985}: desempenho acadêmico prévio, condições socioeconômicas e familiares, demografia, percepções e engajamento. O momento da predição importa: modelos baseados apenas em dados de matrícula tendem a ter desempenho moderado (AUC de cerca de 0,69 em \cite{carballo2025}), ao passo que modelos que incorporam o desempenho em semestres iniciais alcançam acurácias bem mais altas \cite{kemper2020,carballo2025}. A Tabela~\ref{tab:dados} resume conjuntos de dados identificados.
+
+\begin{table}[ht]
+\centering
+\caption{Conjuntos de dados identificados na literatura.}
+\label{tab:dados}
+\small
+\begin{tabular}{p{0.20\linewidth}p{0.14\linewidth}p{0.28\linewidth}p{0.23\linewidth}}
+\toprule
+Conjunto & Tamanho & Conteúdo & Observações \\
+\midrule
+UCI -- \textit{Predict Students' Dropout and Academic Success} \cite{realinho2022} & 4.424 estudantes; 36 atributos & Dados de matrícula (trajetória acadêmica, demografia, fatores socioeconômicos) e desempenho ao fim do 1º e do 2º semestres; 3 classes, com forte desbalanceamento & Público; instituição de ensino superior portuguesa; usado em estudos comparativos de classificadores \cite{villar2024} \\
+\midrule
+\textit{Personalized Learning and Adaptive Education} (Kaggle) \cite{nti2026} & 10.000 registros; 15 atributos & Engajamento em curso online, estilo de aprendizagem e indicador de evasão & Público; os próprios autores indicam campos parcialmente sintéticos e baixa representatividade institucional \cite{nti2026} \\
+\midrule
+Dados institucionais de matrícula \cite{carballo2025} & Cerca de 39.000 estudantes (2014--2024) & Perfil socioeconômico, acadêmico e perceptivo na matrícula & Não compartilhado por razões de privacidade; instituição única \cite{carballo2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os principais desafios são: desbalanceamento de classes \cite{nti2026,carballo2025}; vazamento de informação (uso de variáveis posteriores ao momento da predição) \cite{carballo2025}; representatividade limitada, já que a maioria dos estudos usa uma única instituição \cite{nti2026,carballo2025}; viés de autorrelato em questionários \cite{carballo2025}; uso de atributos demográficos, que exige auditoria de equidade \cite{nti2026,carballo2025}; e a natureza associativa, e não causal, das relações aprendidas \cite{nti2026}. No Brasil, o tratamento de dados de estudantes também deve observar a Lei Geral de Proteção de Dados \cite{lgpd2018}.
+
+\subsection{Técnicas de Machine Learning para classificação do risco}
+
+\textbf{Regressão logística} é um modelo linear cujos coeficientes são interpretáveis e que serve de referência (\textit{baseline}), mas captura mal relações não lineares; em \cite{nti2026}, obteve a menor acurácia entre os modelos avaliados (0,654). \textbf{Árvores de decisão} (CART \cite{breiman1984}) particionam recursivamente o espaço de atributos; cada predição corresponde a um caminho da raiz a uma folha, isto é, a uma conjunção de condições legível por humanos. Exigem pouco pré-processamento, mas tendem a sobreajustar, são instáveis a pequenas variações nos dados, produzem árvores enviesadas quando uma classe domina e, na implementação do \textit{scikit-learn}, não tratam variáveis categóricas nativamente \cite{sklearn2026}. Em \cite{nti2026}, a árvore atingiu acurácia de 0,678, abaixo dos modelos de conjunto, sobre um conjunto parcialmente sintético; Kemper et al. \cite{kemper2020} também a empregam na predição de evasão.
+
+\textbf{\textit{Random Forest}} \cite{breiman2001} agrega várias árvores treinadas em amostras aleatórias por votação, o que melhora a estabilidade e o desempenho (acurácia de 0,788 em \cite{nti2026}; AUC de 0,705 em \cite{carballo2025}), ao custo de a predição não corresponder mais a um único caminho, exigindo explicações \textit{post hoc}. O \textbf{XGBoost} \cite{chen2016} constrói árvores sequencialmente para corrigir os erros das anteriores; obteve acurácia de 0,800 em \cite{nti2026} e, com ajuste do limiar de decisão, \textit{recall} de 0,91 em \cite{carballo2025}, mas requer ajuste de hiperparâmetros e também depende de explicações \textit{post hoc}. Outras técnicas (SVM, redes neurais, $k$-vizinhos, aprendizado profundo \cite{davazdahemami2025}) aparecem na literatura \cite{carballo2025}, porém tendem a ser menos interpretáveis e mais custosas, razão pela qual não são priorizadas neste projeto.
+
+Com classes desbalanceadas, a acurácia isolada é insuficiente; recomenda-se reportar precisão, \textit{recall}, F1 e AUC, e calibrar o limiar de decisão conforme o custo relativo de falsos negativos e falsos positivos \cite{carballo2025}. A Tabela~\ref{tab:tecnicas} compara as técnicas quanto à adequação ao projeto.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação das técnicas de ML consideradas.}
+\label{tab:tecnicas}
+\small
+\begin{tabular}{p{0.14\linewidth}p{0.20\linewidth}p{0.24\linewidth}p{0.27\linewidth}}
+\toprule
+Técnica & Explicação disponível & Evidência na literatura & Limitações e requisitos \\
+\midrule
+Regressão logística & Coeficientes (global) & Acurácia 0,654 \cite{nti2026}; AUC 0,690 \cite{carballo2025} & Relações lineares; serve como \textit{baseline} \\
+\midrule
+Árvore de decisão & Caminho raiz--folha (intrínseca, local e global) & Acurácia 0,678 \cite{nti2026}; usada em \cite{kemper2020} & Instável e propensa a sobreajuste; requer limite de profundidade e validação cruzada \cite{sklearn2026} \\
+\midrule
+\textit{Random Forest} & Importâncias; SHAP/LIME (\textit{post hoc}) & Acurácia 0,788 \cite{nti2026}; AUC 0,705 \cite{carballo2025} & Sem caminho único; explicação \textit{post hoc} \\
+\midrule
+XGBoost & SHAP/LIME (\textit{post hoc}) & Acurácia 0,800 \cite{nti2026}; \textit{recall} 0,91 \cite{carballo2025} & Ajuste de hiperparâmetros; explicação \textit{post hoc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretabilidade e explicabilidade}
+
+Interpretabilidade refere-se à capacidade de apresentar o funcionamento de um modelo em termos compreensíveis por humanos \cite{doshi2017}. Distinguem-se modelos intrinsecamente interpretáveis, como árvores rasas, e explicações \textit{post hoc} de modelos complexos; Rudin \cite{rudin2019} defende que, em decisões de alto impacto, modelos interpretáveis devem ser preferidos a explicações aproximadas de modelos opacos. As explicações podem ser globais (o que o modelo aprendeu) ou locais (por que um estudante recebeu determinada predição).
+
+Em uma árvore de decisão, a explicação local é o próprio caminho percorrido pelo estudante: o scikit-learn permite recuperar os nós atravessados por uma amostra (\texttt{decision\_path}) e exportar a árvore em formato textual (\texttt{export\_text}) \cite{sklearn2026}. Como o caminho é a computação do modelo, a explicação é fiel por construção; a distribuição de classes na folha fornece uma estimativa de probabilidade, grosseira quando a folha tem poucos exemplos. Para modelos de conjunto, SHAP \cite{lundberg2017} atribui a cada atributo uma contribuição aditiva à predição individual, e LIME \cite{ribeiro2016} ajusta um modelo local simples; ambos foram usados em \cite{nti2026,carballo2025}. Nagy e Molontay \cite{nagy2024} combinam importância por permutação, gráficos de dependência parcial e SHAP para interpretar modelos de evasão, em estudo restrito a uma única universidade técnica. Técnicas distintas podem destacar variáveis diferentes: Carballo-Mendívil et al. \cite{carballo2025} observam que a importância por divisões e os valores SHAP não coincidem, e \cite{nti2026} relata que a comparação entre LIME, \textit{break-down} e SHAP revela informações distintas.
+
+Há limitações importantes: as explicações descrevem associações, não causas \cite{nti2026}; uma explicação coerente não garante uma predição correta, e erros de predição afetam o feedback dado ao estudante \cite{saqr2024}; e árvores podem mudar substancialmente com pequenas variações nos dados \cite{sklearn2026}. Portanto, qualquer uso das explicações como contexto de um agente deve preservar a incerteza da predição.
+
+\subsection{Modelos de linguagem de grande escala}
+
+LLMs são redes neurais baseadas na arquitetura \textit{Transformer} \cite{vaswani2017}, treinadas em grandes corpora para prever o próximo \textit{token}. Uma de suas propriedades mais relevantes para este projeto é a aprendizagem em contexto: o comportamento do modelo pode ser orientado por instruções e exemplos fornecidos no \textit{prompt}, sem atualizar seus pesos \cite{brown2020}. É por esse mecanismo que informações sobre a predição -- fornecidas no contexto -- podem alterar a resposta gerada.
+
+Em educação, LLMs oferecem diálogo, explicação, apoio à escrita e \textit{tutoring} \cite{kasneci2023,swacha2025}. Suas limitações incluem alucinações \cite{ji2023}, dificuldade de atualizar ou ampliar o conhecimento \cite{swacha2025}, preocupações com privacidade e integridade acadêmica \cite{petrillo2025} e variabilidade das respostas. Na literatura revisada por Swacha e Gracel \cite{swacha2025}, predominam modelos proprietários da família GPT (36 ocorrências), seguidos pelos LLaMA (15 ocorrências). Modelos de pesos abertos, como Llama 2 \cite{touvron2023}, Mistral 7B \cite{jiang2023} e Llama 3 \cite{dubey2024}, permitem execução local sem APIs pagas, mas sua qualidade em português e sua aderência a instruções devem ser verificadas empiricamente, assim como as respectivas licenças.
+
+\subsection{Integração entre modelos preditivos e LLM}
+
+A literatura sugere cinco estratégias para fornecer a saída de um modelo preditivo a um LLM: (i) narração de explicações, em que atribuições como SHAP são convertidas em texto \cite{martens2024,zytek2024}; (ii) diálogo sobre o modelo, em que o LLM traduz perguntas em operações sobre o modelo \cite{slack2022}; (iii) inclusão da predição e das explicações no \textit{prompt} para gerar feedback prescritivo ou relatórios \cite{susnjak2024,davazdahemami2025,rodrigues2026}; (iv) agentes de intervenção acionados pela predição \cite{wang2025}; e (v) combinação com RAG para recuperar estratégias de intervenção \cite{mihoubi2025}.
+
+A estratégia deste projeto combina as estratégias (iii) e (v) em um agente que dialoga com o estudante, com quatro princípios derivados da literatura: (a) \textbf{fidelidade}: o LLM só deve mencionar fatores presentes no contexto, que é construído de forma determinística a partir do modelo; (b) \textbf{incerteza}: a predição é apresentada como estimativa \cite{saqr2024}; (c) \textbf{equidade e cuidado}: atributos protegidos não compõem o contexto e fatores não modificáveis não são usados para atribuir culpa ao estudante \cite{nti2026,carballo2025}; e (d) \textbf{supervisão humana}: casos de risco elevado são encaminhados a profissionais, e a predição apoia, mas não substitui, o julgamento docente \cite{nti2026,carballo2025}.
+
+\subsection{RAG e recuperação de informações}
+
+O RAG \cite{lewis2020} utiliza a consulta para recuperar documentos relevantes e os fornece como contexto adicional à geração. Em educação, permite ancorar as respostas em materiais didáticos e normas institucionais, reduzindo alucinações e aumentando a verificabilidade \cite{swacha2025,petrillo2025}. Seus requisitos são um \textit{corpus} curado, uma representação vetorial dos documentos e um índice de busca; suas limitações incluem falhas de recuperação, uso inadequado do conteúdo recuperado pelo gerador e custo adicional por consulta \cite{swacha2025}. Neste projeto, os papéis são complementares: a predição indica \textit{quem} precisa de qual tipo de apoio e \textit{por quê}; o RAG fornece \textit{o quê} recomendar (materiais, serviços e orientações confiáveis).
+
+\section{Desenvolvimento}
+\label{sec:desenvolvimento}
+
+Esta seção descreve as escolhas realizadas para as duas frentes do sistema -- o módulo de predição de risco de evasão e o módulo conversacional --, relaciona-as à fundamentação teórica e distingue o que está documentado do que é proposta. \textbf{Até esta etapa, o grupo realizou a revisão da literatura e a definição da arquitetura; não foram executados treinamentos de modelos, experimentos ou geração de respostas por LLM. Assim, não há resultados próprios reportados, e todas as etapas de implementação descritas são decisões de projeto ou atividades planejadas.} Os resultados numéricos citados na seção provêm dos trabalhos referenciados e não foram reproduzidos pelo grupo.
+
+\subsection{Abordagens consideradas e escolhas preliminares}
+
+A Tabela~\ref{tab:escolhas} resume as opções consideradas, as escolhas preliminares e seu status. ``Proposta'' indica decisão de projeto a ser validada; ``em aberto'' indica decisão ainda não tomada. Nenhum item é classificado como implementado.
+
+\subsection{Justificativa da técnica escolhida}
+
+A árvore de decisão foi escolhida preliminarmente como modelo inicial com base nos critérios a seguir, e a escolha será confirmada após a comparação experimental com as alternativas.
+
+\textbf{Adequação ao problema.} Árvores são classificadores adequados a dados tabulares com atributos mistos e foram empregadas na predição de evasão \cite{kemper2020}. Contudo, em \cite{nti2026} apresentaram acurácia inferior à dos modelos de conjunto (0,678 contra 0,788 e 0,800), ainda que em um conjunto parcialmente sintético. Isso torna o desempenho preditivo o principal risco da escolha e justifica o uso de \textit{Random Forest} e XGBoost como referência.
+
+\begin{table}[ht]
+\centering
+\caption{Opções consideradas e escolhas preliminares.}
+\label{tab:escolhas}
+\small
+\begin{tabular}{p{0.11\linewidth}p{0.16\linewidth}p{0.19\linewidth}p{0.11\linewidth}p{0.19\linewidth}}
+\toprule
+Componente & Opções consideradas & Escolha preliminar & Status & Critério principal \\
+\midrule
+Dados & UCI \cite{realinho2022}; Kaggle \cite{nti2026}; dados institucionais & UCI como conjunto principal; Kaggle e institucional descartados nesta fase & Proposta & Acesso público; variáveis de matrícula e de desempenho; privacidade \\
+\midrule
+Modelo preditivo & Regressão logística; árvore de decisão; \textit{Random Forest}; XGBoost; redes neurais & Árvore de decisão de profundidade limitada como modelo inicial; os demais como referência de desempenho & Proposta; confirmação em aberto & Explicabilidade intrínseca; uso como contexto do LLM; custo \\
+\midrule
+Explicação & Caminho de decisão; SHAP; LIME & Caminho de decisão (principal); SHAP para os modelos de conjunto de referência & Proposta & Fidelidade; possibilidade de estruturar o contexto \\
+\midrule
+LLM & APIs proprietárias; modelos de pesos abertos \cite{touvron2023,jiang2023,dubey2024} & Modelo aberto executado localmente; modelo específico em aberto & Proposta; modelo em aberto & Sem APIs pagas; privacidade; qualidade em português \\
+\midrule
+RAG & Sem RAG; RAG sobre materiais educacionais & RAG como componente complementar & Proposta; \textit{corpus} em aberto & Verificabilidade; redução de alucinações \cite{swacha2025,petrillo2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Capacidade de explicar.} A árvore oferece explicação intrínseca e fiel: o caminho percorrido é a própria computação do modelo \cite{sklearn2026,rudin2019}. Nos modelos de conjunto, a explicação depende de técnicas \textit{post hoc}, cujos resultados podem divergir entre si \cite{carballo2025,nti2026}.
+
+\textbf{Uso das explicações como contexto do LLM.} O caminho raiz--folha pode ser convertido, por regras determinísticas, em uma lista curta de condições, que cabe com folga em um \textit{prompt}; as atribuições SHAP, por serem numéricas e por atributo, exigiriam uma etapa adicional de narração \cite{martens2024,zytek2024}. Essa vantagem é uma hipótese de projeto, a ser verificada.
+
+\textbf{Disponibilidade e adequação dos dados.} O conjunto UCI \cite{realinho2022} é público, tabular, de pequeno porte e reúne atributos de matrícula e de desempenho. Por ser de uma instituição portuguesa, sua representatividade para o contexto brasileiro é limitada.
+
+\textbf{Custo computacional.} Árvores e \textit{Random Forest} são treinadas em CPU com o \textit{scikit-learn} \cite{pedregosa2011}; espera-se custo baixo para um conjunto de 4.424 registros, o que deve ser confirmado. O LLM será de pesos abertos, sem APIs pagas.
+
+\textbf{Limitações, riscos e condições.} Árvores são instáveis \cite{sklearn2026}; a predição é uma estimativa e pode estar errada \cite{saqr2024}; atributos demográficos exigem auditoria de equidade \cite{nti2026,carballo2025}; e a rotulagem de um estudante como ``em risco'' pode estigmatizá-lo, o que exige supervisão humana \cite{carballo2025}. A árvore será mantida se seu \textit{recall} para a classe de evasão e seu F1 ficarem dentro de uma margem aceitável em relação aos modelos de referência (margem em aberto); caso contrário, avaliar-se-á um modelo de conjunto com SHAP ou uma árvore rasa auxiliar que aproxime o modelo de referência.
+
+\subsection{Dados e preparação}
+
+O conjunto UCI \cite{realinho2022} será obtido do repositório público. As decisões de preparação planejadas são: (i) definir o momento da predição, com três cenários -- apenas dados de matrícula, matrícula mais 1º semestre, e matrícula mais 1º e 2º semestres --, evitando vazamento \cite{carballo2025}; (ii) definir o alvo, binário (evasão contra não evasão) ou de três classes, o que está em aberto; (iii) tratar o desbalanceamento por ponderação de classes, \textit{undersampling} ou SMOTE \cite{nti2026,carballo2025}; (iv) usar partição estratificada e validação cruzada \cite{nti2026,carballo2025}; e (v) excluir do contexto do LLM atributos protegidos e sensíveis (como sexo, nacionalidade e estado civil), conforme o princípio de equidade discutido na Seção~\ref{sec:fundamentacao}, mantendo-os, se necessário, apenas para auditoria de equidade do modelo.
+
+\subsection{Pipeline proposto}
+
+A Figura~\ref{fig:arquitetura} apresenta o fluxo planejado; as etapas correspondem às atividades de projeto listadas a seguir, todas planejadas: (1) obtenção e preparação dos dados; (2) treinamento e avaliação do modelo preditivo; (3) identificação da classe prevista, da probabilidade estimada e do caminho de decisão; (4) estruturação dessas informações como contexto; (5) recuperação, por RAG, de materiais educacionais; (6) geração de respostas personalizadas para diferentes cenários de risco; e (7) avaliação das predições, das explicações e das respostas.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, text width=3.1cm, minimum height=1.0cm},
+  arr/.style={-{Stealth[length=5pt]}}
+]
+  \node[box] (dados) {Dados do estudante (atributos do conjunto)};
+  \node[box, right=0.6cm of dados] (modelo) {Modelo preditivo explicável (árvore de decisão)};
+  \node[box, right=0.6cm of modelo] (saida) {Classe, probabilidade, caminho de decisão e fatores};
+
+  \node[box, below=0.7cm of modelo] (pergunta) {Pergunta do estudante};
+  \node[box, below=0.6cm of pergunta] (agente) {Agente conversacional (LLM de pesos abertos)};
+  \node[box, left=0.6cm of agente] (rag) {Materiais educacionais recuperados (RAG)};
+  \node[box] (construtor) at (agente -| saida) {Construtor de contexto (regras determinísticas)};
+  \node[box, below=0.6cm of agente] (resposta) {Resposta personalizada e encaminhamento humano};
+
+  \draw[arr] (dados) -- (modelo);
+  \draw[arr] (modelo) -- (saida);
+  \draw[arr] (saida) -- (construtor);
+  \draw[arr] (construtor) -- (agente);
+  \draw[arr] (rag) -- (agente);
+  \draw[arr] (pergunta) -- (agente);
+  \draw[arr] (agente) -- (resposta);
+\end{tikzpicture}
+\caption{Arquitetura proposta: a saída explicável do modelo preditivo é estruturada como contexto do LLM, junto à pergunta do estudante e aos materiais recuperados.}
+\label{fig:arquitetura}
+\end{figure}
+
+\subsection{Estratégia de integração entre o modelo preditivo e o LLM}
+
+A integração segue a separação de papéis indicada na Introdução: o modelo preditivo estima o risco e explica a estimativa; o LLM formula a resposta. Propõe-se que o contexto seja construído por código, e não pelo LLM, a partir de quatro blocos: (a) a predição (classe e probabilidade estimada); (b) o caminho de decisão, convertido em condições legíveis a partir dos nós atravessados pela amostra \cite{sklearn2026}; (c) fatores salientes, separados em acionáveis e não acionáveis; e (d) limitações e política de comunicação. O quadro a seguir ilustra o formato proposto, com valores hipotéticos.
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\footnotesize\ttfamily\raggedright
+[PREDIÇÃO] risco estimado: ALTO; probabilidade estimada: 0,78 (78 de 100 estudantes de treino na folha)\\[0pt]
+[CAMINHO] 1) unidades aprovadas no 1º semestre $\leq$ 2: verdadeiro; 2) mensalidades em dia: verdadeiro\\[0pt]
+[FATORES ACIONÁVEIS] baixo número de unidades aprovadas\\[0pt]
+[FATORES NÃO ACIONÁVEIS] (omitidos do contexto)\\[0pt]
+[LIMITAÇÕES] estimativa estatística; pode estar errada; não é diagnóstico\\[0pt]
+[POLÍTICA] não afirmar que o estudante vai evadir; citar apenas fatores listados; sugerir contato humano; usar apenas materiais recuperados
+\end{minipage}}
+\end{center}
+
+O \textit{prompt} de sistema do agente deve instruir: tratar a predição como estimativa; não revelar rótulos de forma estigmatizante; mencionar apenas fatores presentes no contexto; adaptar o foco do apoio aos fatores acionáveis; recomendar contato humano em risco elevado; e basear recomendações de materiais e serviços nos documentos recuperados. A influência do contexto sobre o comportamento do LLM decorre da aprendizagem em contexto \cite{brown2020}, e sua intensidade com modelos pequenos é uma questão empírica a verificar.
+
+\subsection{Exemplos ilustrativos}
+
+A Tabela~\ref{tab:exemplos} mostra como três predições distintas, para a mesma pergunta de um estudante (``Estou com dificuldade no curso e pensando em desistir. O que você me aconselha?''), devem orientar respostas distintas. \textbf{Os cenários e as respostas foram elaborados pelos autores para ilustrar o comportamento-alvo do agente; os valores são hipotéticos, as respostas não foram geradas por um LLM nem avaliadas, e não constituem resultados experimentais.}
+
+Nos três cenários a pergunta é a mesma; o que muda é o contexto derivado da predição e de sua explicação, e com ele o foco do apoio (acadêmico, financeiro ou de acolhimento). Ao mesmo tempo, em todos os cenários o agente preserva a cautela de que se trata de uma estimativa. A verificação de que um LLM de pesos abertos realmente produz essas diferenças é uma etapa de avaliação planejada.
+
+\subsection{Viabilidade técnica}
+
+\textbf{Modelo preditivo.} O \textit{scikit-learn} \cite{pedregosa2011} implementa árvores, \textit{Random Forest} e a recuperação de caminhos de decisão, e executa em CPU; o conjunto UCI é pequeno, de modo que se espera baixo custo computacional (a confirmar). \textbf{LLM.} Modelos de pesos abertos \cite{touvron2023,jiang2023,dubey2024} podem ser executados localmente, eventualmente com quantização, por meio de ferramentas de inferência de código aberto; o hardware disponível ao grupo ainda será levantado e condicionará o tamanho do modelo. \textbf{RAG.} Estão previstos modelos de \textit{embeddings} e um índice vetorial de código aberto, como o FAISS, empregado em um dos sistemas sintetizados em \cite{petrillo2025}. \textbf{Privacidade e licenças.} A execução local evita o envio de dados a terceiros, e a licença de cada modelo e conjunto de dados deve ser verificada \cite{lgpd2018}. \textbf{Limitações.} Modelos pequenos podem ignorar parte do contexto ou ter qualidade inferior em português; o conjunto UCI tem origem portuguesa; e a avaliação com avaliadores humanos tem custo.
+
+\begin{table}[ht]
+\centering
+\caption{Predições distintas e comportamento esperado do agente (exemplos hipotéticos).}
+\label{tab:exemplos}
+\small
+\begin{tabular}{p{0.13\linewidth}p{0.28\linewidth}p{0.44\linewidth}}
+\toprule
+Cenário & Contexto fornecido & Comportamento esperado e resposta ilustrativa \\
+\midrule
+A: risco alto, fator acadêmico & Risco estimado alto; caminho: poucas unidades aprovadas no 1º semestre; mensalidades em dia & Reconhece a dificuldade sem afirmar que o estudante vai evadir; foca em apoio acadêmico. ``Percebo que o semestre está sendo difícil. Podemos montar um plano de estudo para as disciplinas em que você teve mais dificuldade e verificar monitorias disponíveis; também recomendo conversar com seu tutor.'' \\
+\midrule
+B: risco alto, fator financeiro & Risco estimado alto; caminho: pendência financeira e ausência de bolsa; muitas unidades aprovadas & Reconhece o bom desempenho como fator protetor; foca em apoio financeiro e administrativo, sem reforço acadêmico desnecessário. ``Seu desempenho acadêmico está bom, o que é um ótimo ponto de partida. Se a preocupação é financeira, vale procurar o setor de assistência estudantil para conhecer as opções de apoio.'' \\
+\midrule
+C: risco baixo & Risco estimado baixo; caminho: muitas unidades aprovadas; sem pendências & Não presume risco; explora o motivo da dúvida e reforça a continuidade, mantendo cautela. ``Pelo que posso observar, seu percurso vem sendo consistente. Quer me contar o que está motivando a vontade de desistir? Talvez uma conversa com a coordenação ajude.'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Avaliação planejada}
+
+Planeja-se avaliar em três camadas. Predição: validação cruzada estratificada; precisão, \textit{recall}, F1 e AUC; comparação entre regressão logística, árvore, \textit{Random Forest} e XGBoost; e calibração do limiar \cite{carballo2025}. Explicação: concisão do caminho (profundidade e número de condições), estabilidade entre partições e comparação com SHAP nos modelos de conjunto. Resposta: testes de contraste, com pergunta fixa e contextos variados, avaliados por um roteiro (consistência com o contexto, ausência de fatores inventados, adequação ao fator acionável, tom não estigmatizante, encaminhamento humano em risco elevado), com métricas de fidelidade e relevância usadas em avaliações de RAG \cite{swacha2025} e avaliação por docentes, como em \cite{rodrigues2026}; o uso de um LLM como avaliador exigirá cautela \cite{zytek2024}.
+
+\subsection{Decisões em aberto, limitações e próximas etapas}
+
+\textbf{Decisões em aberto:} alvo binário ou de três classes; momento da predição; margem aceitável de desempenho da árvore frente aos modelos de referência; LLM de pesos abertos específico; composição do corpus do RAG; e protocolo de avaliação das respostas. \textbf{Limitações identificadas:} conjunto de dados de uma instituição portuguesa; relações de natureza associativa \cite{nti2026}; instabilidade das árvores \cite{sklearn2026}; variabilidade e possível desatenção ao contexto por parte do LLM; busca bibliográfica não exaustiva; e ausência de avaliação com estudantes reais. \textbf{Próximas etapas:} obter e preparar o conjunto UCI; treinar e comparar os modelos; implementar o construtor de contexto; montar o protótipo com LLM aberto e RAG; produzir e avaliar as respostas nos cenários de contraste; e consolidar os resultados.
+
+\section{Considerações Finais}
+
+Este artigo apresentou a segunda etapa de um projeto que integra predição explicável do risco de evasão e um agente conversacional baseado em LLM e RAG. Em linha com a orientação do professor, o eixo central passou a ser o uso da classificação preditiva e de suas explicações -- em especial, o caminho de decisão de uma árvore -- como contexto que personaliza o comportamento do agente, tratando a predição como estimativa. A fundamentação teórica comparou técnicas de ML, explicabilidade, LLM, integração e RAG, e levou à escolha preliminar de uma árvore de decisão como modelo inicial, condicionada à comparação com modelos de conjunto, cujo desempenho tende a ser superior em parte da literatura. Os exemplos apresentados são ilustrativos e não constituem resultados. As próximas etapas envolvem a implementação do pipeline, a comparação experimental dos modelos, a construção do protótipo com LLM de pesos abertos e RAG, e a avaliação das respostas em cenários de contraste.
+
+\renewcommand{\refname}{Referências}
+\begin{thebibliography}{99}
+
+\bibitem{nti2026}
+Nti, I. K. and Ramanayake, S. (2026)
+``Explainable machine learning for student dropout prediction and tailored interventions in online personalized education''.
+\textit{Discover Artificial Intelligence}, v.~6, n.~288.
+Disponível em: \url{https://doi.org/10.1007/s44163-026-01016-6}.
+
+\bibitem{carballo2025}
+Carballo-Mendívil, B., Arellano-González, A., Ríos-Vázquez, N. J. and Lizardi-Duarte, M. d. P. (2025)
+``Predicting Student Dropout from Day One: XGBoost-Based Early Warning System Using Pre-Enrollment Data''.
+\textit{Applied Sciences}, v.~15, n.~9202.
+Disponível em: \url{https://doi.org/10.3390/app15169202}.
+
+\bibitem{swacha2025}
+Swacha, J. and Gracel, M. (2025)
+``Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications''.
+\textit{Applied Sciences}, v.~15, n.~4234.
+Disponível em: \url{https://doi.org/10.3390/app15084234}.
+
+\bibitem{petrillo2025}
+Petrillo, A., Awasare, K. and Rehman, M. (2025)
+``The ALES Platform: State-of-the-Art and Gap Analysis for an Academic LLM Chatbot''.
+\textit{Procedia Computer Science}, v.~274, p.~359--372.
+Disponível em: \url{https://doi.org/10.1016/j.procs.2025.12.036}.
+
+\bibitem{remi2026}
+Autores diversos (2026)
+``Fatores determinantes da evasão no ensino superior: uma análise sistemática com foco em abordagens de Machine Learning''.
+\textit{Revista Multidisciplinar Integrada -- REMI}, v.~2, n.~7, p.~1--16.
+Disponível em: \url{https://doi.org/10.61164/h57jjt34}.
+
+\bibitem{sabia2025}
+Autores diversos (2025)
+``Sabiá: Um Chatbot de Inteligência Artificial Generativa para Suporte no Dia a Dia do Ensino Superior''.
+\textit{arXiv preprint}.
+Disponível em: \url{https://arxiv.org/html/2511.10787v1}.
+
+\bibitem{realinho2022}
+Realinho, V., Machado, J., Baptista, L. and Martins, M. V. (2022)
+``Predicting Student Dropout and Academic Success''.
+\textit{Data}, v.~7, n.~11, art.~146.
+Disponível em: \url{https://doi.org/10.3390/data7110146}.
+Conjunto de dados em: \url{https://archive.ics.uci.edu/dataset/697}.
+
+\bibitem{susnjak2024}
+Susnjak, T. (2024)
+``Beyond Predictive Learning Analytics Modelling and onto Explainable Artificial Intelligence with Prescriptive Analytics and ChatGPT''.
+\textit{International Journal of Artificial Intelligence in Education}, v.~34, n.~2.
+Disponível em: \url{https://doi.org/10.1007/s40593-023-00336-3}.
+
+\bibitem{davazdahemami2025}
+Davazdahemami, B., Delen, A. H. and Delen, D. (2025)
+``Generative AI-enhanced interventions: a novel framework for predicting and mitigating freshman student attrition''.
+\textit{Journal of Management Analytics}, v.~12, n.~2, p.~346--369.
+Disponível em: \url{https://doi.org/10.1080/23270012.2025.2486317}.
+
+\bibitem{rodrigues2026}
+Rodrigues, L. et al. (2026)
+``Evaluation of stakeholder-oriented feedback automatically generated from XAI to mitigate dropout in online distance education''.
+\textit{EDULEARN26 Proceedings}, IATED, p.~1068.
+Disponível em: \url{https://doi.org/10.21125/edulearn.2026.1068}.
+
+\bibitem{wang2025}
+Wang, Y. et al. (2025)
+``Handling Students Dropouts in an LLM-driven Interactive Online Course Using Language Models''.
+\textit{arXiv preprint arXiv:2508.17310}.
+Disponível em: \url{https://arxiv.org/abs/2508.17310}.
+
+\bibitem{mihoubi2025}
+Mihoubi, M., Zerkouk, M. and Chikhaoui, B. (2025)
+``Beyond classical and contemporary models: a transformative AI framework for student dropout prediction in distance learning using RAG, Prompt engineering, and Cross-modal fusion''.
+\textit{arXiv preprint arXiv:2507.05285}.
+Disponível em: \url{https://arxiv.org/abs/2507.05285}.
+
+\bibitem{martens2024}
+Martens, D., Hinns, J., Dams, C., Vergouwen, M. and Evgeniou, T. (2024)
+``Tell Me a Story! Narrative-Driven XAI with Large Language Models''.
+\textit{arXiv preprint arXiv:2309.17057}.
+Disponível em: \url{https://arxiv.org/abs/2309.17057}.
+
+\bibitem{zytek2024}
+Zytek, A. et al. (2024)
+``Explingo: Explaining AI Predictions using Large Language Models''.
+\textit{arXiv preprint arXiv:2412.05145}.
+Disponível em: \url{https://arxiv.org/abs/2412.05145}.
+
+\bibitem{slack2022}
+Slack, D., Krishna, S., Lakkaraju, H. and Singh, S. (2022)
+``TalkToModel: Explaining Machine Learning Models with Interactive Natural Language Conversations''.
+\textit{NeurIPS 2022 Workshop on Trustworthy and Socially Responsible Machine Learning (TSRML)}.
+Disponível em: \url{https://mlanthology.org/neuripsw/2022/slack2022neuripsw-talktomodel/}.
+
+\bibitem{nagy2024}
+Nagy, M. and Molontay, R. (2024)
+``Interpretable dropout prediction: towards XAI-based personalized intervention''.
+\textit{International Journal of Artificial Intelligence in Education}, v.~34, n.~2, p.~274--300.
+Disponível em: \url{https://doi.org/10.1007/s40593-023-00331-8}.
+
+\bibitem{kemper2020}
+Kemper, L., Vorhoff, G. and Wigger, B. (2020)
+``Predicting Student Dropout: A Machine Learning Approach''.
+\textit{European Journal of Higher Education}, v.~10, p.~28--47.
+
+\bibitem{villar2024}
+Villar, A. and De Andrade, C. (2024)
+``Supervised machine learning algorithms for predicting student dropout and academic success: A comparative study''.
+\textit{Discover Artificial Intelligence}, v.~4, n.~2.
+
+\bibitem{breiman1984}
+Breiman, L., Friedman, J. H., Olshen, R. A. and Stone, C. J. (1984)
+\textit{Classification and Regression Trees}.
+Wadsworth.
+
+\bibitem{breiman2001}
+Breiman, L. (2001)
+``Random forests''.
+\textit{Machine Learning}, v.~45, n.~1, p.~5--32.
+Disponível em: \url{https://doi.org/10.1023/A:1010933404324}.
+
+\bibitem{chen2016}
+Chen, T. and Guestrin, C. (2016)
+``XGBoost: A scalable tree boosting system''.
+In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, p.~785--794.
+Disponível em: \url{https://doi.org/10.1145/2939672.2939785}.
+
+\bibitem{lundberg2017}
+Lundberg, S. M. and Lee, S.-I. (2017)
+``A unified approach to interpreting model predictions''.
+In \textit{Advances in Neural Information Processing Systems 30 (NIPS)}, p.~4765--4774.
+
+\bibitem{ribeiro2016}
+Ribeiro, M. T., Singh, S. and Guestrin, C. (2016)
+``Why should I trust you?: Explaining the predictions of any classifier''.
+In \textit{Proceedings of the ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, p.~1135--1144.
+
+\bibitem{rudin2019}
+Rudin, C. (2019)
+``Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead''.
+\textit{Nature Machine Intelligence}, v.~1, n.~5, p.~206--215.
+Disponível em: \url{https://doi.org/10.1038/s42256-019-0048-x}.
+
+\bibitem{doshi2017}
+Doshi-Velez, F. and Kim, B. (2017)
+``Towards a rigorous science of interpretable machine learning''.
+\textit{arXiv preprint arXiv:1702.08608}.
+Disponível em: \url{https://arxiv.org/abs/1702.08608}.
+
+\bibitem{saqr2024}
+Saqr, M. and López-Pernas, S. (2024)
+``Why explainable AI may not be enough: predictions and mispredictions in decision making in education''.
+\textit{Smart Learning Environments}.
+Disponível em: \url{https://doi.org/10.1186/s40561-024-00343-4}.
+
+\bibitem{vaswani2017}
+Vaswani, A. et al. (2017)
+``Attention is all you need''.
+In \textit{Advances in Neural Information Processing Systems 30 (NIPS)}.
+
+\bibitem{brown2020}
+Brown, T. B. et al. (2020)
+``Language models are few-shot learners''.
+In \textit{Advances in Neural Information Processing Systems 33 (NeurIPS)}, p.~1877--1901.
+
+\bibitem{ji2023}
+Ji, Z. et al. (2023)
+``Survey of hallucination in natural language generation''.
+\textit{ACM Computing Surveys}, v.~55, n.~12.
+
+\bibitem{lewis2020}
+Lewis, P. et al. (2020)
+``Retrieval-augmented generation for knowledge-intensive NLP tasks''.
+\textit{Advances in Neural Information Processing Systems}, v.~33, p.~9459--9474.
+
+\bibitem{touvron2023}
+Touvron, H. et al. (2023)
+``Llama 2: Open foundation and fine-tuned chat models''.
+\textit{arXiv preprint arXiv:2307.09288}.
+Disponível em: \url{https://arxiv.org/abs/2307.09288}.
+
+\bibitem{jiang2023}
+Jiang, A. Q. et al. (2023)
+``Mistral 7B''.
+\textit{arXiv preprint arXiv:2310.06825}.
+Disponível em: \url{https://arxiv.org/abs/2310.06825}.
+
+\bibitem{dubey2024}
+Dubey, A. et al. (2024)
+``The Llama 3 herd of models''.
+\textit{arXiv preprint arXiv:2407.21783}.
+Disponível em: \url{https://arxiv.org/abs/2407.21783}.
+
+\bibitem{pedregosa2011}
+Pedregosa, F. et al. (2011)
+``Scikit-learn: Machine learning in Python''.
+\textit{Journal of Machine Learning Research}, v.~12, p.~2825--2830.
+
+\bibitem{sklearn2026}
+scikit-learn developers (2026)
+``Decision trees'' e ``Understanding the decision tree structure''.
+Documentação do scikit-learn.
+Disponível em: \url{https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html}.
+Acesso em: out. 2026.
+
+\bibitem{tinto1975}
+Tinto, V. (1975)
+``Dropout from higher education: A theoretical synthesis of recent research''.
+\textit{Review of Educational Research}, v.~45, p.~125--189.
+
+\bibitem{bean1985}
+Bean, J. P. and Metzner, B. S. (1985)
+``A conceptual model of nontraditional undergraduate student attrition''.
+\textit{Review of Educational Research}, v.~55, p.~485--540.
+
+\bibitem{kasneci2023}
+Kasneci, E. et al. (2023)
+``ChatGPT for good? On opportunities and challenges of large language models for education''.
+\textit{Learning and Individual Differences}, v.~103, art.~102274.
+
+\bibitem{lgpd2018}
+BRASIL (2018)
+Lei n.o 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais).
+
+\end{thebibliography}
+
+\end{document}

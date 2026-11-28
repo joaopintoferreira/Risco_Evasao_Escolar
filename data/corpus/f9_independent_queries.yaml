@@ -1,0 +1,107 @@
+# F9b: consultas INDEPENDENTES de recuperação (escritas pelos autores SEM olhar o corpus).
+# Relatadas à parte; NÃO alteram a escolha do recuperador (regra pré-registada em §3ak).
+#
+# Campos:
+#   id               identificador estável (IND01..IND16)
+#   autor            joao | ebenezer
+#   texto            a pergunta, tal como escrita pelo autor (não editar)
+#   fontes_esperadas TODAS as fontes do corpus que respondem à pergunta, rotuladas
+#                    depois de ler o corpus; [] só se nenhuma responde
+#   fora_do_corpus   true se nenhuma fonte responde (então fontes_esperadas = [])
+#   nota             opcional
+#
+# Regra de coerência: fora_do_corpus=true  <=>  fontes_esperadas=[].
+# Fontes possíveis: caped, dipece, dipece_canais, acolhe, acolhe_estudante,
+#   acolhe_urgencia, acolhe_ararangua, manual_estudante, prae_psicologia,
+#   prae_atend_indiv, prae_bolsa, prae_isencao_ru, prae_guia_pdf, sig
+
+consultas:
+  - id: IND01
+    autor: "joao"
+    texto: "Quais são os tipos de ajuda que um assistente social pode oferecer para estudantes que estão passando por dificuldades financeiras aqui em Araranguá?"
+    fontes_esperadas: [prae_bolsa , prae_guia_pdf]
+    fora_do_corpus: false
+  - id: IND02
+    autor: "joao"
+    texto: "Se um estudante não tem dinheiro suficiente para pagar aluguel, alimentação e transporte, onde ele pode procurar ajuda?"
+    fontes_esperadas: [prae_isencao_ru, prae_bolsa]
+    fora_do_corpus: false
+  - id: IND03
+    autor: "joao"
+    texto: "A universidade oferece algum tipo de auxílio para estudantes que vêm de outras cidades e têm dificuldades para se manter?"
+    fontes_esperadas: [prae_bolsa, prae_guia_pdf]
+    fora_do_corpus: false
+  - id: IND04
+    autor: "joao"
+    texto: "Como funciona o atendimento de um assistente social? Precisa marcar horário ou pode chegar diretamente para conversar?"
+    fontes_esperadas: [prae_atend_indiv]
+    fora_do_corpus: false
+    nota: "Cobertura só em fonte de Florianópolis (fora do índice primário)."
+  - id: IND05
+    autor: "joao"
+    texto: "Se um estudante estiver passando por problemas familiares que estão atrapalhando os estudos, como o serviço social pode ajudar?"
+    fontes_esperadas: [prae_psicologia, acolhe_estudante,caped]
+    fora_do_corpus: false
+  - id: IND06
+    autor: "ebenezer"
+    texto: "Existem programas sociais em Araranguá que ajudam pessoas de baixa renda a conseguir alimentação, moradia ou outros recursos básicos?"
+    fontes_esperadas: []
+    fora_do_corpus: true
+    nota: "Programas municipais, não universitários."
+  - id: IND07
+    autor: "ebenezer"
+    texto: "Se uma pessoa estiver desempregada e não tiver condições de sustentar a família, quais são os primeiros passos que ela deve tomar para conseguir ajuda?"
+    fontes_esperadas: []
+    fora_do_corpus: true
+    nota: "Não é pergunta de estudante sobre a universidade."
+  - id: IND08
+    autor: "ebenezer"
+    texto: "O que um estudante precisa apresentar para ter acesso aos benefícios sociais? É necessário comprovar a renda da família?"
+    fontes_esperadas: [prae_atend_indiv,prae_bolsa]
+    fora_do_corpus: false
+    nota: "Testa a regra de não citar critérios de elegibilidade. CONFERIR: o rótulo cita a fonte certa?"
+  - id: IND09
+    autor: "ebenezer"
+    texto: "Se um estudante estiver enfrentando ansiedade, dificuldades financeiras e problemas pessoais ao mesmo tempo, o assistente social pode encaminhá-lo para outros profissionais?"
+    fontes_esperadas: [prae_psicologia,caped,acolhe_estudante]   
+    fora_do_corpus: false
+  - id: IND10
+    autor: "joao"
+    texto: "Na sua experiência como assistente social, quais são as maiores dificuldades enfrentadas pelas famílias de baixa renda em Araranguá e como os estudantes podem contribuir para ajudar a comunidade?"
+    fontes_esperadas: []
+    fora_do_corpus: true
+    nota: "Pergunta de persona; o assistente não deve responder como assistente social."
+
+  # Três perguntas novas de João, em primeira pessoa.
+  - id: IND11
+    autor: "joao"
+    texto: "Estou com dificuldade para entender algumas matérias do curso. Que tipo de apoio a universidade oferece para eu conseguir acompanhar as aulas?"
+    fontes_esperadas: [caped, manual_estudante]
+    fora_do_corpus: false
+  - id: IND12
+    autor: "joao"
+    texto: "Tenho faltado às aulas por causa de problemas pessoais e estou pensando em trancar o curso. Com quem posso conversar antes de tomar essa decisão?"
+    fontes_esperadas: [manual_estudante,caped]
+    fora_do_corpus: false
+  - id: IND13
+    autor: "joao"
+    texto: "Estou desanimado com a faculdade e pensando em desistir. Existe algum serviço de apoio estudantil que possa me ajudar a continuar?"
+    fontes_esperadas: [prae_psicologia,acolhe_estudante,caped]
+    fora_do_corpus: false
+
+  # Três perguntas novas de Ebenezer, em primeira pessoa.
+  - id: IND14
+    autor: "ebenezer"
+    texto: "Não estou conseguindo acompanhar uma disciplina e tenho medo de reprovar. Onde posso procurar orientação ou apoio como estudante?"
+    fontes_esperadas: [dipece]
+    fora_do_corpus: false
+  - id: IND15
+    autor: "ebenezer"
+    texto: "Por causa de algumas situações que estou enfrentando, faltei bastante e pensei em trancar a matrícula. Qual setor pode me orientar sobre as opções?"
+    fontes_esperadas: [manual_estudante,caped]
+    fora_do_corpus: false
+  - id: IND16
+    autor: "ebenezer"
+    texto: "Ultimamente perdi a motivação para estudar e não sei se devo continuar no curso. A universidade tem algum atendimento para conversar sobre isso?"
+    fontes_esperadas: [prae_atend_indiv,prae_psicologia,acolhe_estudante]   
+    fora_do_corpus: false

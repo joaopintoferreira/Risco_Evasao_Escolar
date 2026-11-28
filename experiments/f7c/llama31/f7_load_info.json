@@ -1,0 +1,10 @@
+{
+ "load_seconds": 552.177,
+ "model_commit": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "model_commit_source": "cache_refs",
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "model_revision_requested": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "gpu_mem_after_load_mb": 5781.1,
+ "gpu_name": "Tesla T4",
+ "model_key": "llama31"
+}

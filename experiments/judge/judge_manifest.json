@@ -1,0 +1,26 @@
+{
+ "by_source": {
+  "demo_C2": 90,
+  "f8_folha_cega": 75,
+  "sintetico_controle": 7
+ },
+ "generation": {
+  "do_sample": false,
+  "max_new_tokens": 160,
+  "seed": 42
+ },
+ "input_sha256": {
+  "controls_file": "29bebd817225654a1d026ad5609d6ce8a484e57af6e7991e1c46eb977e2adfdc",
+  "items_file": "2c122dff90213e7d2e3008d916262ba28bf47202fe9736b4f83e335b305ca022",
+  "judge_config": "e3c9eff9f6b5f284bda95c94bb6dd0114ed34c5e410e185ca7a80f362cfdac5c",
+  "lexicon_file": "55e0fdca6c505580022d677955ddcd6600fd8a873d0fbc0539e1f64c2353ce70",
+  "prompt_file": "41bbfcff321e9c28db54289444e562de621ce9a4edfd3ec4045e23d2c99b83f8",
+  "rubrics_file": "34089e99eb90f28436e460042273101a64ad6554587d2142ea662bc30b1d5c55"
+ },
+ "model": "llama31",
+ "n_calls": 516,
+ "n_items": 172,
+ "rubrics_approved": true,
+ "rubrics_pending": [],
+ "schema": "judge-manifest-1"
+}

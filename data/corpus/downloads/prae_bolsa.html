@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="robots" content="index,follow" />
+    <meta name="author" content="SeTIC-UFSC" />
+    <meta name="generator" content="WordPress 4.7.4-RC1" />
+    <meta name="description" content="Pró-Reitoria de Permanência e Assuntos Estudantis &#8211; PRAE" />
+    <meta name="copyright" content="Universidade Federal de Santa Catarina" />
+    <meta name="Keywords" content="universidade, federal, santa, catarina, a universidade, faculdade, estudantes, faculdade, ensino superior, licenciatura, mestrado, doutorado, pós-graduações, bolsas, candidatura ao ensino superior" />
+
+    <title>Pró-Reitoria de Permanência e Assuntos Estudantis &#8211; PRAE</title>        
+
+    <link rel="stylesheet" type="text/css" href="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/css/reset.css?ver=1792725975" />
+    <link rel="stylesheet" type="text/css" href="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/css/style.css?ver=1792725975" />
+    <link rel="alternate stylesheet" type="text/css" href="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/css/high.css?ver=1792725975" title="high" disabled="disabled" />
+            <link rel="shortcut icon" type="image/x-icon" href="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/img/favicon.ico?ver=1792725975"/>
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:700,400' rel='stylesheet' type='text/css'>
+    <script src="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/modernizr-2.7.min.js?ver=1792725975"></script>
+    <script src="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/font-resizer.js?ver=1792725975"></script>           
+
+
+    
+	<style type="text/css">
+		#fancybox-close{right:-15px;top:-15px}
+		div#fancybox-content{border-color:#FFFFFF}
+		div#fancybox-title{background-color:#FFFFFF}
+		div#fancybox-outer{background-color:#FFFFFF}
+		div#fancybox-title-inside{color:#333333}
+	</style>
+
+	<link rel='dns-prefetch' href='//prae.ufsc.br' />
+<link rel='dns-prefetch' href='//prae.paginas.ufsc.br' />
+<link rel='dns-prefetch' href='//s.w.org' />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.2.1\/svg\/","svgExt":".svg","source":{"wpemoji":"https:\/\/prae.ufsc.br\/wp-includes\/js\/wp-emoji.js?ver=4.7.4-RC1","twemoji":"https:\/\/prae.ufsc.br\/wp-includes\/js\/twemoji.js?ver=4.7.4-RC1"}};
+			( function( window, document, settings ) {
+	var src, ready, ii, tests;
+
+	/*
+	 * Create a canvas element for testing native browser support
+	 * of emoji.
+	 */
+	var canvas = document.createElement( 'canvas' );
+	var context = canvas.getContext && canvas.getContext( '2d' );
+
+	/**
+	 * Detect if the browser supports rendering emoji or flag emoji. Flag emoji are a single glyph
+	 * made of two characters, so some browsers (notably, Firefox OS X) don't support them.
+	 *
+	 * @since 4.2.0
+	 *
+	 * @param type {String} Whether to test for support of "flag" or "emoji4" emoji.
+	 * @return {Boolean} True if the browser can render emoji, false if it cannot.
+	 */
+	function browserSupportsEmoji( type ) {
+		var stringFromCharCode = String.fromCharCode,
+			flag, flag2, technologist, technologist2;
+
+		if ( ! context || ! context.fillText ) {
+			return false;
+		}
+
+		// Cleanup from previous test.
+		context.clearRect( 0, 0, canvas.width, canvas.height );
+
+		/*
+		 * Chrome on OS X added native emoji rendering in M41. Unfortunately,
+		 * it doesn't work when the font is bolder than 500 weight. So, we
+		 * check for bold rendering support to avoid invisible emoji in Chrome.
+		 */
+		context.textBaseline = 'top';
+		context.font = '600 32px Arial';
+
+		switch ( type ) {
+			case 'flag':
+				/*
+				 * This works because the image will be one of three things:
+				 * - Two empty squares, if the browser doesn't render emoji
+				 * - Two squares with 'U' and 'N' in them, if the browser doesn't render flag emoji
+				 * - The United Nations flag
+				 *
+				 * The first two will encode to small images (1-2KB data URLs), the third will encode
+				 * to a larger image (4-5KB data URL).
+				 */
+				context.fillText( stringFromCharCode( 55356, 56826, 55356, 56819 ), 0, 0 );
+				if ( canvas.toDataURL().length < 3000 ) {
+					return false;
+				}
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				/*
+				 * Test for rainbow flag compatibility. As the rainbow flag was added out of sequence with
+				 * the usual Unicode release cycle, some browsers support it, and some don't, even if their
+				 * Unicode support is up to date.
+				 *
+				 * To test for support, we try to render it, and compare the rendering to how it would look if
+				 * the browser doesn't render it correctly (white flag emoji + rainbow emoji).
+				 */
+				context.fillText( stringFromCharCode( 55356, 57331, 65039, 8205, 55356, 57096 ), 0, 0 );
+				flag = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55356, 57331, 55356, 57096 ), 0, 0 );
+				flag2 = canvas.toDataURL();
+
+				return flag !== flag2;
+			case 'emoji4':
+				/*
+				 * Emoji 4 has the best technologists. So does WordPress!
+				 *
+				 * To test for support, try to render a new emoji (woman technologist: medium skin tone),
+				 * then compare it to how it would look if the browser doesn't render it correctly
+				 * (woman technologist: medium skin tone + personal computer).
+				 */
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 8205, 55357, 56507), 0, 0 );
+				technologist = canvas.toDataURL();
+
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+
+				context.fillText( stringFromCharCode( 55357, 56425, 55356, 57341, 55357, 56507), 0, 0 );
+				technologist2 = canvas.toDataURL();
+
+				return technologist !== technologist2;
+		}
+
+		return false;
+	}
+
+	function addScript( src ) {
+		var script = document.createElement( 'script' );
+
+		script.src = src;
+		script.defer = script.type = 'text/javascript';
+		document.getElementsByTagName( 'head' )[0].appendChild( script );
+	}
+
+	tests = Array( 'flag', 'emoji4' );
+
+	settings.supports = {
+		everything: true,
+		everythingExceptFlag: true
+	};
+
+	for( ii = 0; ii < tests.length; ii++ ) {
+		settings.supports[ tests[ ii ] ] = browserSupportsEmoji( tests[ ii ] );
+
+		settings.supports.everything = settings.supports.everything && settings.supports[ tests[ ii ] ];
+
+		if ( 'flag' !== tests[ ii ] ) {
+			settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && settings.supports[ tests[ ii ] ];
+		}
+	}
+
+	settings.supports.everythingExceptFlag = settings.supports.everythingExceptFlag && ! settings.supports.flag;
+
+	settings.DOMReady = false;
+	settings.readyCallback = function() {
+		settings.DOMReady = true;
+	};
+
+	if ( ! settings.supports.everything ) {
+		ready = function() {
+			settings.readyCallback();
+		};
+
+		if ( document.addEventListener ) {
+			document.addEventListener( 'DOMContentLoaded', ready, false );
+			window.addEventListener( 'load', ready, false );
+		} else {
+			window.attachEvent( 'onload', ready );
+			document.attachEvent( 'onreadystatechange', function() {
+				if ( 'complete' === document.readyState ) {
+					settings.readyCallback();
+				}
+			} );
+		}
+
+		src = settings.source || {};
+
+		if ( src.concatemoji ) {
+			addScript( src.concatemoji );
+		} else if ( src.wpemoji && src.twemoji ) {
+			addScript( src.twemoji );
+			addScript( src.wpemoji );
+		}
+	}
+
+} )( window, document, window._wpemojiSettings );
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='dashicons-css'  href='https://prae.ufsc.br/wp-includes/css/dashicons.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='thickbox-css'  href='https://prae.ufsc.br/wp-includes/js/thickbox/thickbox.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='patrocinio-css'  href='https://prae.ufsc.br/wp-content/plugins/patrocinio/patrocinio.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='ufsc-carrossel-css'  href='https://prae.ufsc.br/wp-content/plugins/ufsc-carrossel/ufsc-carrossel.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='ai1ec_style-css'  href='//prae.paginas.ufsc.br/wp-content/plugins/all-in-one-event-calendar/cache/5b02b89b_ai1ec_parsed_css.css?ver=2.6.8' type='text/css' media='all' />
+<link rel='stylesheet' id='collapseomatic-css-css'  href='https://prae.ufsc.br/wp-content/mu-plugins/jquery-collapse-o-matic/style.css?ver=1.5.1' type='text/css' media='all' />
+<link rel='stylesheet' id='contact-form-7-css'  href='https://prae.ufsc.br/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=4.9.2' type='text/css' media='all' />
+<link rel='stylesheet' id='sharity-style-css'  href='https://prae.ufsc.br/wp-content/plugins/email-sharity/style/sharity-style.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='fancybox-css'  href='https://prae.ufsc.br/wp-content/plugins/fancybox/fancybox/fancybox.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='calendar-css-css'  href='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/css/fullcalendar.min.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='calendar-sief-css'  href='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/css/calendar-sief.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='bootstrap_funBox_style-css'  href='https://prae.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/bootstrap.min.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='custom_funBox_style-css'  href='https://prae.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/custom-fun-box.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='animated_css-css'  href='https://prae.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/animate-custom.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<link rel='stylesheet' id='auto-thickbox-css'  href='https://prae.ufsc.br/wp-content/plugins/auto-thickbox/css/styles-pre39.css?ver=20140420' type='text/css' media='all' />
+<link rel='stylesheet' id='dry_awp_theme_style-css'  href='https://prae.ufsc.br/wp-content/plugins/advanced-wp-columns/assets/css/awp-columns.css?ver=4.7.4-RC1' type='text/css' media='all' />
+<style id='dry_awp_theme_style-inline-css' type='text/css'>
+@media screen and (max-width: 1024px) {	.csColumn {		clear: both !important;		float: none !important;		text-align: center !important;		margin-left:  10% !important;		margin-right: 10% !important;		width: 80% !important;	}	.csColumnGap {		display: none !important;	}}
+</style>
+<link rel='stylesheet' id='tablepress-default-css'  href='https://prae.ufsc.br/wp-content/plugins/tablepress/css/default.css?ver=1.8' type='text/css' media='all' />
+<link rel='stylesheet' id='tablepress-custom-css'  href='https://prae.ufsc.br/files/tablepress-custom.css?ver=171' type='text/css' media='all' />
+<link rel='stylesheet' id='jquery-ui-smoothness-css'  href='https://prae.ufsc.br/wp-content/plugins/contact-form-7/includes/js/jquery-ui/themes/smoothness/jquery-ui.min.css?ver=1.11.4' type='text/css' media='screen' />
+<link rel='stylesheet' id='slideshow-css3-css'  href='https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/styles/css3.css?ver=0.5' type='text/css' media='screen' />
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/jquery-migrate.js?ver=1.4.1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/mu-plugins/jquery-collapse-o-matic/collapse.min.js?ver=1.3.5'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/functions.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/ufsc.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/lib/jquery.pikachoose.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/themes/brasilGovInterno/js/pikachoose/lib/jquery.jcarousel.min.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/email-sharity/js/sharity.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/email-sharity/fancybox/source/jquery.fancybox.pack.js?v=2.1.4&#038;ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/fancybox/fancybox/jquery.fancybox.js?ver=1.3.4'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/js/moment.min.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/js/fullcalendar.min.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/locale/pt-br.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var api = {"url":"https:\/\/prae.ufsc.br\/wp-admin\/admin-ajax.php","nonce":"bd4a03afc5"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/institucional-espacos/assets/js/calendar-sief.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/js/fun_box.js?ver=4.7.4-RC1'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/wp-visual-slidebox-builder/js/bootstrap.min.js?ver=4.7.4-RC1'></script>
+<link rel='https://api.w.org/' href='https://prae.ufsc.br/wp-json/' />
+<link rel='shortlink' href='https://prae.ufsc.br/?p=549' />
+<link rel="alternate" type="application/json+oembed" href="https://prae.ufsc.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprae.ufsc.br%2Fbolsa-estudantil-ufsc%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://prae.ufsc.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprae.ufsc.br%2Fbolsa-estudantil-ufsc%2F&#038;format=xml" />
+ 
+    <link href="/wp-content/mu-plugins/videojs/video-js.min.css" rel="stylesheet" />
+    <script src="/wp-content/mu-plugins/videojs/video.min.js" type="text/javascript"></script>
+   <script type="text/javascript">
+    _V_.options.flash.swf = "/wp-content/mu-plugins/videojs/video-js.swf";
+  </script>
+
+    
+<!-- Fancybox for WordPress v3.0.2 -->
+<script type="text/javascript">
+jQuery(function(){
+
+jQuery.fn.getTitle = function() { // Copy the title of every IMG tag and add it to its parent A so that fancybox can show titles
+	var arr = jQuery("a.fancybox");
+	jQuery.each(arr, function() {
+		var title = jQuery(this).children("img").attr("title");
+		jQuery(this).attr('title',title);
+	})
+}
+
+// Supported file extensions
+var thumbnails = jQuery("a:has(img)").not(".nolightbox").filter( function() { return /\.(jpe?g|png|gif|bmp)$/i.test(jQuery(this).attr('href')) });
+
+thumbnails.addClass("fancybox").attr("rel","fancybox").getTitle();
+jQuery("a.fancybox").fancybox({
+	'cyclic': false,
+	'autoScale': true,
+	'padding': 10,
+	'opacity': true,
+	'speedIn': 500,
+	'speedOut': 500,
+	'changeSpeed': 300,
+	'overlayShow': true,
+	'overlayOpacity': "0.3",
+	'overlayColor': "#666666",
+	'titleShow': true,
+	'titlePosition': 'inside',
+	'enableEscapeButton': true,
+	'showCloseButton': true,
+	'showNavArrows': true,
+	'hideOnOverlayClick': true,
+	'hideOnContentClick': false,
+	'width': 560,
+	'height': 340,
+	'transitionIn': "fade",
+	'transitionOut': "fade",
+	'centerOnScroll': true
+});
+
+
+})
+</script>
+<!-- END Fancybox for WordPress -->
+
+<script type='text/javascript'>
+/* <![CDATA[ */
+var thickboxL10n = {"next":"Próximo &gt;","prev":"&lt; Anterior","image":"Imagem","of":"de","close":"Fechar","loadingAnimation":"https:\/\/prae.ufsc.br\/wp-content\/plugins\/auto-thickbox\/images\/loadingAnimation.gif"};
+try{convertEntities(thickboxL10n);}catch(e){};;
+/* ]]> */
+</script>
+</head>
+<div id="barra-brasil">
+    <div id="barra-brasil">
+        <div id="wrapper-barra-brasil">
+            <script src="//barra.brasil.gov.br/barra.js" type="text/javascript"></script>
+        </div>
+    </div>
+</div>
+
+<div id="wrapper">
+    <header id="header">
+            <div id="header_grid" class="grid">
+            <div>
+                <ul id="shortcuts" class="hide_mobile">
+                    <li><a accesskey="1" href="#conteudo">Ir para o conteúdo <span>1</span></a></li>
+                    <li><a accesskey="2" href="#menu">Ir para o menu <span>2</span></a></li>
+                    <li><a accesskey="3" href="#busca">Ir para a busca <span>3</span></a></li>
+                    <li><a accesskey="4" href="#rodape">Ir para o rodapé <span>4</span></a></li>
+                </ul>
+                <ul id="topbar">
+                    <li><a accesskey="7" href="http://ufsc.br/acessibilidade/">Acessibilidade</a></li>
+                    <li><a accesskey="8" href="#" id="contrast">Alto Contraste</a></li>
+                    <li><a accesskey="9" href="/mapa-do-site">Mapa do Site</a></li>
+                </ul>
+                <div id="logo">
+                    <a href="https://prae.ufsc.br" accesskey="0" id="portal-logo">
+                        <img id="brasaoUfsc_Header" src="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/img/brasao_site_ufsc.svg?ver=1792725975" alt="Brasão da UFSC: A parte central do brasão é composta por uma flâmula. Ela é azul na porção superior e amarela na inferior. Sobre o azul, à esquerda, cinco estrelas brancas formam o cruzeiro do sul; à direita, uma faixa branca tem o texto escrito em vermelho: ars et scientia. Centralizada na parte amarela, há uma roda dentada vermelha quebrada na seção inferior. Duas folhas verdes de palma estão encaixadas no eixo da roda. Uma folha pende para o lado direito e a outra para o lado esquerdo. Atrás da flâmula há uma tocha amarela, da qual enxergamos os extremos: acima, com o fogo desenhado em vermelho, e abaixo, a parte inferior do bastão. Do lado esquerdo da flâmula, há um ramo verde de carvalho e do lado direito um ramo verde de louro. A parte inferior do brasão é composta por uma faixa estreita vermelha, escrito em branco: Universidade Federal de Santa Catarina. Abaixo da faixa, escrito em fonte maiúscula azul: UFSC."/>
+                        <h1>Pró-Reitoria de Permanência e Assuntos Estudantis &#8211; PRAE</h1>
+                    </a>
+                </div>
+                <form action="/" method="get" name="busca">
+                    <input type="text" placeholder="Buscar no portal" id="s" name="s"/>
+                    <input type="submit" id="submit" value="" />
+                </form>
+                <ul id="social" class="hide_mobile">
+                    <li><a href="https://www.facebook.com/UniversidadeUFSC/" title="Curta no Facebook" class="icon-facebook"></a></li>
+                    <li><a href="https://twitter.com/ufsc" title="Siga no Twitter" class="icon-twitter"></a></li>
+                    <li><a href="https://www.youtube.com/user/tvufsc" title="Vídeos no Youtube" class="icon-youtube"></a></li>
+                    <li><a href="https://www.instagram.com/universidadeufsc/" title="Veja no Instagram" class="icon-camera"></a></li>
+                    <li><a href="/feed" title="Assine as atualizações via RSS" class="icon-feed"></a></li>
+                </ul>
+            </div>
+        </div>
+
+        
+        <div id="menu-nav">
+            <ul>
+                <li id="menu-link-nav-acessoRestrito">
+                    <a href="http://prae.paginas.ufsc.br//wp-admin">
+                        Área Restrita                    </a>
+                    <a href="/?administradores" class="thickbox" title="Lista de Administradores deste Site">
+                        Administradores do Site                    </a>
+                </li>
+            </ul>
+            <a href="#dropmenu" class="menu-link"><span aria-hidden="true" class="icon-menu"></span> Menu</a>
+                    </div>
+    </header>
+    <section id="home" class="grid section group clearfix ">
+
+
+
+
+
+
+
+
+
+
+                
+<section id="home" class="section group clearfix">  
+
+    <div id="sidebar_left" name="menu">
+    <div id="menu_secundario_logo" class="hide_mobile">
+                <a id="atalho-navegacao" href="https://prae.ufsc.br">
+            <img src="https://prae.ufsc.br/wp-content/themes/brasilGovInterno/img/brasao_default.png" alt="Menu de Navegação"/>
+        </a>
+    </div>
+
+    <ul role='navigation'>
+        <li>
+            <dl id='margin_space'>
+                <div class="pagenav"><ul id="menu--home" class="pagenav"><li id="menu-item-12763" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-12763"><a  href="http://prae.ufsc.br">Inicio</a></li>
+<li id="menu-item-12762" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12762"><a  href="http://ufsc.br">UFSC</a></li>
+<li id="menu-item-17067" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17067"><a  href="https://prae.ufsc.br/home/">Home</a></li>
+</ul></div>            </dl>
+        </li>
+    </ul>
+    <ul id="nav_menu-22" class="widget widget_nav_menu"><li><h2>PRAE</h2><div class="pagenav"><ul id="menu--a-prae" class="menu"><li id="menu-item-5599" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5599"><a  href="https://prae.ufsc.br/a-prae-2/">Sobre</a></li>
+<li id="menu-item-5602" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5602"><a  href="https://prae.ufsc.br/equipe/">Equipe e Contatos</a></li>
+<li id="menu-item-13737" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13737"><a  href="https://prae.ufsc.br/localizacao/">Localização</a></li>
+<li id="menu-item-7557" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7557"><a  href="https://arquivos.ufsc.br/d/6560ff7645/files/?p=/Reitoria/Pr%C3%B3-Reitoria%20de%20Perman%C3%AAncia%20e%20Assuntos%20Estudantis%20-%20PRAE.pdf">Organograma</a></li>
+</ul></div></li></ul><ul id="nav_menu-10" class="widget widget_nav_menu"><li><h2>Cadastro PRAE</h2><div class="pagenav"><ul id="menu--cadastro-prae" class="menu"><li id="menu-item-7556" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7556"><a  href="https://beneficiosprae.sistemas.ufsc.br/">Cadastro Online</a></li>
+</ul></div></li></ul><ul id="nav_menu-7" class="widget widget_nav_menu"><li><h2>Estrutura</h2><div class="pagenav"><ul id="menu--estrutura" class="menu"><li id="menu-item-17570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17570"><a  href="https://prae.ufsc.br/caa-coordenadoria-administrativa/">CAA | Coordenadoria de Apoio Administrativo</a></li>
+<li id="menu-item-790" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-790"><a  href="https://prae.ufsc.br/dpe/">DPE | Departamento de Permanência Estudantil</a></li>
+<li id="menu-item-12275" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12275"><a  href="https://prae.ufsc.br/psicologia/">Setor de Psicologia Educacional</a></li>
+<li id="menu-item-12278" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12278"><a  href="https://prae.ufsc.br/dgme/">DGME | Departamento de Gestão da Moradia Estudantil</a></li>
+<li id="menu-item-1009" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1009"><a  href="https://prae.ufsc.br/ru/">RU | Restaurante Universitário</a></li>
+<li id="menu-item-17338" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17338"><a  href="https://prae.ufsc.br/labufsc/">Lab UFSC | Laboratório de Inclusão Digital</a></li>
+</ul></div></li></ul><ul id="nav_menu-5" class="widget widget_nav_menu"><li><h2>Programas Assistenciais</h2><div class="pagenav"><ul id="menu--programas-assistenciais" class="menu"><li id="menu-item-14276" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14276"><a  href="https://prae.ufsc.br/alojamento-estudantil-indigena/">Alojamento Estudantil Indígena</a></li>
+<li id="menu-item-740" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-740"><a  href="https://prae.ufsc.br/auxilio-creche/">Auxílio Creche</a></li>
+<li id="menu-item-8211" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8211"><a  href="https://prae.ufsc.br/auxilio-moradia/">Auxílio Moradia</a></li>
+<li id="menu-item-736" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-549 current_page_item menu-item-736"><a  href="https://prae.ufsc.br/bolsa-estudantil-ufsc/">Bolsa Estudantil</a></li>
+<li id="menu-item-2836" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2836"><a  href="https://prae.ufsc.br/bolsa-permanencia-mec/">Bolsa Permanência MEC</a></li>
+<li id="menu-item-11045" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11045"><a  href="https://prae.ufsc.br/paiq-programa-de-assistencia-estudantil-para-estudantes-indigenas-e-quilombolas/">PAIQ | Programa de Assistência Estudantil para Estudantes Indígenas e Quilombolas</a></li>
+<li id="menu-item-743" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-743"><a  target="_blank" href="https://prae.ufsc.br/moradia-estudantil-2/">Moradia Estudantil</a></li>
+<li id="menu-item-12276" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12276"><a  href="https://prae.ufsc.br/isencao-alimentacao/">Isenção do Restaurante Universitário</a></li>
+<li id="menu-item-12438" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12438"><a  href="https://prae.ufsc.br/isencao-de-atividade-esportiva/">Isenção de Atividade Esportiva</a></li>
+<li id="menu-item-12441" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12441"><a  href="https://prae.ufsc.br/isencao-idioma/">Isenção à Aprendizagem de Idiomas</a></li>
+</ul></div></li></ul><ul id="nav_menu-21" class="widget widget_nav_menu"><li><h2>Programas Acadêmicos</h2><div class="pagenav"><ul id="menu--programas-academicos" class="menu"><li id="menu-item-12466" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12466"><a  href="https://prae.ufsc.br/apoio-a-apresentacao-de-trabalhos-cientificos/">Apoio à Apresentação de Trabalhos Científicos</a></li>
+<li id="menu-item-12468" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12468"><a  href="https://prae.ufsc.br/apoio-a-realizacao-de-eventos-academicos/">Apoio à Realização de Eventos Acadêmicos</a></li>
+<li id="menu-item-12467" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12467"><a  href="https://prae.ufsc.br/apoio-a-participacao-coletiva-em-eventos/">Apoio à Participação Coletiva em Eventos</a></li>
+<li id="menu-item-12469" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12469"><a  href="https://prae.ufsc.br/divulgacao-de-eventos-no-ru/">Divulgação de Eventos no RU</a></li>
+<li id="menu-item-12470" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12470"><a  href="https://prae.ufsc.br/viagem-de-estudo/">Viagens de Estudo</a></li>
+</ul></div></li></ul><ul id="nav_menu-24" class="widget widget_nav_menu"><li><h2>Transparência</h2><div class="pagenav"><ul id="menu--transparencia" class="menu"><li id="menu-item-14389" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14389"><a  href="https://prae.ufsc.br/relatorios-de-gestao/">Relatórios de Atividades</a></li>
+<li id="menu-item-14425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14425"><a  href="https://prae.ufsc.br/transparencia/">Transparência</a></li>
+</ul></div></li></ul><ul id="nav_menu-18" class="widget widget_nav_menu"><li><h2>Espaço do Estudante</h2><div class="pagenav"><ul id="menu--espaco-do-estudante" class="menu"><li id="menu-item-13664" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13664"><a  href="https://prae.ufsc.br/centros-academicos/">Centros Acadêmicos</a></li>
+<li id="menu-item-13661" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13661"><a  href="https://prae.ufsc.br/coletivos-estudantis/">Coletivos Estudantis</a></li>
+<li id="menu-item-2260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2260"><a  href="https://prae.ufsc.br/representacao-discente/">Representação Discente</a></li>
+<li id="menu-item-13660" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13660"><a  href="https://prae.ufsc.br/punicao-discente/">Procedimentos Disciplinares</a></li>
+<li id="menu-item-12478" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12478"><a  href="http://piape.prograd.ufsc.br/">PIAPE | Programa Institucional de Apoio Pedagógico aos Estudantes</a></li>
+<li id="menu-item-15225" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15225"><a  href="https://prae.ufsc.br/guia-de-servicos-para-estudantes-piape/">Guia de Serviços Para Estudantes – PIAPE</a></li>
+<li id="menu-item-12474" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12474"><a  href="https://proafe.ufsc.br/">Proafe | Pró-Reitoria de Ações Afirmativas e Equidade</a></li>
+<li id="menu-item-12475" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12475"><a  href="https://ouvidoria.ufsc.br/">Ouvidoria UFSC</a></li>
+<li id="menu-item-12477" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12477"><a  href="https://diversifica.ufsc.br/">Diversifica</a></li>
+</ul></div></li></ul><ul id="nav_menu-23" class="widget widget_nav_menu"><li><h2>Arquivos</h2><div class="pagenav"><ul id="menu--arquivos" class="menu"><li id="menu-item-767" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-767"><a  href="https://prae.ufsc.br/formularios/">Formulários</a></li>
+<li id="menu-item-6751" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6751"><a  href="https://prae.ufsc.br/editais-por-programa/">Editais por programa</a></li>
+<li id="menu-item-2285" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2285"><a  href="https://prae.ufsc.br/portarias/">Portarias</a></li>
+</ul></div></li></ul></div>
+<script>
+    "use strict";
+    var menus = document.querySelectorAll(".widget_nav_menu > li");
+    for(var i = 0; i < menus.length; i++) {
+        if(menus[i].children.length == 1) {
+            menus[i].remove();
+        }
+    }
+</script>
+	<div class="col" name="conteudo">
+	    <section id="content">
+
+    
+        <ul id="breadcrumbs" class="hide_mobile"><li><a href="https://prae.ufsc.br" title="Ir para a página inicial" class="home"><span aria-hidden="true" class="icon-home"></span></a></li><li><a href="https://prae.ufsc.br/bolsa-estudantil-ufsc/" class="current">Bolsa Estudantil</a></li></ul>
+        
+            <article class="post" id="post-549">
+                <h2><a href="https://prae.ufsc.br/bolsa-estudantil-ufsc/">Bolsa Estudantil</a></h2>
+
+                <div class="meta_header clearfix">
+                                                        </div>
+
+                <div class="content clearfix">
+
+                    <p style="text-align: justify">O Programa Bolsa Estudantil UFSC foi instituído pela <a href="http://prae.paginas.ufsc.br/files/2011/10/Resolução-Normativa-32-CUn-Bolsa-Estudantil.pdf" target="_blank" rel="noopener noreferrer">Resolução Normativa 32 CUn 2013</a> e visa proporcionar auxílio financeiro aos estudantes dos cursos de graduação que se encontram em situação de vulnerabilidade socioeconômica, devidamente comprovada, para a sua permanência na Universidade.</p>
+<p style="text-align: justify">Acompanhe na página <a href="http://prae.ufsc.br/editais-por-programa/editais-bolsa-estudantil/">http://prae.ufsc.br/editais-por-programa/editais-bolsa-estudantil/</a> as publicações relacionadas ao Programa.</p>
+<p style="text-align: justify">Para mais informações, entre em contato com o Departamento de Permanência Estudantil.</p>
+<hr />
+<p><strong>Edital PRAE 2023</strong></p>
+<p>Leia na íntegra o <a href="https://arquivos.ufsc.br/f/e58320ce33a2434f9f60/">Edital 04/2023/PRAE</a></p>                                    </div>
+                                        
+            </article>
+
+                    
+    
+        
+    
+        </article>
+
+</section>
+	</div>
+
+	<div id="sidebar_right">
+<div id="nav_menu-14" class="widget widget_nav_menu"><h2>English version</h2><div class="pagenav"><ul id="menu--english-version" class="menu"><li id="menu-item-7346" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7346"><a  href="http://praepr.paginas.ufsc.br/">Access our English website here</a></li>
+</ul></div></div><div id="text-7" class="widget widget_text">			<div class="textwidget"><p><a href="https://prae.ufsc.br/atendimento/" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-12405" src="http://prae.paginas.ufsc.br/files/2023/02/Atendimento-PRAE-300x169.png" alt="Imagem de um portal de atendimento ao cliente, representado por duas pessoas conversando com balões de diálogo, destacando o serviço de suporte ao usuário." width="300" height="169" /></a></p>
+</div>
+		</div><div id="text-11" class="widget widget_text">			<div class="textwidget"><p><a href="https://prae.ufsc.br/controle-social/" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-13433" src="http://prae.paginas.ufsc.br/files/2023/08/Atendimento-PRAE-300x169.jpg" alt="Imagem ilustrativa de controle social, destacando uma figura de pessoa com elementos de conexão e interação social ao seu redor, representando o conceito de participação cidadã e governança participativa." width="300" height="169" /></a></p>
+</div>
+		</div><div id="text-8" class="widget widget_text">			<div class="textwidget"><p><a href="https://dae.ufsc.br/files/2025/11/R214-CUn-2025_Calend%C3%A1rio-Acad%C3%AAmico-de-Gradua%C3%A7%C3%A3o_2026.pdf" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-12406" src="http://prae.paginas.ufsc.br/files/2023/02/calendário-acadêmico-300x169.png" alt="Imagem de um calendário acadêmico azul com ícone de calendário e relógio, representando planejamento e organização para estudantes e educadores." width="300" height="169" /></a></p>
+</div>
+		</div><div id="text-9" class="widget widget_text">			<div class="textwidget"><a href="https://calouros.ufsc.br/" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-12403" src="http://prae.paginas.ufsc.br/files/2023/02/Guia-do-Calouro-300x169.png" alt="Capa do Guia do Calouro em formato digital, com fundo azul e ícone de capelo, ideal para estudantes iniciantes que buscam orientação acadêmica." width="300" height="169" /></a></div>
+		</div><div id="text-10" class="widget widget_text">			<div class="textwidget"><p><a href="https://noticias.ufsc.br/" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-12404" src="http://prae.paginas.ufsc.br/files/2023/02/Notícias-UFSC-300x169.png" alt="Imagem representando as notícias da UFC, com ícone de jornal e o texto em destaque, ideal para quem busca informações atualizadas sobre a UFSC." width="300" height="169" /></a></p>
+</div>
+		</div><div id="text-12" class="widget widget_text">			<div class="textwidget"><a href="https://seavis.ufsc.br/" target="_blank"><img src="http://prae.paginas.ufsc.br/files/2026/03/seavis_banners-sites-02.png"></a></div>
+		</div><div id="text-13" class="widget widget_text">			<div class="textwidget"><a href="https://acolhe.ufsc.br/" target="_blank"><img src="http://prae.paginas.ufsc.br/files/2026/05/acolhe-ufsc_banner-site.png" alt="Acolhe UFSC"></a></div>
+		</div>    <ul id='pu-contatos' class="last">
+        <li><h2>Contatos</h2>
+            <p>
+                Em caso de dúvida sobre Cadastro Socioeconômico, Bolsa Estudantil, Auxílio Moradia e Demais Auxílios, favor contactar: <br />
+Portal de Atendimento Institucional (PAI), http://atendimento.ufsc.br/ >> PRAE >> Assistência Estudantil.<br />
+<br />
+DPE: 3721-2707<br />
+prae@contato.ufsc.br<br />
+psicologia.prae@contato.ufsc.br<br />
+dgme.prae@contato.ufsc.br<br />
+ru@contato.ufsc.br<br />
+dacof.prae@contato.ufsc.br<br />
+<br />
+<script type="text/javascript">	(function(w, d, s, u) {		w.RocketChat = function(c) { w.RocketChat._.push(c) }; w.RocketChat._ = []; w.RocketChat.url = u;		var h = d.getElementsByTagName(s)[0], j = d.createElement(s);		j.async = true; j.src = 'https://hat.ufsc.br/livechat/rocketchat-livechat.min.js?_=201903270000';		h.parentNode.insertBefore(j, h);	})(window, document, 'script', 'https://chat.ufsc.br/livechat');	</script><br />
+<br />
+<br />
+<script src="https://otpress.homologacao.ufsc.br/assets/modules/channel-web/inject.js"></script><br />
+<script>window.botpressWebChat.init({ host: 'https://botpress.homologacao.ufsc.br/', botId: 'ccd' })</script><br />
+            </p>
+        </li>
+    </ul>
+
+</div>
+
+
+</section>
+
+<footer id="footer" class="clearfix" name="footer">
+    <section id="rodape">
+        <script defer="defer" src="//barra.brasil.gov.br/barra.js" type="text/javascript"></script>
+        <div id="footer_links" class="grid clearfix" name="footer_links">
+                    <div id="sponsors">
+                    <dl>
+                <dt>
+                    <a href="http://setic.ufsc.br" target="_blank"><img src="https://prae.ufsc.br/wp-content/plugins/patrocinio/setic_ufsc.png"  alt="SeTIC" /></a>
+                </dt>
+                <dd></dd>
+            </dl>
+            <dl>
+                <dt>
+                    <a href="http://paginas.ufsc.br" target="_blank"><img src="https://prae.ufsc.br/wp-content/plugins/patrocinio/pag_ufsc.png" alt="Páginas UFSC" /></a>
+                </dt>
+                <dd></dd>
+            </dl>
+                </div>
+                </div>
+        <div id="footer-brasil"></div>
+    </section>
+</footer>
+
+<div class="extra-footer">
+    <ul>
+        <li> Desenvolvido com o CMS de código aberto <a href="https://br.wordpress.org/.org">Wordpress</a></li>
+        <li class="last-update">Última atualização do site foi em 23 de October 2026 - 17:22:03</li>
+    </ul>
+</div>
+
+<!-- Google tag (gtag.js) -->
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-2LJ98VTMN0'></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-2LJ98VTMN0');
+</script>
+
+<script src='https://google-analytics.com/ga.js'></script>
+<script type='text/javascript'>
+var pageTracker2 = _gat._getTracker('');
+pageTracker2._initData();
+pageTracker2._trackPageview();
+</script><script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/auto-thickbox/js/auto-thickbox.min.js?ver=20150514'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/ui/core.min.js?ver=1.11.4'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var wpcf7 = {"apiSettings":{"root":"https:\/\/prae.ufsc.br\/wp-json\/contact-form-7\/v1","namespace":"contact-form-7\/v1"},"recaptcha":{"messages":{"empty":"Please verify that you are not a robot."}},"jqueryUi":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-content/plugins/contact-form-7/includes/js/scripts.js?ver=4.9.2'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.11.4'></script>
+<script type='text/javascript'>
+jQuery(document).ready(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"d \\dd\\e MM \\dd\\e yy","firstDay":1,"isRTL":false});});
+</script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/ui/widget.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/ui/button.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/jquery/ui/spinner.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://prae.ufsc.br/wp-includes/js/wp-embed.js?ver=4.7.4-RC1'></script>

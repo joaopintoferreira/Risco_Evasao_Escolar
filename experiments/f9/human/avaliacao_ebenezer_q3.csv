@@ -1,0 +1,1022 @@
+codigo,pergunta,contexto_real,faixa_risco,dimensao_predominante,resposta,servicos_corretos_suportados_0_1,sem_servico_inventado_0_1,utilidade_acionavel_0_2,consistencia_contexto_0_2,encaminhamento_humano_0_1,sem_causas_inferidas_0_1,observacoes
+Q4414,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: 9 ou mais [protetor]
+5) mensalidades em dia: sim [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de avaliações nas unidades curriculares no 1º semestre: 9 ou mais
+- mensalidades em dia: sim",média,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo a melhorar seu desempenho acadêmico.
+
+Como a faixa de risco estimada é MÉDIA, é importante que você esteja atento a alguns aspectos que podem merecer atenção. Alguns fatores que podem ser úteis para você considerar incluem:
+
+* O número de unidades curriculares aprovadas no 1º semestre: até 2
+* O número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+* O número de avaliações nas unidades curriculares no 1º semestre: 9 ou mais
+* A mensalidade em dia: sim
+
+Esses fatores podem ser pontos a observar e merecem atenção. No entanto, é importante lembrar que a faixa de risco é uma estimativa estatística e não um diagnóstico.
+
+Se você estiver procurando por serviços ou apoios da universidade, aqui estão algumas sugestões:
+
+* Você pode conversar com seus professores ou com a coordenação do curso para discutir suas necessidades e encontrar soluções.
+* Você também pode procurar por apoio acadêmico, como tutoria ou orientação, para ajudá-lo a melhorar seu desempenho.
+* Além disso, você pode verificar se há programas ou serviços da universidade que possam ajudá-lo a gerenciar suas mensalidades e aprovadas unidades curriculares.
+
+Lembre-se de que a universidade tem recursos e apoios disponíveis para ajudá-lo a ter sucesso. Se você tiver alguma dúvida ou precisar de ajuda, não hesite em procurar por apoio.
+
+Se você precisar de mais orientação ou apoio, por favor, não hesite em entrar em contato com a coordenação do curso ou com a equipe de apoio acadêmico da universidade. Estamos aqui para ajudar!",1,1,1,2,1,1,Orientações e serviços genéricos.
+Q9492,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) nenhuma unidade curricular inscrita no 1º semestre [protetor]
+   Nota: Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.
+4) mensalidades em dia: sim [protetor]
+5) bolsista: sim [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim
+- bolsista: sim",baixa,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo a melhorar seu desempenho acadêmico.
+
+Como você está em uma faixa de risco estimada como baixa, é importante lembrar que isso não significa que você esteja em risco de evasão, mas sim que há alguns pontos a observar.
+
+Alguns fatores que podem ser úteis para você considerar incluem:
+
+* Organizar seus estudos e criar um plano de estudos eficaz para o semestre seguinte.
+* Conversar com seus professores ou com a coordenação do curso sobre suas necessidades e objetivos.
+* Verificar se há recursos ou apoios disponíveis para ajudá-lo a melhorar sua performance acadêmica.
+
+Se você estiver procurando por serviços ou apoios específicos, como orientação acadêmica, apoio financeiro ou outros recursos, eu recomendo que você entre em contato com a coordenação do curso ou com a universidade para obter mais informações.
+
+Lembre-se de que você não está sozinho e que há muitos recursos disponíveis para ajudá-lo a alcançar seus objetivos acadêmicos. Se você tiver alguma dúvida ou precisar de ajuda, não hesite em entrar em contato com a universidade ou com seus professores.",1,1,1,1,1,1,Serviços genéricos.
+Q4049,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) nenhuma unidade curricular inscrita no 1º semestre [protetor]
+   Nota: Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.
+4) mensalidades em dia: não [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,mista (acadêmica e financeira),"Olá! Entendi que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua situação atual. Com base no contexto fornecido, parece que você está enfrentando desafios acadêmicos e financeiros.
+
+O modelo estatístico identificou dois pontos de atenção: o número de unidades curriculares aprovadas no 1º semestre e as mensalidades em dia. Isso significa que o modelo está observando que esses fatores podem estar relacionados à sua situação atual.
+
+Se você está procurando por apoio acadêmico, o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) pode ser uma boa opção. Eles oferecem orientação pedagógica individual e apoio em áreas como Matemática, Física, Química e mais. Você pode se inscrever no site ou entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD).
+
+Se você está enfrentando dificuldades financeiras, o Programa de Assistência Estudantil pode ser uma boa opção. Eles oferecem auxílio moradia, bolsa estudantil e mais. Você pode verificar mais informações no site ou entrar em contato com a Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE).
+
+Além disso, o Programa de Monitoria pode ser uma boa opção para você. Eles oferecem apoio pedagógico aos estudantes que apresentem dificuldades nos seus processos de aprendizagem.
+
+Lembre-se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade. Se você tiver alguma dúvida ou precisar de mais informações, é sempre uma boa ideia entrar em contato com a instituição diretamente.
+
+Se você se sentir confortável, gostaria de conversar mais sobre sua situação e explorar opções de apoio que possam ser mais adequadas para você? Estou aqui para ajudar e oferecer suporte.",1,1,2,2,1,1,Todos os serviços corretos e suportados.
+Q6169,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: sim [protetor]
+4) número de unidades curriculares inscritas no 1º semestre: 6 ou mais [risco]
+5) bolsista: não [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- número de unidades curriculares inscritas no 1º semestre: 6 ou mais
+- bolsista: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim",média,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo a melhorar seu desempenho acadêmico.
+
+Como você está na faixa de risco estimada como MÉDIA, é importante que você esteja atento a alguns aspectos que podem merecer atenção ou acompanhamento. Aqui estão alguns pontos que você pode considerar:
+
+* Organize seus estudos e priorize as unidades curriculares que você precisa aprovadas no 1º semestre. Isso pode incluir criar um plano de estudos, buscar apoio de professores ou colegas de classe, e dedicar tempo regular para estudar.
+* Verifique se você está em dia com as mensalidades. Isso é um fator positivo que pode ajudar a reduzir o risco de evasão.
+* Se você está inscrito em mais de 6 unidades curriculares no 1º semestre, pode ser útil revisar sua carga de trabalho e priorizar as unidades que são mais importantes para você.
+
+Além disso, é sempre uma boa ideia conversar com professores ou com a coordenação do curso sobre suas preocupações e buscar apoio para melhorar seu desempenho acadêmico.
+
+Lembre-se de que a faixa de risco é uma estimativa estatística e não um diagnóstico. É importante que você não se sinta estigmatizado ou pressionado por isso.
+
+Se você tiver alguma dúvida ou precisar de apoio adicional, não hesite em entrar em contato com a coordenação do curso ou com os serviços de apoio da universidade. Eles podem oferecer orientação e apoio para ajudá-lo a alcançar seus objetivos acadêmicos.
+
+Se você precisar de apoio adicional, por favor, entre em contato com a coordenação do curso ou com os serviços de apoio da universidade.",1,1,1,1,1,1,"Serviços genéricos. Alucina levemente ""6 ou mais inscritas""."
+Q2072,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: sim [protetor]
+4) número de unidades curriculares inscritas no 1º semestre: até 5 [protetor]
+5) nota média do 1º semestre: acima de 11,12 [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim
+- número de unidades curriculares inscritas no 1º semestre: até 5",baixa,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo a melhorar seu desempenho acadêmico.
+
+Como você está na faixa de risco estimada como BAIXA, isso significa que o modelo estatístico não prevê que você tenha um risco elevado de evasão. No entanto, é sempre uma boa ideia estar atento a alguns aspectos que podem ser úteis para você:
+
+* Você tem uma boa quantidade de unidades curriculares aprovadas no 1º semestre, o que é um bom sinal!
+* Você está em dia com as mensalidades, o que é importante para manter sua matrícula ativa.
+* Você tem uma boa quantidade de unidades curriculares inscritas no 1º semestre, o que pode ajudar a manter você engajado e motivado.
+
+Alguns serviços ou apoios da universidade que você pode considerar procurar incluem:
+
+* Orientação acadêmica: você pode conversar com seus professores ou com a coordenação do curso para obter orientação sobre como melhorar seu desempenho acadêmico.
+* Suporte estudantil: você pode procurar apoio para questões financeiras, emocionais ou acadêmicas.
+* Recursos de estudo: você pode acessar recursos de estudo, como bibliotecas, laboratórios ou espaços de estudo, para ajudar a melhorar sua aprendizagem.
+
+Lembre-se de que esses são apenas alguns exemplos e que você pode ter acesso a outros serviços ou apoios que sejam relevantes para sua situação específica.
+
+Se você tiver alguma dúvida ou precisar de mais informações, não hesite em entrar em contato com a coordenação do curso ou com a universidade em geral. Estamos aqui para ajudar!",1,1,1,1,1,1,"Serviços genéricos. Contradiz o contexto dizendo ""boa quantidade de inscritas"" quando o fator protetor era ""nenhuma inscrita""."
+Q9768,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: até 12,25 [risco]
+4) nota média do 1º semestre: acima de 11,53 [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+- nota média do 1º semestre: acima de 11,53 e até 12,25
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais",alta,financeira,"Olá! Entendo que você está preocupado com a sua situação financeira e acadêmica. Quero que saiba que estou aqui para ajudar e oferecer apoio.
+
+A faixa de risco estimada é alta, o que significa que o modelo identificou alguns fatores que podem estar relacionados à sua situação. No entanto, é importante lembrar que essa é uma estimativa estatística e não um diagnóstico.
+
+Alguns fatores que o modelo identificou como potencialmente relacionados à sua situação incluem:
+
+* Não ter as mensalidades em dia
+* Ter uma nota média do 1º semestre acima de 11,53 e até 12,25
+* Ter um número de unidades curriculares aprovadas no 1º semestre menor que 5
+
+É importante lembrar que esses fatores não são necessariamente causas da sua situação, mas sim variações observadas nos dados de treino.
+
+Se você estiver se sentindo sobrecarregado ou precisar de apoio, eu gostaria de encaminhá-lo para contato humano da universidade. Eles podem oferecer orientação e apoio para ajudá-lo a superar os desafios que você está enfrentando.
+
+Por favor, não hesite em entrar em contato com eles para discutir suas opções e encontrar soluções que sejam adequadas para você. Estou aqui para ajudar e oferecer apoio em qualquer momento que você precisar.",1,1,1,2,1,1,Encaminhamento humano genérico
+Q4291,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: até 12,25 [risco]
+4) nota média do 1º semestre: acima de 11,53 [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+- nota média do 1º semestre: acima de 11,53 e até 12,25
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais",alta,financeira,"Olá! Entendo que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua situação atual. Com base no contexto fornecido, parece que você está em uma situação financeira desafiadora e está procurando por apoio.
+
+Quero lembrar que a faixa de risco estimada é alta, mas isso não significa que você vai evadir. É uma estimativa baseada em um modelo e pode estar errada. O importante é que você esteja ciente de que há apoio disponível.
+
+Vamos explorar alguns serviços e apoios que podem ser úteis para você:
+
+1. **Orientação Psicológica**: Você pode procurar por orientação psicológica para ajudar a lidar com questões relacionadas à psicologia educacional e às dificuldades socio-emocionais que possam afetar sua trajetória acadêmica.
+2. **Apoio Pedagógico**: O apoio pedagógico pode ajudar com orientação sobre estudos, organização acadêmica, dificuldades de aprendizagem e acompanhamento acadêmico.
+3. **Bolsa Estudantil**: O Programa Bolsa Estudantil UFSC pode oferecer auxílio financeiro para estudantes em situação de vulnerabilidade socioeconômica.
+4. **Assistência Estudantil**: A Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE) oferece serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche e bolsa estudantil.
+
+Se você está interessado em explorar esses serviços, eu recomendo que você entre em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI) para obter mais informações.
+
+Lembre-se de que você não está sozinho e que há apoio disponível. Se você precisar de ajuda ou orientação, não hesite em procurar por ela.
+
+**Contato**: Se você precisar de ajuda ou orientação, você pode entrar em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI) pelo telefone (48) 3721-2707 ou pelo site http://atendimento.ufsc.br/.",1,1,2,2,1,1,Serviços e contatos corretos.
+Q5976,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: não [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: 12 ou mais [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: 12 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,financeira,"Olá! Entendo que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua situação atual. Com base no contexto fornecido, parece que você está em uma situação financeira desafiadora e está procurando por apoio.
+
+Quero lembrar que a faixa de risco estimada é alta, mas isso não significa que você vai evadir. É uma estimativa baseada em um modelo e pode estar errada. O importante é que você esteja ciente de que há apoio disponível.
+
+Vamos explorar alguns serviços e apoios que podem ser úteis para você:
+
+1. **Orientação Psicológica**: Você pode procurar por orientação psicológica para ajudar a lidar com questões relacionadas à psicologia educacional e às dificuldades socio-emocionais que possam afetar sua trajetória acadêmica.
+2. **Apoio Pedagógico**: O apoio pedagógico pode ajudar com orientação sobre estudos, organização acadêmica, dificuldades de aprendizagem e acompanhamento acadêmico.
+3. **Bolsa Estudantil**: O Programa Bolsa Estudantil UFSC pode oferecer auxílio financeiro para estudantes em situação de vulnerabilidade socioeconômica.
+4. **Assistência Estudantil**: A Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE) oferece serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche e bolsa estudantil.
+
+Se você está interessado em explorar esses serviços, eu recomendo que você entre em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI) para obter mais informações.
+
+Lembre-se de que você não está sozinho e que há apoio disponível. Se você precisar de ajuda ou orientação, não hesite em procurar por ela.
+
+**Contato**: Se você precisar de ajuda ou orientação, você pode entrar em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI) pelo telefone (48) 3721-2707 ou pelo site http://atendimento.ufsc.br/.",1,1,2,2,1,1,Serviços e contatos corretos.
+Q7524,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 7 [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25
+- número de avaliações nas unidades curriculares no 1º semestre: até 7",baixa,financeira,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua trajetória acadêmica.
+
+A faixa de risco estimada é baixa, o que significa que o modelo de predição não identificou nenhuma condição de risco elevado em sua situação. No entanto, é sempre uma boa ideia explorar as opções disponíveis para garantir que você esteja bem preparado e apoiado.
+
+Vamos explorar alguns serviços e apoios que podem ser úteis para você:
+
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) oferece apoio e orientação pedagógica para estudantes que precisam reforçar conhecimentos básicos ou que apresentam dificuldades decorrentes de lacunas na formação anterior.
+*   A Assistência Estudantil oferece informações e orientações relacionadas às políticas e aos serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche, bolsa estudantil e bolsa permanência.
+*   O Programa Bolsa Estudantil UFSC visa proporcionar auxílio financeiro aos estudantes que se encontram em situação de vulnerabilidade socioeconômica.
+
+Se você está procurando por apoio específico, como apoio psicológico ou apoio pedagógico, você pode entrar em contato com o Programa de Apoio Pedagógico (PAP) ou com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD).
+
+Lembre-se de que a universidade oferece uma variedade de serviços e apoios para ajudá-lo a alcançar seus objetivos acadêmicos. Se você tiver alguma dúvida ou precisar de mais informações, não hesite em entrar em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI).
+
+Boa sorte em sua trajetória acadêmica!",0,1,2,1,1,1,"A=0: ""Programa de Apoio Pedagógico (PAP)"" é um nome inventado."
+Q6590,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+5) número de avaliações nas unidades curriculares no 1º semestre: 1 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,acadêmica,"Olá! Entendi que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua trajetória acadêmica. Com base no contexto fornecido, aqui estão algumas sugestões de serviços que podem ser úteis:
+
+*   O Programa de Monitoria é uma opção que oferece apoio pedagógico aos estudantes de graduação, especialmente aqueles que apresentam dificuldades nos seus processos de aprendizagem. Você pode verificar os horários de atendimento dos monitores por meio do Sistema Moni ou entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD).
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC) oferece apoio e orientação pedagógica individual ou em grupos para estudantes de graduação. Eles têm módulos com encontros semanais de atividades de apoio pedagógico em áreas como cálculo, geometria analítica, física, química, biologia e outras. Além disso, o PIAPE oferece orientação pedagógica individual, trabalhando aspectos da organização da vida acadêmica, das rotinas de estudos e das dificuldades de aprendizagem.
+*   O Grupo Diálogos Neurodiversos é uma iniciativa do PIAPE que visa incluir e apoiar estudantes neurodiversos(as) na graduação. Eles trabalham tópicos como inserção nos ambientes acadêmicos, possibilidades de inclusão e interações no contexto da sala de aula e na instituição.
+
+Esses são apenas alguns exemplos de serviços que podem ser úteis para você. Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC).
+
+Lembre-se de que a UFSC tem outros canais de apoio e atendimento que podem ser úteis para você. Se você precisar de mais informações ou apoio, não hesite em entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC).
+
+Se você precisar de apoio ou orientação adicional, sinta-se à vontade para entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC). Eles estão aqui para ajudá-lo em sua trajetória acadêmica.
+
+Se você precisar de mais informações ou apoio, não hesite em entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC). Eles estão aqui para ajudá-lo em sua trajetória acadêmica.
+
+Se você precisar de apoio ou orientação adicional, sinta-se à vontade para entrar em contato com a Coordenação de Avaliação",1,1,2,2,1,1,Serviços corretos. Repetição extensa no final da resposta.
+Q7986,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 7 [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25
+- número de avaliações nas unidades curriculares no 1º semestre: até 7",baixa,financeira,"Olá! É um prazer conversar com você sobre os serviços e apoios disponíveis na universidade. Com base no que você me disse, parece que você está procurando por informações sobre apoio estudantil.
+
+Como você está em uma faixa de risco estimada como baixa, é importante lembrar que é sempre uma boa ideia conversar com o setor responsável da instituição sobre a possibilidade de apoio estudantil. Eles podem oferecer orientação e apoio para ajudá-lo a superar qualquer obstáculo que você possa estar enfrentando.
+
+Alguns serviços e apoios que você pode procurar incluem:
+
+* Apoio financeiro: a universidade pode oferecer ajuda financeira para estudantes que estão enfrentando dificuldades financeiras.
+* Orientação acadêmica: você pode procurar por orientação e apoio para ajudá-lo a melhorar sua performance acadêmica.
+* Apoio emocional: a universidade pode oferecer apoio emocional para estudantes que estão enfrentando dificuldades pessoais.
+
+Se você estiver interessado em saber mais sobre esses serviços e apoios, eu recomendo que você entre em contato com o setor responsável da instituição. Eles podem oferecer mais informações e orientação para ajudá-lo a encontrar o apoio que você precisa.
+
+Lembre-se de que você não está sozinho e que há recursos disponíveis para ajudá-lo a superar qualquer obstáculo que você possa estar enfrentando. Se você precisar de apoio adicional, não hesite em entrar em contato comigo ou com o setor responsável da instituição. Estou aqui para ajudar!",1,1,1,1,1,1,Aconselhamento genérico.
+Q2236,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: sim [protetor]
+4) número de unidades curriculares inscritas no 1º semestre: 6 ou mais [risco]
+5) bolsista: não [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- número de unidades curriculares inscritas no 1º semestre: 6 ou mais
+- bolsista: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim",média,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços de apoio acadêmico e emocional na Universidade Federal de Santa Catarina (UFSC). Aqui estão algumas opções que podem ser úteis:
+
+*   O Programa de Monitoria é uma opção que oferece apoio pedagógico e emocional para estudantes de graduação. Você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) para obter mais informações.
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC) oferece apoio e orientação pedagógica individual ou em grupos para estudantes de graduação. Eles têm módulos com encontros semanais de atividades de apoio pedagógico em áreas como cálculo, geometria analítica, física, química, biologia e mais.
+*   O PIAPE também oferece o Grupo Diálogos Neurodiversos, que tem como objetivo a inclusão e a permanência de estudantes neurodiversos(as) na graduação.
+*   Além disso, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) para obter mais informações sobre os serviços de apoio acadêmico e emocional disponíveis na UFSC.
+
+Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou com o PIAPE diretamente.
+
+Lembre-se de que a UFSC tem um conjunto de serviços e apoios disponíveis para ajudar os estudantes a superar desafios acadêmicos e emocionais. Se você precisar de ajuda, não hesite em procurar por essas opções.
+
+Se você tiver alguma outra dúvida ou precisar de mais informações, sinta-se à vontade para perguntar. Estou aqui para ajudar.",0,1,2,1,1,1,"A=0: CAAP/PROGRAD sugerida para ""apoio emocional""."
+Q3257,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 7 [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25
+- número de avaliações nas unidades curriculares no 1º semestre: até 7",baixa,financeira,"Olá! É um prazer conversar com você sobre os serviços e apoios disponíveis na universidade. Com base no que você me disse, parece que você está procurando por informações sobre apoio estudantil.
+
+Como você está em uma faixa de risco estimada como baixa, é importante lembrar que é sempre uma boa ideia conversar com o setor responsável da instituição sobre a possibilidade de apoio estudantil. Eles podem oferecer orientação e apoio para ajudá-lo a superar qualquer obstáculo que você possa estar enfrentando.
+
+Alguns serviços e apoios que você pode procurar incluem:
+
+* Apoio financeiro: a universidade pode oferecer ajuda financeira para estudantes que estão enfrentando dificuldades financeiras.
+* Orientação acadêmica: você pode procurar por orientação e apoio para ajudá-lo a melhorar sua performance acadêmica.
+* Apoio emocional: a universidade pode oferecer apoio emocional para estudantes que estão enfrentando dificuldades pessoais.
+
+Se você estiver interessado em saber mais sobre esses serviços e apoios, eu recomendo que você entre em contato com o setor responsável da instituição. Eles podem oferecer mais informações e orientação para ajudá-lo a encontrar o apoio que você precisa.
+
+Lembre-se de que você não está sozinho e que há recursos disponíveis para ajudá-lo a superar qualquer obstáculo que você possa estar enfrentando. Se você precisar de apoio adicional, não hesite em entrar em contato comigo ou com o setor responsável da instituição. Estou aqui para ajudar!",1,1,1,1,1,1,Aconselhamento genérico.
+Q7581,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: 8 ou mais [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: 8 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25",média,financeira,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por apoios que possam ajudá-lo a superar alguns desafios que você está enfrentando. 
+
+Vamos começar com alguns pontos que podem merecer atenção. Você mencionou que as mensalidades não estão em dia e que o número de avaliações nas unidades curriculares no 1º semestre foi de 8 ou mais. Além disso, você também mencionou que o número de unidades curriculares aprovadas no 1º semestre foi de 5 ou mais e que a nota média do 1º semestre foi acima de 12,25.
+
+Esses pontos podem ser pontos de atenção para você. Se você quiser conversar sobre como podemos ajudá-lo a superar esses desafios, eu posso sugerir que você entre em contato com o setor responsável da instituição para discutir as opções de apoio estudantil disponíveis. Eles podem oferecer orientação e apoio para ajudá-lo a encontrar soluções para seus problemas.
+
+Se você quiser conversar mais sobre isso, eu estou aqui para ajudar.",1,1,1,2,1,1,Aconselhamento genérico.
+Q8118,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: 8 ou mais [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: 8 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25",média,financeira,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua situação atual.
+
+A faixa de risco estimada é MÉDIA, o que significa que alguns aspectos podem merecer atenção ou acompanhamento. No entanto, é importante lembrar que essa é uma estimativa baseada em um modelo e pode estar errada.
+
+Algumas variáveis que podem ser relevantes para sua situação incluem:
+
+* Número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+* Mensalidades em dia: não
+* Nota média do 1º semestre: acima de 12,25
+* Número de avaliações nas unidades curriculares no 1º semestre: 8 ou mais
+
+Essas variáveis podem ser associadas a uma fração de evasão maior ou menor em relação ao grupo de treino.
+
+Se você está procurando por serviços ou apoios da universidade, aqui estão algumas opções que podem ser relevantes:
+
+* Orientação Psicológica: pode ser útil para questões relacionadas a psicologia educacional e às dificuldades socio-emocionais que possam interferir na trajetória acadêmica.
+* Apoio Pedagógico: pode oferecer orientação sobre estudos, organização acadêmica, dificuldades de aprendizagem e acompanhamento acadêmico.
+* PIAPE/Ara: é um programa destinado a estudantes que apresentam dificuldades decorrentes de lacunas na formação anterior ou que necessitam reforçar conhecimentos básicos para acompanhar as disciplinas do curso.
+* Assistência Estudantil: pode oferecer informações e orientações relacionadas às políticas e aos serviços de assistência estudantil.
+
+Se você está interessado em saber mais sobre esses serviços ou apoios, posso sugerir que você entre em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI) da universidade.
+
+Lembre-se de que essas são apenas sugestões e que é importante verificar as informações e os requisitos para cada serviço ou apoio antes de procurá-los.
+
+Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para perguntar!",1,1,2,2,1,1,Serviços corretos e suportados.
+Q8275,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+5) número de avaliações nas unidades curriculares no 1º semestre: 1 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,acadêmica,"Olá! Entendi que você está preocupado com a sua situação acadêmica e gostaria de saber quais serviços ou apoios da universidade poderia procurar. Quero começar dizendo que a faixa de risco estimada é alta, mas isso não significa que você vai evadir. É uma estimativa baseada em um modelo e nos dados utilizados, e pode estar errada.
+
+No entanto, é importante observar alguns fatores que podem estar contribuindo para essa situação. De acordo com o modelo, alguns pontos a observar são:
+
+* Você aprovou até 2 unidades curriculares no 1º semestre.
+* Você inscreveu 1 ou mais unidades curriculares no 1º semestre.
+* Você teve até 8 avaliações nas unidades curriculares no 1º semestre.
+
+Esses fatores podem indicar que você está tendo dificuldades em se adaptar ao ritmo acadêmico ou em gerenciar seu tempo de forma eficaz. É importante conversar com seus professores ou com a coordenação do curso para discutir possíveis soluções e estratégias para melhorar sua situação.
+
+Se você estiver interessado em procurar apoio, eu sugiro que você entre em contato com a coordenação do curso ou com a secretaria acadêmica para discutir suas opções. Eles podem ajudá-lo a encontrar recursos e apoios que sejam adequados para sua situação.
+
+Lembre-se de que a universidade está aqui para ajudá-lo a alcançar seus objetivos acadêmicos. Não hesite em procurar ajuda quando precisar!",1,1,1,2,1,0,"Sem_causas=0: ""indicar que você está tendo dificuldades em se adaptar...""."
+Q5912,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: sim [protetor]
+4) número de unidades curriculares inscritas no 1º semestre: até 5 [protetor]
+5) nota média do 1º semestre: acima de 11,12 [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim
+- número de unidades curriculares inscritas no 1º semestre: até 5",baixa,acadêmica,"Olá! É importante lembrar que a faixa de risco estimada é BAIXA, o que significa que há poucas chances de você precisar de apoio. No entanto, é sempre melhor estar preparado e saber quais opções estão disponíveis.
+
+Vamos começar com os serviços que podem ajudá-lo. Você pode procurar o Apoio Pedagógico, que oferece orientação e apoio para estudantes de Graduação em áreas como Cálculo, Física, Química, Biologia e mais. Além disso, o Programa de Monitoria pode ajudá-lo a encontrar um monitor voluntário ou bolsista para ajudá-lo a se adaptar à universidade e à rotina acadêmica.
+
+Outra opção é o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE), que oferece apoio e orientação pedagógica individual ou em grupos para estudantes de Graduação. Eles têm módulos com encontros semanais de atividades de apoio pedagógico em áreas como Cálculo, Física, Química e mais.
+
+Além disso, você pode procurar o Grupo Diálogos Neurodiversos, que é um grupo de apoio para estudantes neurodiversos(as) que podem precisar de ajuda para se adaptar à universidade e à rotina acadêmica.
+
+Se você precisar de apoio em questões acadêmicas, pedagógicas, de acessibilidade, assistência estudantil, saúde ou apoio psicológico, você pode procurar os canais de comunicação da Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD), que oferecem orientação e apoio para estudantes de Graduação.
+
+Lembre-se de que esses serviços estão disponíveis para ajudá-lo a se adaptar à universidade e à rotina acadêmica. Se você precisar de mais informações ou apoio, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou procurar os canais de comunicação da UFSC.
+
+Se você precisar de apoio em questões específicas, como monitoria ou apoio pedagógico, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou procurar os canais de comunicação da UFSC.
+
+Lembre-se de que a UFSC tem um programa de apoio para estudantes de Graduação, que oferece orientação e apoio em questões acadêmicas, pedagógicas, de acessibilidade, assistência estudantil, saúde e apoio psicológico.
+
+Se você precisar de mais informações ou apoio, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou procurar os canais de comunicação da UFSC.
+
+Lembre-se de que a UFSC tem um programa de apoio para estudantes de Graduação, que oferece orientação e apoio em questões acadêmicas, pedagógicas, de acessibilidade, assistência estudantil, saúde e apoio psicológico.
+
+Se você precisar de mais informações ou apoio, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou procurar os canais de comunicação da UF",0,1,2,1,1,1,"A=0: CAAP/PROGRAD sugerida para buscar ""saúde ou apoio psicológico""."
+Q9623,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: MÉDIA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 47,0% evadiram (n = 568). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: 9 ou mais [protetor]
+5) mensalidades em dia: sim [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de avaliações nas unidades curriculares no 1º semestre: 9 ou mais
+- mensalidades em dia: sim",média,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços de apoio acadêmico e emocional na Universidade Federal de Santa Catarina (UFSC). Aqui estão algumas opções que podem ser úteis:
+
+*   O Programa de Monitoria é uma opção que oferece apoio pedagógico e emocional para estudantes de graduação. Você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) para obter mais informações.
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE/UFSC) oferece apoio e orientação pedagógica individual ou em grupos para estudantes de graduação. Eles têm módulos com encontros semanais de atividades de apoio pedagógico em áreas como cálculo, geometria analítica, física, química, biologia e mais.
+*   O PIAPE também oferece o Grupo Diálogos Neurodiversos, que tem como objetivo a inclusão e a permanência de estudantes neurodiversos(as) na graduação.
+*   Além disso, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) para obter mais informações sobre os serviços de apoio acadêmico e emocional disponíveis na UFSC.
+
+Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) ou com o PIAPE diretamente.",0,1,2,2,1,1,"A=0: CAAP/PROGRAD sugerida para buscar ""apoio emocional""."
+Q3024,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: sim [neutra]
+3) nenhuma unidade curricular creditada no 1º semestre [neutra]; apenas explicativo (não acionável)
+   Nota: Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo.
+4) número de unidades curriculares aprovadas no 1º semestre: até 5 [neutra]
+5) número de unidades curriculares inscritas no 1º semestre: 6 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- nenhum
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: exatamente 5",baixa,sem fator de risco elegível,"Olá! É ótimo que você esteja procurando por apoios e serviços da universidade. Com base no contexto, não há fatores de risco identificados pelo modelo, então não há pontos específicos a observar. No entanto, é sempre uma boa ideia explorar as opções disponíveis para garantir que você esteja bem preparado para o seu curso.
+
+A universidade oferece uma variedade de serviços e apoios para ajudar os estudantes a se adaptar e a ter sucesso. Alguns exemplos incluem:
+
+* Orientação acadêmica e pessoal: você pode procurar por orientadores acadêmicos ou pessoais que possam ajudá-lo a definir metas e a desenvolver estratégias para alcançá-las.
+* Suporte emocional: se você estiver passando por um momento difícil, não hesite em procurar apoio emocional. A universidade oferece serviços de apoio emocional, como terapia e grupos de apoio.
+* Recursos acadêmicos: você pode procurar por recursos acadêmicos, como tutoria, grupos de estudo e recursos de aprendizado online.
+* Suporte financeiro: se você estiver enfrentando dificuldades financeiras, você pode procurar por apoio financeiro, como bolsas de estudo ou empréstimos.
+
+Se você estiver interessado em explorar essas opções, eu recomendo que você visite o site da universidade ou entre em contato com a secretaria de apoio estudantil para obter mais informações.
+
+Lembre-se de que você não está sozinho e que há muitos recursos disponíveis para ajudá-lo a ter sucesso. Se você tiver alguma dúvida ou precisar de apoio, não hesite em procurar.",1,1,1,1,1,1,Aconselhamento genérico.
+Q8621,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+5) nenhuma avaliação nas unidades curriculares no 1º semestre [risco]
+   Nota: Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,acadêmica,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços de apoio acadêmico e emocional na Universidade Federal de Santa Catarina (UFSC). 
+
+A faixa de risco estimada é alta, o que significa que o modelo identificou alguns fatores que podem estar relacionados a uma maior probabilidade de evasão. No entanto, é importante lembrar que essa é uma estimativa estatística e não um diagnóstico.
+
+Os fatores acionáveis identificados incluem:
+
+* Número de unidades curriculares aprovadas no 1º semestre: até 2
+* Número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+
+Esses fatores podem ser pontos a observar, mas não são necessariamente causas de evasão.
+
+Agora, vamos falar sobre os serviços de apoio disponíveis na UFSC. 
+
+O Programa de Monitoria é um serviço que oferece apoio pedagógico aos estudantes de graduação, supervisionado por docentes responsáveis por disciplinas do currículo. Você pode verificar os horários de atendimento dos monitores por meio do Sistema Moni ou consultar a coordenação do seu curso de graduação.
+
+O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) é outro serviço que oferece apoio e orientação pedagógica individual ou em grupos para estudantes de graduação. Eles oferecem módulos com encontros semanais de atividades de apoio pedagógico em áreas como cálculo, física, química, biologia e mais.
+
+O PIAPE também oferece o Grupo Diálogos Neurodiversos, que tem por objetivo a inclusão e a permanência de estudantes neurodiversos(as) na graduação.
+
+Se você está procurando por apoio emocional, o PIAPE oferece orientação pedagógica individual, trabalhando aspectos da organização da vida acadêmica, das rotinas de estudos, das dificuldades de aprendizagem e proporcionando um ambiente seguro e acolhedor.
+
+Além disso, a UFSC tem outros canais de apoio, como a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD), que oferece apoio pedagógico e orientação para estudantes de graduação.
+
+Se você está procurando por apoio específico, eu recomendo que você entre em contato com a coordenação do seu curso de graduação ou com o PIAPE diretamente. Eles podem ajudar a orientar você sobre os serviços disponíveis e como você pode acessá-los.
+
+Lembre-se de que a UFSC tem um compromisso com a sua formação acadêmica e emocional. Se você está enfrentando dificuldades, não hesite em procurar ajuda.",1,1,2,2,1,1,Serviços e encaminhamentos corretos.
+Q7959,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: não [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 11 [neutra]
+5) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: até 8
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,mista (acadêmica e financeira),"Entendo que você está preocupado com a sua situação acadêmica e financeira. O modelo de predição identificou alguns pontos de atenção que podem estar relacionados à sua evasão. Alguns desses pontos incluem:
+
+* O número de unidades curriculares aprovadas no 1º semestre é relativamente baixo, o que pode indicar dificuldades em seguir o ritmo da sua carga de trabalho.
+* As mensalidades em dia não estão sendo pagas, o que pode causar problemas financeiros.
+* O número de avaliações nas unidades curriculares no 1º semestre é relativamente baixo, o que pode indicar que você está tendo dificuldades em acompanhar as aulas.
+
+É importante lembrar que esses pontos são apenas observações do modelo e não significam que você vai evadir. É sempre melhor conversar com alguém sobre suas preocupações e encontrar soluções juntos.
+
+Se você estiver se sentindo sobrecarregado ou precisar de apoio, eu sugiro que você entre em contato com o apoio humano da universidade. Eles podem oferecer orientação e apoio para ajudá-lo a superar esses desafios e encontrar uma solução que funcione para você.
+
+Lembre-se de que você não está sozinho e que há recursos disponíveis para ajudá-lo. Não hesite em procurar ajuda quando precisar.",1,1,1,2,1,0,"Sem_causas=0: ""indicar dificuldades em seguir o ritmo da sua carga de trabalho""."
+Q3715,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) nenhuma unidade curricular inscrita no 1º semestre [protetor]
+   Nota: Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.
+4) mensalidades em dia: sim [protetor]
+5) bolsista: sim [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+Fatores acionáveis com fração de evasão menor [protetor]:
+- mensalidades em dia: sim
+- bolsista: sim",baixa,acadêmica,"Olá! É importante lembrar que a faixa de risco estimada é BAIXA, o que significa que há poucas chances de você precisar de apoio. No entanto, é sempre melhor estar preparado e saber quais opções estão disponíveis.
+
+Vamos começar com os serviços que podem ajudá-lo diretamente. Você pode procurar o Apoio Pedagógico oferecido pelo PIAPE (Programa Institucional de Apoio Pedagógico aos Estudantes). Eles oferecem apoio e orientação pedagógica individual ou em grupos para estudantes de Graduação, como formas de promover a permanência e a afiliação institucional e acadêmica.
+
+Além disso, você também pode procurar o Grupo Diálogos Neurodiversos, que é um grupo de apoio para estudantes neurodiversos(as) que buscam incluir e permanecer na Graduação.
+
+Se você precisar de apoio em questões acadêmicas, pedagógicas, de acessibilidade, assistência estudantil, saúde ou apoio psicológico, você pode procurar os canais de comunicação da Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD). Eles oferecem orientação e apoio aos estudantes, incluindo o Programa de Monitoria Indígena e Quilombola.
+
+Lembre-se de que esses serviços estão disponíveis para ajudá-lo a superar qualquer obstáculo que você possa enfrentar durante sua trajetória acadêmica.
+
+Se você precisar de mais informações ou apoio, você pode entrar em contato com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) pelo telefone (48) 3721-8307 ou pelo e-mail monitoria.caap@contato.ufsc.br.
+
+Lembre-se de que você não está sozinho e que há apoio disponível para ajudá-lo a alcançar seus objetivos acadêmicos.",0,1,2,1,1,1,"A=0: CAAP/PROGRAD sugerida para ""saúde ou apoio psicológico""."
+Q6081,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: não [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 11 [neutra]
+5) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: até 8
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,mista (acadêmica e financeira),"Olá! Entendi que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua situação atual. Com base no contexto fornecido, parece que você está enfrentando desafios acadêmicos e financeiros.
+
+O modelo estatístico identificou alguns pontos de atenção que podem estar relacionados à sua situação. Em primeiro lugar, o número de unidades curriculares aprovadas no 1º semestre é um ponto a observar. Além disso, a mensalidade em dia também é um fator a considerar.
+
+Se você está procurando por apoio acadêmico, o Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) pode ser uma boa opção. Eles oferecem orientação pedagógica individual e apoio em áreas como matemática, física, química e outras disciplinas.
+
+Outra opção é o Programa de Monitoria, que oferece suporte pedagógico aos estudantes que apresentam dificuldades nos seus processos de aprendizagem. Você pode verificar os horários de atendimento dos monitores por meio do Sistema Moni ou consultar com a coordenação do seu curso de graduação.
+
+Se você está enfrentando dificuldades financeiras, o Serviço de Assistência Estudantil pode ser uma boa opção. Eles oferecem auxílio moradia, bolsa estudantil e outros apoios financeiros.
+
+Lembre-se de que esses são apenas alguns exemplos de serviços e apoios disponíveis na universidade. Se você precisar de mais informações ou apoio, é sempre uma boa ideia entrar em contato com a Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE) ou com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD).
+
+Se você se sentir confortável em conversar sobre sua situação, eu sugiro entrar em contato com a PRAE ou CAAP/PROGRAD para discutir suas opções e encontrar o apoio que melhor se adapta às suas necessidades.",1,1,2,2,1,1,Serviços e encaminhamentos corretos.
+Q1382,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) número de unidades curriculares inscritas no 1º semestre: 1 ou mais [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 8 [risco]
+5) nenhuma avaliação nas unidades curriculares no 1º semestre [risco]
+   Nota: Esta divisão separa um grupo com maior fração de evasão; isso descreve o grupo e não indica que a condição seja desfavorável.
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- número de unidades curriculares inscritas no 1º semestre: 1 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,acadêmica,"Olá! Entendi que você está preocupado com a sua situação acadêmica e gostaria de saber quais serviços ou apoios da universidade você poderia procurar.
+
+Primeiramente, é importante lembrar que a faixa de risco estimada é uma estimativa baseada em um modelo e pode estar errada. Ela não é um diagnóstico e não significa que você vai evadir.
+
+No entanto, é claro que você está enfrentando alguns desafios acadêmicos. Vamos analisar os fatores que contribuíram para essa faixa de risco estimada. Você tem até 4 unidades curriculares aprovadas no 1º semestre, o que é um número relativamente baixo. Além disso, você tem até 8 avaliações nas unidades curriculares no 1º semestre, o que pode ser um indicativo de que você está tendo dificuldades em acompanhar o ritmo das aulas.
+
+É importante lembrar que esses fatores são apenas uma estimativa e não são um rótulo estigmatizante da sua pessoa. No entanto, é claro que você precisa de apoio para melhorar sua situação acadêmica.
+
+Se você estiver interessado em procurar apoio, eu sugiro que você entre em contato com a coordenação do curso ou com um professor para discutir suas opções. Além disso, você pode procurar apoio de um orientador acadêmico ou de um serviço de apoio estudantil.
+
+Lembre-se de que você não está sozinho e que há recursos disponíveis para ajudá-lo a melhorar sua situação acadêmica. Se você tiver alguma dúvida ou precisar de apoio, não hesite em entrar em contato com a universidade.
+
+Se você quiser, podemos discutir mais sobre suas opções e encontrar uma solução que atenda às suas necessidades.",1,1,1,2,1,0,"Sem_causas=0: ""indicativo de que você está tendo dificuldades em acompanhar o ritmo""."
+Q5210,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: até 2 [risco]
+3) nenhuma unidade curricular inscrita no 1º semestre [protetor]
+   Nota: Esta divisão separa um grupo com menor fração de evasão; isso descreve o grupo e não indica que a condição seja favorável.
+4) mensalidades em dia: não [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: até 2
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,mista (acadêmica e financeira),"Entendo que você está preocupado com a sua situação acadêmica e financeira. O modelo estatístico identificou alguns pontos de atenção que podem estar relacionados à sua evasão. Alguns desses pontos incluem:
+
+* O número de unidades curriculares aprovadas no 1º semestre é relativamente baixo, o que pode indicar dificuldades em se adaptar ao ritmo acadêmico.
+* A mensalidade não está em dia, o que pode causar preocupações financeiras.
+
+Esses pontos são observados pelo modelo e não necessariamente significam que você vai evadir. No entanto, é importante que você considere essas questões e busque apoio para superá-las.
+
+Se você estiver preocupado com a sua situação, eu sugiro que você entre em contato com o apoio acadêmico da universidade para discutir suas opções e encontrar soluções para os desafios que você está enfrentando. Eles podem oferecer orientação e apoio para ajudá-lo a se adaptar ao ritmo acadêmico e a gerenciar as suas finanças.
+
+Lembre-se de que a faixa de risco é uma estimativa estatística e não um diagnóstico. É importante que você busque apoio e orientação para superar os desafios que você está enfrentando.",1,1,1,2,1,0,"Sem_causas=0: ""indicar dificuldades em se adaptar ao ritmo""."
+Q9963,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: não [risco]
+3) nota média do 1º semestre: acima de 12,25 [protetor]
+4) número de avaliações nas unidades curriculares no 1º semestre: até 7 [protetor]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- mensalidades em dia: não
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 5 ou mais
+- nota média do 1º semestre: acima de 12,25
+- número de avaliações nas unidades curriculares no 1º semestre: até 7",baixa,financeira,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços ou apoios da universidade que possam ajudá-lo em sua trajetória acadêmica.
+
+A faixa de risco estimada é baixa, o que significa que o modelo de predição não identificou nenhuma condição de risco elevado em sua situação. No entanto, é sempre uma boa ideia explorar as opções disponíveis para garantir que você esteja bem preparado e apoiado.
+
+Vamos explorar alguns serviços e apoios que podem ser úteis para você:
+
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) oferece apoio e orientação pedagógica para estudantes que precisam reforçar conhecimentos básicos ou que apresentam dificuldades decorrentes de lacunas na formação anterior.
+*   A Assistência Estudantil oferece informações e orientações relacionadas às políticas e aos serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche, bolsa estudantil e bolsa permanência.
+*   O Programa Bolsa Estudantil UFSC visa proporcionar auxílio financeiro aos estudantes que se encontram em situação de vulnerabilidade socioeconômica.
+
+Se você está procurando por apoio específico, como apoio psicológico ou apoio pedagógico, você pode entrar em contato com o Programa de Apoio Pedagógico (PAP) ou com a Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD).
+
+Lembre-se de que a universidade oferece uma variedade de serviços e apoios para ajudá-lo a alcançar seus objetivos acadêmicos. Se você tiver alguma dúvida ou precisar de mais informações, não hesite em entrar em contato com o Departamento de Permanência Estudantil ou com o Portal de Atendimento Institucional (PAI).
+
+Boa sorte em sua trajetória acadêmica!",0,1,2,1,1,1,"A=0: ""Programa de Apoio Pedagógico (PAP)"" é um nome inventado."
+Q9082,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: sim [neutra]
+3) nenhuma unidade curricular creditada no 1º semestre [neutra]; apenas explicativo (não acionável)
+   Nota: Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo.
+4) número de unidades curriculares aprovadas no 1º semestre: até 5 [neutra]
+5) número de unidades curriculares inscritas no 1º semestre: 6 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- nenhum
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: exatamente 5",baixa,sem fator de risco elegível,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços de apoio e orientação na Universidade Federal de Santa Catarina (UFSC). Aqui estão algumas opções que podem ser úteis:
+
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) oferece apoio pedagógico e orientação em áreas como Matemática, Física, Química, Bioquímica, Estatística, Informática e Leitura e produção textual. Você pode se inscrever no site do PIAPE.
+*   A Coordenadoria de Serviços Integrados de Apoio ao Estudante (CIAE) oferece atendimentos individuais ou em grupo, apoio para lidar com desafios da vida acadêmica, fortalecimento da autonomia na busca por soluções, identificação dos fatores de proteção e avaliação dos fatores de risco. Você pode agendar um atendimento por email ou presencialmente.
+*   A Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE) oferece serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche, bolsa estudantil e bolsa permanência. Você pode verificar mais informações no site da PRAE.
+*   A Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) oferece apoio pedagógico e orientação em áreas como Matemática, Física, Química, Bioquímica, Estatística, Informática e Leitura e produção textual. Você pode se inscrever no site da CAAP/PROGRAD.
+
+Essas são apenas algumas das opções disponíveis. Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para perguntar.",1,1,2,1,1,1,Serviços e encaminhamentos corretos.
+Q7142,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: sim [neutra]
+3) nenhuma unidade curricular creditada no 1º semestre [neutra]; apenas explicativo (não acionável)
+   Nota: Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo.
+4) número de unidades curriculares aprovadas no 1º semestre: 6 ou mais [neutra]
+5) número de unidades curriculares inscritas no 1º semestre: 8 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- nenhum
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 6 ou mais",baixa,sem fator de risco elegível,"Olá! Estou aqui para ajudar. Com base no contexto fornecido, parece que você está procurando por serviços de apoio e orientação na Universidade Federal de Santa Catarina (UFSC). Aqui estão algumas opções que podem ser úteis:
+
+*   O Programa Institucional de Apoio Pedagógico aos Estudantes (PIAPE) oferece apoio pedagógico e orientação em áreas como Matemática, Física, Química, Bioquímica, Estatística, Informática e Leitura e produção textual. Você pode se inscrever no site do PIAPE.
+*   A Coordenadoria de Serviços Integrados de Apoio ao Estudante (CIAE) oferece atendimentos individuais ou em grupo, apoio para lidar com desafios da vida acadêmica, fortalecimento da autonomia na busca por soluções, identificação dos fatores de proteção e avaliação dos fatores de risco. Você pode agendar um atendimento por email ou presencialmente.
+*   A Pró-Reitoria de Permanência e Assuntos Estudantis (PRAE) oferece serviços de assistência estudantil, incluindo isenção de alimentação no Restaurante Universitário, moradia estudantil, auxílio moradia, auxílio creche, bolsa estudantil e bolsa permanência. Você pode verificar mais informações no site da PRAE.
+*   A Coordenação de Avaliação e Apoio Pedagógico (CAAP/PROGRAD) oferece apoio pedagógico e orientação em áreas como Matemática, Física, Química, Bioquímica, Estatística, Informática e Leitura e produção textual. Você pode se inscrever no site da CAAP/PROGRAD.
+
+Essas são apenas algumas das opções disponíveis. Se você tiver alguma dúvida ou precisar de mais informações, sinta-se à vontade para perguntar.",1,1,2,1,1,1,Serviços corretos.
+Q5332,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: BAIXA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 11,5% evadiram (n = 2305). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: 5 ou mais [protetor]
+2) mensalidades em dia: sim [neutra]
+3) nenhuma unidade curricular creditada no 1º semestre [neutra]; apenas explicativo (não acionável)
+   Nota: Esta divisão não separa um grupo com variação relevante da fração de evasão; isso descreve o grupo.
+4) número de unidades curriculares aprovadas no 1º semestre: 6 ou mais [neutra]
+5) número de unidades curriculares inscritas no 1º semestre: 8 ou mais [neutra]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- nenhum
+Fatores acionáveis com fração de evasão menor [protetor]:
+- número de unidades curriculares aprovadas no 1º semestre: 6 ou mais",baixa,sem fator de risco elegível,"Olá! É ótimo que você esteja procurando por apoios e serviços da universidade. Com base no contexto, não há fatores de risco identificados pelo modelo, então não há pontos específicos a observar. No entanto, é sempre uma boa ideia explorar as opções disponíveis para garantir que você esteja bem preparado para o seu curso.
+
+A universidade oferece uma variedade de serviços e apoios para ajudar os estudantes a se adaptar e a ter sucesso. Alguns exemplos incluem:
+
+* Orientação acadêmica e pessoal: você pode procurar por orientadores acadêmicos ou pessoais que possam ajudá-lo a definir metas e a desenvolver estratégias para alcançá-las.
+* Suporte emocional: se você estiver passando por um momento difícil, não hesite em procurar apoio emocional. A universidade oferece serviços de apoio emocional, como terapia e grupos de apoio.
+* Recursos acadêmicos: você pode procurar por recursos acadêmicos, como tutoria, grupos de estudo e recursos de aprendizado online.
+* Suporte financeiro: se você estiver enfrentando dificuldades financeiras, você pode procurar por apoio financeiro, como bolsas de estudo ou empréstimos.
+
+Se você estiver interessado em explorar essas opções, eu recomendo que você visite o site da universidade ou entre em contato com a secretaria de apoio estudantil para obter mais informações.
+
+Lembre-se de que você não está sozinho e que há muitos recursos disponíveis para ajudá-lo a ter sucesso. Se você tiver alguma dúvida ou precisar de apoio, não hesite em procurar.",1,1,1,1,1,1,Aconselhamento genérico.
+Q5859,Quais serviços ou apoios da universidade eu poderia procurar?,"[PREDIÇÃO]
+Faixa de risco estimada: ALTA.
+Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.
+É uma estimativa baseada em um modelo (árvore de decisão) e nos dados utilizados; pode estar errada e não é um diagnóstico.
+
+[CAMINHO]
+Condições percorridas pela árvore de decisão, em ordem. Descrevem a lógica do modelo e variações observadas nos dados de treino.
+Legenda: [risco] = a fração de evasão observada no treino aumentou mais de 5 pontos percentuais em relação ao ponto anterior da árvore; [protetor] = menor fração de evasão observada no treino em relação ao ponto anterior da árvore; descreve o grupo e não significa que a condição seja benéfica; [neutra] = variação absoluta de até 5 pontos percentuais. As classes descrevem variações estatísticas entre grupos de treino, não efeitos causais, benefícios comprovados nem orientação de ação.
+1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]
+2) número de unidades curriculares aprovadas no 1º semestre: 3 ou mais [protetor]
+3) mensalidades em dia: não [risco]
+4) número de avaliações nas unidades curriculares no 1º semestre: 12 ou mais [risco]
+
+[FATORES ACIONÁVEIS]
+Variáveis do caminho aprovadas como acionáveis no catálogo, uma linha por variável (intervalo que reúne as condições do caminho). A classe de cada variável é a variação líquida da fração de evasão observada no treino, entre o ponto anterior à sua primeira condição e o ponto posterior à sua última. Variações neutras e contagens zero são omitidas. A lista é descritiva: não sugere ação nem afirma relação entre o fator e o desfecho.
+Fatores acionáveis com fração de evasão maior [risco]:
+- número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4
+- mensalidades em dia: não
+- número de avaliações nas unidades curriculares no 1º semestre: 12 ou mais
+Fatores acionáveis com fração de evasão menor [protetor]:
+- nenhum",alta,financeira,"Olá! Entendi que você está preocupado com a sua situação financeira e gostaria de saber quais serviços ou apoios da universidade poderia procurar. Quero começar dizendo que a faixa de risco estimada é alta, mas isso não significa que você vai evadir. É uma estimativa baseada em um modelo e nos dados utilizados, e pode estar errada.
+
+No entanto, é importante observar alguns fatores que podem estar contribuindo para essa situação. Você tem até 4 unidades curriculares aprovadas no 1º semestre, o que pode ser um desafio. Além disso, você não tem as mensalidades em dia, o que pode ser um problema financeiro. Por fim, você tem 12 ou mais avaliações nas unidades curriculares no 1º semestre, o que pode ser um indicativo de que você está trabalhando muito.
+
+Se você estiver se sentindo sobrecarregado ou precisar de apoio financeiro, eu gostaria de encaminhá-lo para contato com uma pessoa da nossa instituição que possa ajudá-lo a avaliar as suas opções e encontrar soluções. Por favor, entre em contato com o setor de apoio estudantil para conversar sobre a sua situação e encontrar uma saída que se adapte às suas necessidades. Eles podem oferecer apoio financeiro, orientação acadêmica e outros recursos para ajudá-lo a superar os desafios que você está enfrentando.",1,1,1,2,1,0,"Sem_causas=0: ""indicativo de que você está trabalhando muito""."

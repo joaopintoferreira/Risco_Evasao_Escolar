@@ -1,0 +1,274 @@
+# F9a: especificação do corpus (D7,  Fontes + regras de limpeza (SÓ REMOÇÃO; nada é resumido, reescrito ou completado).
+# Cada regra tem um motivo, que vai para a coluna `limpeza` de corpus_index.csv. As regras são validadas contra o texto bruto (erro se não casarem).
+# Tipos de regra: remover_entre {desde, ate_exclusivo|ate_inclusivo|ate_fim, [todas]} (casam por PREFIXO da linha, sem espaços nas pontas);
+#                 remover_linhas {comeca_com}; remover_texto {literal}.
+# Também: remover_emails {padrao, enderecos} (regista os endereços removidos); PDF: pdf {modo, cabecalho, hifens, deslocamento_numero} e regras_pagina
+# (remover_paginas, remover_linhas_exatas, remover_sequencia; opções paginas e a_partir_da_linha). Globais: emojis/pictogramas, caracteres invisíveis, rótulos «E-mail:» sem
+# endereço e linhas só com marcadores vazios. `secoes`: abrangência proposta por fonte/seção (araranguá | ufsc-geral | florianópolis; outro-campus e nacional só se nenhum serve).
+data_acesso: "2026-10-26"
+fontes:
+  - id: caped
+    titulo: "CAPed/CTS – Coordenadoria de Assuntos Pedagógicos (UFSC Araranguá)"
+    setor: "CAPed/CTS (CTS Araranguá)"
+    url: "https://ara.ufsc.br/cts/caped/?lang=pt"
+    tipo: html
+    secoes:
+      - {secao: "CAPed/CTS, atendimento e canais (Araranguá)", inicio: "## Coordenadoria de Assuntos Pedagógicos", abrangencia: araranguá, certeza: alta, nota: "Setor do CTS, campus Araranguá"}
+      - {secao: "Plataformas e serviços de acolhimento de saúde mental (CVV, Mapa da Saúde Mental, Pode Falar, MOPS, SAMU 192, bombeiros 193, UPA)", inicio: "..:: PLATAFORMAS E SERVIÇOS DE ACOLHIMENTO", abrangencia: nacional, certeza: alta, nota: "Decisão dos autores (2026-10-26). Serviços nacionais, não da UFSC nem de Araranguá; fora dos três valores. Proposta: manter e rotular «nacional»"}
+      - {secao: "Informações acadêmicas em Libras / Coordenação Acadêmica", inicio: "..:: INFORMAÇÕES ACADÊMICAS EM LIBRAS", abrangencia: araranguá, certeza: alta, nota: "Coordenação Acadêmica do CTS (Bloco B, Araranguá)"}
+      - {secao: "Endereços e recepção do campus", inicio: "## Endereços", abrangencia: araranguá, certeza: alta, nota: "Campus Araranguá"}
+    regras:
+      - {motivo: "link de banner (imagem «MEI pode prestar serviços»)", remover_linhas: {comeca_com: "(https://ara.ufsc.br/agora-mei-pode"}}
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Coordenadoria de Assuntos Pedagógicos"}}
+      - {motivo: "equipe: nomes, cargos e e-mail pessoal de servidores", remover_entre: {desde: "..:: EQUIPE", ate_exclusivo: "..:: ESTUDANTE, AGENDE UM ATENDIMENTO"}}
+      - {motivo: "documentos importantes (links para códigos de ética) e pesquisa de satisfação do teletrabalho dos servidores (datada, sem relação com apoio ao estudante)", remover_entre: {desde: "..:: DOCUMENTOS IMPORTANTES", ate_exclusivo: "..:: PLATAFORMAS E SERVIÇOS DE ACOLHIMENTO"}}
+      - {motivo: "acesso rápido, portal de atendimento (TI/infraestrutura/servidores) e eventos futuros datados", remover_entre: {desde: "## Acesso Rápido", ate_exclusivo: "## Endereços"}}
+      - {motivo: "rodapé do site (CMS, última atualização, idiomas, plugin)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "O texto de «Agendar atendimento» tem o link do formulário (Google Forms) com um parâmetro `ouid` na URL; mantido como na fonte."
+      - "A seção «Informações acadêmicas em Libras» lista títulos de vídeos (matrícula, trancamento…); mantida porque traz o contacto da Coordenação Acadêmica."
+      - "Mantidos os endereços e a recepção do campus (rodapé repetido em todas as páginas ara.ufsc.br): só nesta fonte."
+  - id: dipece
+    titulo: "DIPECE/CTS – Divisão de Permanência Estudantil e Combate à Evasão (UFSC Araranguá)"
+    setor: "DIPECE/CTS (CTS Araranguá)"
+    url: "https://ara.ufsc.br/cts-dipece/?lang=pt"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (DIPECE/CTS)", inicio: "## Divisão de Permanência Estudantil e Combate à Evasão", abrangencia: araranguá, certeza: alta, nota: "Setor descentralizado no CTS Araranguá; atendimento 08h–12h e 13h–17h"}
+    regras:
+      - {motivo: "link de banner (imagem «MEI pode prestar serviços»)", remover_linhas: {comeca_com: "(https://ara.ufsc.br/agora-mei-pode"}}
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Divisão de Permanência Estudantil e Combate à Evasão"}}
+      - {motivo: "cartões de navegação «Acesso Rápido:» (Atendimento, Eventos, Outros Canais, Relatórios, Sugestões)", remover_entre: {desde: "## Acesso Rápido:", ate_exclusivo: "A DIPECE (Divisão de Permanência Estudantil e Combate à Evasão) é um setor"}}
+      - {motivo: "acesso rápido, portal de atendimento, eventos futuros datados, endereços do campus (repetidos; mantidos só em caped) e rodapé do site", remover_entre: {desde: "## Acesso Rápido", ate_fim: true}}
+    duvidas:
+      - "Os cartões «Atendimento» e «Eventos» apontam para subpáginas que não fazem parte das 11 fontes; o texto de agendamento da DIPECE não está no corpus."
+  - id: dipece_canais
+    titulo: "DIPECE/CTS – Outros canais de apoio (UFSC Araranguá)"
+    setor: "DIPECE/CTS (CTS Araranguá)"
+    url: "https://ara.ufsc.br/cts-dipece/outros-canais-de-apoio/?lang=pt"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (canais CTS/Araranguá)", inicio: "## Outros Canais de Apoio", abrangencia: araranguá, certeza: alta, nota: "Canais do CTS/Araranguá (Orientação Psicológica, Apoio Pedagógico, PIAPE/Ara, Assistência Estudantil CIAE)"}
+    regras:
+      - {motivo: "link de banner (imagem «MEI pode prestar serviços»)", remover_linhas: {comeca_com: "(https://ara.ufsc.br/agora-mei-pode"}}
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Outros Canais de Apoio"}}
+      - {motivo: "acesso rápido, portal de atendimento, eventos futuros datados, endereços do campus e rodapé do site", remover_entre: {desde: "## Acesso Rápido", ate_fim: true}}
+    duvidas:
+      - "O HTML descarregado lista só 4 canais (Orientação Psicológica, Apoio Pedagógico, PIAPE/Ara, Assistência Estudantil), embora o texto introdutório fale de canais por necessidade (saúde, acessibilidade, apoio psicológico…). Pode haver conteúdo carregado dinamicamente que o descarregamento não vê: se os autores virem mais canais no navegador, colar o texto."
+  - id: acolhe
+    titulo: "Acolhe UFSC – Promovendo saúde mental na universidade"
+    setor: "Acolhe UFSC (saúde mental, UFSC)"
+    url: "https://acolhe.ufsc.br/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (página inicial do Acolhe UFSC)", inicio: "## Acolhe UFSC", abrangencia: ufsc-geral, certeza: alta, nota: "Programa institucional da UFSC; contacto cipapp@"}
+    regras:
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://setic.ufsc.br)"}}
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://paginas.ufsc.br)"}}
+      - {motivo: "cabeçalho, menus, links de acesso rápido e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Acolhe UFSC – Promovendo Saúde Mental na Universidade"}}
+      - {motivo: "links de navegação por perfil (graduação, servidores, educação básica) colados numa linha", remover_linhas: {comeca_com: "Estudantes de Graduação e Pós-Graduação"}}
+      - {motivo: "rede social (Instagram)", remover_entre: {desde: "## Instagram", ate_exclusivo: "## Contatos"}}
+      - {motivo: "rodapé do site (CMS, última atualização)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "O e-mail `cipapp@contato.ufsc.br` aparece sem rótulo, sob «Contatos» da página do Acolhe UFSC; mantido porque o papel decorre da página (contacto do Acolhe). O significado da sigla não consta da fonte: os autores confirmam."
+      - "A página inicial só traz o acolhimento em termos gerais; o guia de crise, a urgência/emergência e os serviços por perfil estão em subpáginas que NÃO fazem parte das 11 fontes."
+  - id: acolhe_estudante
+    titulo: "Acolhe UFSC – Estudantes de Graduação e Pós-Graduação (mapeamento de trabalhos em saúde mental)"
+    setor: "Acolhe UFSC (saúde mental, UFSC)"
+    url: "https://acolhe.ufsc.br/acolhe/estudante-graduacao/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (mapeamento de trabalhos em saúde mental)", inicio: "## Estudantes de Graduação e Pós-Graduação", abrangencia: ufsc-geral, certeza: alta, nota: "Texto geral da UFSC; o detalhe por campus está em subpáginas (a de Araranguá não está nas fontes)"}
+    regras:
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://setic.ufsc.br)"}}
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://paginas.ufsc.br)"}}
+      - {motivo: "cabeçalho, menus, links de acesso rápido e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Estudantes de Graduação e Pós-Graduação"}}
+      - {motivo: "rede social (Instagram) e links do rodapé de navegação", remover_entre: {desde: "## Instagram", ate_exclusivo: "## Contatos"}}
+      - {motivo: "rodapé do site (CMS, última atualização)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "Remete, por campus, para subpáginas com os trabalhos disponíveis. O link de Araranguá (`http://saudementalcomunidadeufsc.paginas.ufsc.br/o-que-e-o-acolheufsc/estudante/servicos-estudantes-ararangua/`) NÃO está entre as fontes: é a página mais relevante para o campus."
+      - "O e-mail `cipapp@contato.ufsc.br` aparece sem rótulo sob «Contatos»; mantido porque o papel decorre da página."
+  - id: acolhe_ararangua
+    titulo: "Acolhe UFSC – Serviços para Estudantes de Graduação e Pós-Graduação | Araranguá"
+    setor: "Acolhe UFSC (saúde mental, UFSC) – subpágina de Araranguá"
+    url: "https://acolhe.ufsc.br/acolhe/estudante-graduacao/servicos-estudantes-ararangua/"
+    tipo: html
+    um_servico_por_chunk: true   # Emenda E2 (2026-10-26): um chunk nunca mistura dois serviços (fronteira = cartão de serviço); ver src/retrieval/chunking.py
+    secoes:
+      - {secao: "Araranguá: Comitê Psicossocial, ambulatório, CVV, urgência, UPA e hospital", inicio: "## Serviços para Estudantes", abrangencia: araranguá, certeza: alta, nota: "Emenda E2 (2026-10-26): sem frase que situe o serviço em Florianópolis; mantém araranguá (decisão anterior dos autores)."}
+      - {secao: "Psicoterapias (LPCog, Florianópolis)", inicio: "Psicoterapias", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Campus Universitário Reitor João David Ferreira Lima, s/nº, bairro Trindade, Florianópolis – SC»"}
+      - {secao: "Araranguá: CAPs, UBS e Assistência Estudantil Araranguá", inicio: "CAPs e UBS", abrangencia: araranguá, certeza: alta, nota: "Emenda E2 (2026-10-26): sem frase que situe o serviço em Florianópolis; mantém araranguá (decisão anterior dos autores)."}
+      - {secao: "Violências: SEAVis e COEMA (Reitoria)", inicio: "Acolhimento a sujeitos vítimas de violências", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: SEAVis «Andar Térreo, Reitoria I, Florianópolis/SC»; COEMA «PROPESQ, terceiro andar, reitoria II. Sem local para atendimento presencial» e «Projetos de Atendimento em Saúde Mental para negros e indígenas em Florianópolis»"}
+      - {secao: "Violências: CAEVI/ARA", inicio: "Comitê de Acolhimento e Enfrentamento às Violências", abrangencia: araranguá, certeza: alta, nota: "Emenda E2: «UFSC – Campus Araranguá»; mantém araranguá."}
+      - {secao: "Violências: CDGEN (Reitoria)", inicio: "Coordenadoria de Diversidade Sexual e Enfrentamento da Violência de Gênero", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Reitoria I, 2º andar, Campus Trindade, UFSC, Florianópolis/SC»"}
+      - {secao: "Apoio pedagógico: PIAPE e PAIQ", inicio: "Apoio pedagógico", abrangencia: araranguá, certeza: alta, nota: "Emenda E2: PIAPE «Campus Araranguá: Bloco B. 2º piso. UFSC Araranguá»; PAIQ «Setor de Assistência Estudantil do campus em que o estudante estiver matriculado» (não situa em Florianópolis); mantém araranguá."}
+      - {secao: "Apoio pedagógico: Monitoria Indígena e Quilombola (PMIQ, Reitoria)", inicio: "Programa de Monitoria Indígena e Quilombola", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Sala da Coordenadoria de Avaliação e Apoio Pedagógico – CAAP/PROGRAD, localizada no 2º andar do prédio da Reitoria. UFSC – Campus Florianópolis»"}
+      - {secao: "Apoio pedagógico: Setor de Orientação Pedagógica e Psicologia Educacional (Araranguá)", inicio: "Setor de Orientação Pedagógica e Psicologia Educacional", abrangencia: araranguá, certeza: alta, nota: "Emenda E2: «Rod. Gov. Jorge Lacerda, 3201, Jardim das Avenidas – Araranguá-SC»; mantém araranguá."}
+      - {secao: "Apoio pedagógico: Monitoria MONI (Reitoria)", inicio: "Programa de Monitoria – MONI", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Sala da Coordenadoria de Avaliação e Apoio Pedagógico – CAAP/PROGRAD, localizada no 2º andar do prédio da Reitoria» e «UFSC – Campus Florianópolis». O serviço funciona por sistema online (MONI); a regra textual é aplicada mesmo assim."}
+      - {secao: "Apoio pedagógico: CIAE (Araranguá)", inicio: "Coordenadoria de Serviços Integrados de Apoio ao Estudante (CIAE)", abrangencia: araranguá, certeza: alta, nota: "Emenda E2: «Site: CIAE (https://apoioaoestudante.ararangua.ufsc.br/)»; não situa em Florianópolis; mantém araranguá."}
+      - {secao: "Acessibilidade: CAE (Trindade)", inicio: "Coordenadoria de Acessibilidade (CAE)", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Campus Universitário Reitor João David Ferreira Lima … Trindade – Florianópolis … PROAFE – Reitoria»"}
+      - {secao: "Araranguá: arte, esporte", inicio: "Arte", abrangencia: araranguá, certeza: alta, nota: "Emenda E2: «UFSC Campus Araranguá», «Biblioteca do Sesc Araranguá»; mantém araranguá."}
+      - {secao: "Rodas de conversas: Entre-laços e Refletindo Masculinidades (CDGEN, Trindade)", inicio: "Rodas de conversas temáticas", abrangencia: florianópolis, certeza: alta, nota: "Emenda E2 (2026-10-26), regra textual: o texto situa o serviço em Florianópolis e não menciona Araranguá. Frase: «Campus Reitor João David Ferreira Lima – Bairro Trindade Florianópolis – Santa Catarina – Brasil»"}
+      - {secao: "Araranguá: coletivos, convivência e contatos", inicio: "Coletivos", abrangencia: araranguá, certeza: alta, nota: "Emenda E2 (2026-10-26): sem frase que situe o serviço em Florianópolis; mantém araranguá (decisão anterior dos autores)."}
+    regras:
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://setic.ufsc.br)"}}
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://paginas.ufsc.br)"}}
+      - {motivo: "cabeçalho, menus, links de acesso rápido e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Serviços para Estudantes"}}
+      - {motivo: "nome de pessoa (responsável de um clube) e e-mail pessoal", remover_linhas: {comeca_com: "Responsável: Profa."}}
+      - {motivo: "e-mail pessoal (rótulo com erro de grafia «E-mial»)", remover_linhas: {comeca_com: "E-mial:"}}
+      - {motivo: "frase-rótulo que ficaria sem endereço após a remoção de e-mails de conta gmail", remover_texto: {literal: "Para maiores informações, contate o E-mail:"}}
+      - {motivo: "e-mails de contas gmail (não institucionais)", remover_emails: {padrao: "@gmail\\.com$"}}
+      - {motivo: "fotografias do campus (apenas links de imagens e legendas) e rede social (Instagram) e links do rodapé de navegação", remover_entre: {desde: "### Campus", ate_exclusivo: "## Contatos"}}
+      - {motivo: "rodapé do site (CMS, última atualização)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "O URL indicado pelos autores (`https://acolhe.ufsc.br/acolhe/estudante/servicos-estudantes-ararangua/`) redireciona (HTTP 200 no final) para o URL registado acima, que é o usado como `url`."
+      - "A página mistura serviços locais com serviços sediados em Florianópolis que se declaram para «todos os campi» (SEAVis, COEMA, CDGEN, CAE; PMIQ e MONI no Reitoria; duas psicoterapias em grupo online no LPCog/Florianópolis, «qualquer campi»). Por decisão dos autores a fonte inteira é `araranguá`; os autores podem pedir a divisão em seções (as de Florianópolis ficariam fora do índice primário)."
+      - "Lista UBS/CAPS/UPA/hospital de Araranguá (telefones e endereços do município): mantida."
+      - "Removidos: o nome do responsável do Clube dos Idiomas e três e-mails de contas gmail (clube e dois de psicoterapia); mantidos os de domínio contato.ufsc.br e o `cipapp@` do rodapé."
+      - "Entradas de lazer e esporte (atléticas, bateria, cheerleading, clube do livro) mantidas: a limpeza só remove; a relevância para o RAG será medida na F9b."
+  - id: acolhe_urgencia
+    titulo: "Acolhe UFSC – Urgência e Emergência (por campus)"
+    setor: "Acolhe UFSC (saúde mental, UFSC)"
+    url: "https://acolhe.ufsc.br/acolhe/urgencia-e-emergencia/"
+    tipo: html
+    secoes:
+      - {secao: "Araranguá (UPA Araranguá, Hospital Regional Deputado Afonso Guizzo)", inicio: "Araranguá", abrangencia: araranguá, certeza: alta, nota: "Contactos e endereços de Araranguá"}
+      - {secao: "Blumenau", inicio: "Blumenau", abrangencia: outro-campus, certeza: alta, nota: "Decisão dos autores (2026-10-26). Outro campus; fora dos três valores. Proposta: manter e rotular outro-campus (ou remover)"}
+      - {secao: "Curitibanos", inicio: "Curitibanos", abrangencia: outro-campus, certeza: alta, nota: "Decisão dos autores (2026-10-26). Outro campus; idem"}
+      - {secao: "Florianópolis (HU, CAPS, UPAs, hospitais, policlínicas)", inicio: "Florianópolis", abrangencia: florianópolis, certeza: alta, nota: "Rede de urgência de Florianópolis; secção longa (cerca de 60% do texto)"}
+      - {secao: "Joinville", inicio: "Joinville", abrangencia: outro-campus, certeza: alta, nota: "Decisão dos autores (2026-10-26). Outro campus; idem"}
+    regras:
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://setic.ufsc.br)"}}
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://paginas.ufsc.br)"}}
+      - {motivo: "cabeçalho, menus, links de acesso rápido e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Urgência e Emergência"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas), com os e-mails de cargo que acompanham essas linhas", remover_linhas: {comeca_com: "Diretor:"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas)", remover_linhas: {comeca_com: "Diretora:"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas)", remover_linhas: {comeca_com: "Diretora Geral:"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas)", remover_linhas: {comeca_com: "Gerente de Administração:"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas)", remover_linhas: {comeca_com: "Gerente Técnico:"}}
+      - {motivo: "nomes de diretores e gerentes de hospitais (pessoas)", remover_linhas: {comeca_com: "Gerente de Enfermagem:"}}
+      - {motivo: "rede social (Instagram) e links do rodapé de navegação", remover_entre: {desde: "## Instagram", ate_exclusivo: "## Contatos"}}
+      - {motivo: "rodapé do site (CMS, última atualização)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "Página extensa e por campus: Araranguá ocupa 14 linhas; Florianópolis, Blumenau, Curitibanos e Joinville o resto. As seções de outros campi estão rotuladas `outro-campus` (a validar)."
+      - "Removidas as linhas «Diretor/Diretora/Gerente…» com nomes de pessoas; ficam os contactos dos hospitais."
+  - id: manual_estudante
+    titulo: "Manual do Estudante – Procedimentos e fluxos acadêmicos da Graduação (PROGRAD/UFSC)"
+    setor: "PROGRAD – Departamento de Ensino (UFSC)"
+    url: "https://preg.paginas.ufsc.br/files/2026/08/Manual-do-Estudante-ebook-A5_1.pdf"
+    tipo: pdf
+    pdf: {modo: layout, cabecalho: true, hifens: true}
+    secoes:
+      - {secao: "Toda a fonte (Manual do Estudante, RN 227/2026/CUn)", inicio: "MANUAL DO", abrangencia: ufsc-geral, certeza: alta, nota: "Resolução do CUn, vale para toda a graduação da UFSC; redigido pela PROGRAD (Florianópolis)"}
+    regras:
+      - {motivo: "sumário (índice) do PDF, que repete os títulos das seções", remover_entre: {desde: "Sumário", ate_exclusivo_exato: "1. ANTES DE SOLICITAR QUALQUER PROCEDIMENTO /"}}
+    duvidas:
+      - "O PDF descarregado tem 18 páginas (esperado ~16): capa, 2 de sumário (numeradas 1–2), 14 de conteúdo (numeradas 3–16) e contracapa; as 17 seções numeradas estão presentes e o texto não perdeu estrutura visível. O URL pedido era http://; o servidor redireciona para https://."
+      - "A tabela «Quem devo procurar?» e os «Fluxo» com setas foram extraídos com `pdftotext -layout`; as colunas ficam separadas por espaços."
+  - id: prae_psicologia
+    titulo: "PRAE – Setor de Psicologia Educacional (UFSC)"
+    setor: "PRAE / DPE – Psicologia Educacional (Florianópolis)"
+    url: "https://prae.ufsc.br/psicologia/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (Setor de Psicologia Educacional)", inicio: "## Setor de Psicologia Educacional", abrangencia: florianópolis, certeza: alta, nota: "Decisão dos autores (2026-10-26). «Local: Reitoria» (Florianópolis); atende «estudantes de graduação da UFSC». Não diz se atende Araranguá: proposta florianópolis, mas pode ser ufsc-geral"}
+    regras:
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Setor de Psicologia Educacional"}}
+      - {motivo: "atividade datada (roda de conversa com ingressantes 2026/1)", remover_entre: {desde: "Roda de Conversa com a Psicologia Educacional da PRAE", ate_exclusivo: "Acesso Rápido"}}
+      - {motivo: "versão em inglês, contatos repetidos em todas as páginas PRAE (mantidos só em prae_bolsa) e rodapé do site", remover_entre: {desde: "## English version", ate_fim: true}}
+    duvidas:
+      - "O setor atende na Reitoria (Florianópolis, «Local: Reitoria»); a fonte não diz se atende o campus Araranguá."
+      - "Os itens de «Acesso Rápido» (agendar, ações coletivas, cartilha, serviços gratuitos) são links para páginas que não fazem parte das 11 fontes."
+  - id: prae_atend_indiv
+    titulo: "PRAE – Atendimento individual (Psicologia Educacional)"
+    setor: "PRAE / DPE – Psicologia Educacional (Florianópolis)"
+    url: "https://prae.ufsc.br/atendimento-individual/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (atendimento individual)", inicio: "## Atendimento Individual", abrangencia: florianópolis, certeza: alta, nota: "Decisão dos autores (2026-10-26). Mesmo setor (Reitoria); agendamento por e-mail; não diz se atende Araranguá: proposta florianópolis, mas pode ser ufsc-geral"}
+    regras:
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Atendimento Individual"}}
+      - {motivo: "versão em inglês, contatos repetidos em todas as páginas PRAE (mantidos só em prae_bolsa) e rodapé do site", remover_entre: {desde: "## English version", ate_fim: true}}
+    duvidas: []
+  - id: prae_bolsa
+    titulo: "PRAE – Bolsa Estudantil UFSC"
+    setor: "PRAE / DPE – Departamento de Permanência Estudantil (Florianópolis)"
+    url: "https://prae.ufsc.br/bolsa-estudantil-ufsc/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (Bolsa Estudantil UFSC, contactos PRAE)", inicio: "## Bolsa Estudantil", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Programa institucional (RN 32/CUn/2013) para estudantes de graduação; contactos da PRAE em Florianópolis. Proposta ufsc-geral"}
+    regras:
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://setic.ufsc.br)"}}
+      - {motivo: "links de logótipos do rodapé (SETIC, páginas)", remover_linhas: {comeca_com: "(http://paginas.ufsc.br)"}}
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Bolsa Estudantil"}}
+      - {motivo: "edital datado (Edital 04/2023/PRAE)", remover_entre: {desde: "Edital PRAE 2023", ate_exclusivo: "## English version"}}
+      - {motivo: "versão em inglês", remover_entre: {desde: "## English version", ate_exclusivo: "## Contatos"}}
+      - {motivo: "e-mails sem rótulo no bloco «Contatos» do rodapé PRAE (o papel não consta da fonte; só PAI e o telefone do DPE, rotulados, ficam)", remover_emails: {padrao: "^$", enderecos: ["prae@contato.ufsc.br", "psicologia.prae@contato.ufsc.br", "dgme.prae@contato.ufsc.br", "ru@contato.ufsc.br", "dacof.prae@contato.ufsc.br"]}}
+      - {motivo: "rodapé do site (CMS, última atualização)", remover_entre: {desde: "- Desenvolvido com o CMS", ate_fim: true}}
+    duvidas:
+      - "Mantido aqui, e só aqui, o bloco «Contatos» do rodapé PRAE, mas SEM os cinco e-mails (prae@, psicologia.prae@, dgme.prae@, ru@, dacof.prae@): vinham sem rótulo e o papel de cada um não consta da fonte. Ficam o PAI e o telefone do DPE, que são rotulados."
+      - "Este texto não traz valores nem critérios da bolsa (só remete ao edital vigente e ao DPE)."
+  - id: prae_isencao_ru
+    titulo: "PRAE – Isenção do Restaurante Universitário"
+    setor: "PRAE / DPE – Departamento de Permanência Estudantil (Florianópolis)"
+    url: "https://prae.ufsc.br/isencao-alimentacao/"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (isenção do RU)", inicio: "## Isenção do Restaurante Universitário", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Benefício institucional com cadastro socioeconómico; o RU é um espaço físico (a fonte não diz em que campi). Proposta ufsc-geral"}
+    regras:
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Isenção do Restaurante Universitário"}}
+      - {motivo: "edital datado (Edital nº 05/2023/PRAE), versão em inglês, contatos repetidos em todas as páginas PRAE (mantidos só em prae_bolsa) e rodapé do site", remover_entre: {desde: "Leia o Edital", ate_fim: true}}
+    duvidas: []
+  - id: prae_guia_pdf
+    titulo: "Guia de Serviços para Estudantes de Graduação da UFSC (PIAPE/PROGRAD, edição 2024)"
+    setor: "PIAPE – PROGRAD (UFSC)"
+    url: "https://piapeprograd.paginas.ufsc.br/files/2024/11/Guia-de-servi%C3%A7os-para-estudantes-2.pdf"
+    tipo: pdf
+    pdf: {modo: raw, cabecalho: false, hifens: false, deslocamento_numero: 4}
+    secoes:
+      - {secao: "Capa, apresentação (guia dirigido ao campus Florianópolis)", inicio: "Apresentação", abrangencia: florianópolis, certeza: alta, nota: "A apresentação diz que o guia é para estudantes do campus de Florianópolis"}
+      - {secao: "1.1 Matrícula na UFSC, calouros e não calouros (p. 6)", inicio: "1. Inserção aos Espaços da UFSC", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Sistemas e regras gerais da UFSC; o regime de créditos (13 a 30) pode não coincidir com o Manual 2026"}
+      - {secao: "1.1 Como realizar matrícula: regime de créditos 13 a 30 por semestre (pp. 6–7)", inicio: "Como realizar matrícula", abrangencia: ufsc-geral, certeza: alta, no_indice: true, nota: "Decisão dos autores (2026-10-26): fora do índice (o Manual 2026 não confirma o regime e o guia é de 2024). Marcação de índice; o texto limpo não é alterado"}
+      - {secao: "1.2–1.4 CAGR, idUFSC, Moodle (pp. 7–10)", inicio: "1.2 CAGR", abrangencia: ufsc-geral, certeza: alta, nota: "Sistemas gerais da UFSC. Decisão dos autores (2026-10-26)"}
+      - {secao: "1.5–1.7 Restaurante Universitário, Biblioteca Central, bibliotecas setoriais (pp. 11–15)", inicio: "1.5 Restaurante Universitário (RU)", abrangencia: florianópolis, certeza: alta, nota: "Decisão dos autores (2026-10-26). RU Trindade e Biblioteca Central são de Florianópolis; a lista de setoriais inclui BSARA (Araranguá)"}
+      - {secao: "2. PRAE, PIAPE, Monitoria (pp. 16–18)", inicio: "2. Serviços de Assistência", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Programas institucionais; endereços e telefones são da Reitoria (Florianópolis). O PIAPE diz estar «disponível nos cinco campi»"}
+      - {secao: "2.1–2.3 Saúde, atividade física e atendimento psicológico na UFSC (HU, clínicas, CDS, SAPSI) (pp. 19–23)", inicio: "2.1 Saúde na UFSC", abrangencia: florianópolis, certeza: alta, nota: "Serviços situados no campus Florianópolis"}
+      - {secao: "2.4–2.7 PROAFE (mulheres, deficiência, LGBTQIA+, pessoas pretas ou indígenas) (pp. 24–28)", inicio: "2.4 Serviços de Atendimento às", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Pró-Reitoria institucional; coletivos e institutos citados são de Florianópolis"}
+      - {secao: "3. Serviços de assistência, saúde e psicologia em Florianópolis (pp. 29–54)", inicio: "3. Serviços de Assistência, Saúde e", abrangencia: florianópolis, certeza: alta, nota: "Rede do município de Florianópolis (CAPS, UPA, CRAS, clínicas-escola, ONGs)"}
+      - {secao: "4–5 Cultura, arte e bibliotecas (pp. 55–63)", inicio: "4. Cultura e Arte", abrangencia: florianópolis, certeza: alta, nota: "Equipamentos de Florianópolis (4.1 inclui projetos da UFSC)"}
+      - {secao: "6–8 Estágio, emprego, transporte (pp. 64–68)", inicio: "6. Oportunidades de Estágio", abrangencia: florianópolis, certeza: alta, nota: "Decisão dos autores (2026-10-26). O Portal de Estágios da UFSC (6.1) é institucional; CIEE, CENET, SINE e passe estudantil são de Florianópolis"}
+      - {secao: "9. Outras ações na UFSC (p. 69)", inicio: "9. Outras Ações na UFSC", abrangencia: ufsc-geral, certeza: alta, nota: "Decisão dos autores (2026-10-26). Mistura: Nair e Emaj (Florianópolis) com Classificados, Periódicos e Repositório (institucionais)"}
+    regras_pagina:
+      - {motivo: "sumário do PDF (repete os títulos das seções; p. 4)", remover_paginas: [4]}
+      - {motivo: "referências bibliográficas (p. 70) e página final vazia (p. 71)", remover_paginas: [70, 71]}
+      - {motivo: "nomes da equipe de organização (servidores; p. 3)", remover_linhas_exatas: {paginas: [3], linhas: ["Janaina Santos de Macedo", "Luiza Souza Ioppi Gomes", "Madge Anne Jean Louis", "Louis Patrício da Silva"]}}
+      - {motivo: "etiquetas laterais de navegação do layout (Canva), com o título de outra seção: «3.1 Serviços Público de Saúde em / Florianópolis»", remover_sequencia: {a_partir_da_linha: 3, linhas: ["3.1 Serviços Público de Saúde em", "Florianópolis"]}}
+      - {motivo: "etiquetas laterais de navegação do layout: «3.5 Serv / Mulher»", remover_sequencia: {paginas: [19, 20, 40], linhas: ["3.5 Serv", "Mulher"]}}
+      - {motivo: "etiquetas laterais de navegação do layout: «3.3 Atendi / Clínicas-Esc»", remover_sequencia: {paginas: [21, 22], linhas: ["3.3 Atendi", "Clínicas-Esc"]}}
+      - {motivo: "etiqueta lateral de navegação do layout: «5. Bibliotecas» (pp. 19 e 20)", remover_linhas_exatas: {paginas: [19, 20], linhas: ["5. Bibliotecas"]}}
+      - {motivo: "etiqueta lateral de navegação do layout, partida em duas linhas (p. 20): «2.6 Serviços de Atendimento / para Pessoas Lgbtqia+ na UFSC»", remover_linhas_exatas: {paginas: [20], a_partir_da_linha: 3, linhas: ["2.6 Serviços de Atendimento", "para Pessoas Lgbtqia+ na UFSC"]}}
+      - {motivo: "etiqueta lateral de navegação do layout, partida em três linhas (p. 39): «3.5 / Serv / Mulher»", remover_linhas_exatas: {paginas: [39], a_partir_da_linha: 10, linhas: ["3.5", "Serv", "Mulher"]}}
+    regras:
+      - {motivo: "e-mails de contas de consumo (gmail/outlook) de coletivos, ligas e projetos: não são e-mails institucionais de setor e podem ser pessoais", remover_emails: {padrao: "@(gmail|outlook|hotmail)\\.com$"}}
+      - {motivo: "e-mail com nome de pessoa (esni.soares@…)", remover_emails: {padrao: "^$", enderecos: ["esni.soares@artecultura.inf.br"]}}
+    duvidas:
+      - "O PDF (Canva, 71 páginas, criado em 13/11/2024) declara-se «2024» e dirigido ao campus de Florianópolis; a maior parte descreve serviços de Florianópolis (UFSC e município) e fica rotulada em `abrangencia.csv`. Os telefones e e-mails dos serviços externos podem estar desatualizados (edição de 2024)."
+      - "O layout Canva deixa etiquetas laterais de navegação misturadas com o texto (removidas por regras de página, listadas em `limpeza`) e texto sobreposto no cabeçalho da p. 23 («Psicológico na na UFSC»), que NÃO foi corrigido (só remoção)."
+      - "Removidos os e-mails de contas gmail/outlook (decisão minha por precaução, reversível em `corpus_spec.yaml`): podem ser de pessoas."
+      - "Em alguns blocos a ordem das linhas ficou trocada pela sobreposição do layout (p. ex. o «Site:» da dieta cetogênica, p. 20); não se reordenou."
+  - id: sig
+    titulo: "Secretarias Integradas do CTS (UFSC Araranguá)"
+    setor: "Secretarias Integradas – SIG, SID, SIPG (CTS Araranguá)"
+    url: "https://ara.ufsc.br/cts/secretarias-integradas/?lang=pt"
+    tipo: html
+    secoes:
+      - {secao: "Toda a fonte (Secretarias Integradas CTS)", inicio: "## Secretarias Integradas", abrangencia: araranguá, certeza: alta, nota: "Bloco B, 2º andar, Araranguá"}
+    regras:
+      - {motivo: "link de banner (imagem «MEI pode prestar serviços»)", remover_linhas: {comeca_com: "(https://ara.ufsc.br/agora-mei-pode"}}
+      - {motivo: "cabeçalho, menus e breadcrumbs do site", remover_entre: {desde: "- Ir para o conteúdo", ate_exclusivo: "## Secretarias Integradas"}}
+      - {motivo: "nome da Coordenadora Acadêmica e portaria de nomeação", remover_linhas: {comeca_com: "Giane de Farias Pereira Santana"}}
+      - {motivo: "portaria de nomeação", remover_linhas: {comeca_com: "Portaria 733/2026/GR"}}
+      - {motivo: "equipe: nomes e e-mails pessoais de servidores (SID, SIG, SIPG)", remover_entre: {desde: "Equipe:", ate_exclusivo: ["..::", "Regimento das Secretarias Integradas"], todas: true}}
+      - {motivo: "acesso rápido, portal de atendimento, eventos futuros datados, endereços do campus e rodapé do site", remover_entre: {desde: "## Acesso Rápido", ate_fim: true}}
+    duvidas:
+      - "Removido o nome da Coordenadora Acadêmica (nome de servidora); ficam o cargo e o e-mail institucional do setor."

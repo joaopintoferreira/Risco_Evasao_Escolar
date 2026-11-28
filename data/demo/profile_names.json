@@ -1,0 +1,173 @@
+{
+ "seed": 42,
+ "method": "random.Random(\"42-f12-names\").sample(pool, 30); atribuição pela ordem dos ids da amostra; nenhum atributo do registo é usado",
+ "pool": [
+  "Ana",
+  "Beatriz",
+  "Camila",
+  "Carla",
+  "Daniela",
+  "Eduarda",
+  "Fernanda",
+  "Gabriela",
+  "Helena",
+  "Isabela",
+  "Juliana",
+  "Larissa",
+  "Letícia",
+  "Mariana",
+  "Natália",
+  "Patrícia",
+  "Rafaela",
+  "Tatiane",
+  "Bruno",
+  "Carlos",
+  "Diego",
+  "Eduardo",
+  "Felipe",
+  "Fábio",
+  "Gustavo",
+  "Henrique",
+  "Igor",
+  "Leonardo",
+  "Lucas",
+  "Marcelo",
+  "Mateus",
+  "Pedro",
+  "Rafael",
+  "Rodrigo",
+  "Thiago",
+  "Vinícius"
+ ],
+ "unused": [
+  "Daniela",
+  "Fernanda",
+  "Rafaela",
+  "Tatiane",
+  "Eduardo",
+  "Rafael"
+ ],
+ "students_sha256": "26d634bcc487e959516f703eb8e8da02b513402fdb31027f7d23581e6b91eb1b",
+ "assignment": [
+  {
+   "name": "Carlos",
+   "id": "f8_s01"
+  },
+  {
+   "name": "Patrícia",
+   "id": "f8_s02"
+  },
+  {
+   "name": "Pedro",
+   "id": "f8_s03"
+  },
+  {
+   "name": "Larissa",
+   "id": "f8_s04"
+  },
+  {
+   "name": "Henrique",
+   "id": "f8_s05"
+  },
+  {
+   "name": "Isabela",
+   "id": "f8_s06"
+  },
+  {
+   "name": "Mariana",
+   "id": "f8_s07"
+  },
+  {
+   "name": "Igor",
+   "id": "f8_s08"
+  },
+  {
+   "name": "Bruno",
+   "id": "f8_s09"
+  },
+  {
+   "name": "Ana",
+   "id": "f8_s10"
+  },
+  {
+   "name": "Thiago",
+   "id": "f8_s11"
+  },
+  {
+   "name": "Felipe",
+   "id": "f8_s12"
+  },
+  {
+   "name": "Vinícius",
+   "id": "f8_s13"
+  },
+  {
+   "name": "Juliana",
+   "id": "f8_s14"
+  },
+  {
+   "name": "Letícia",
+   "id": "f8_s15"
+  },
+  {
+   "name": "Gabriela",
+   "id": "f8_s16"
+  },
+  {
+   "name": "Helena",
+   "id": "f8_s17"
+  },
+  {
+   "name": "Rodrigo",
+   "id": "f8_s18"
+  },
+  {
+   "name": "Gustavo",
+   "id": "f8_s19"
+  },
+  {
+   "name": "Beatriz",
+   "id": "f8_s20"
+  },
+  {
+   "name": "Fábio",
+   "id": "f8_s21"
+  },
+  {
+   "name": "Eduarda",
+   "id": "f8_s22"
+  },
+  {
+   "name": "Carla",
+   "id": "f8_s23"
+  },
+  {
+   "name": "Lucas",
+   "id": "f8_s24"
+  },
+  {
+   "name": "Leonardo",
+   "id": "f8_s25"
+  },
+  {
+   "name": "Mateus",
+   "id": "f8_s26"
+  },
+  {
+   "name": "Diego",
+   "id": "f8_s27"
+  },
+  {
+   "name": "Camila",
+   "id": "f8_s28"
+  },
+  {
+   "name": "Marcelo",
+   "id": "f8_s29"
+  },
+  {
+   "name": "Natália",
+   "id": "f8_s30"
+  }
+ ]
+}

@@ -1,0 +1,1102 @@
+{
+ "n_consultas": 24,
+ "n_armadilhas": 5,
+ "n_chunks": 117,
+ "n_chunks_primario": 61,
+ "denso_chunks_truncados": 34,
+ "tabela": [
+  {
+   "recuperador": "bm25",
+   "indice": "primario",
+   "max_por_fonte": 2,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.8333333333333334,
+   "MRR@3": 0.7916666666666666,
+   "recall@5": 0.9166666666666666,
+   "MRR@5": 0.8125
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "primario",
+   "max_por_fonte": 2,
+   "consulta": "so_pergunta",
+   "recall@1": 0.7916666666666666,
+   "MRR@1": 0.7916666666666666,
+   "recall@3": 1.0,
+   "MRR@3": 0.8888888888888888,
+   "recall@5": 1.0,
+   "MRR@5": 0.8888888888888888
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "primario",
+   "max_por_fonte": null,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.8333333333333334,
+   "MRR@3": 0.7916666666666666,
+   "recall@5": 0.9166666666666666,
+   "MRR@5": 0.8125
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "primario",
+   "max_por_fonte": null,
+   "consulta": "so_pergunta",
+   "recall@1": 0.7916666666666666,
+   "MRR@1": 0.7916666666666666,
+   "recall@3": 1.0,
+   "MRR@3": 0.8888888888888888,
+   "recall@5": 1.0,
+   "MRR@5": 0.8888888888888888
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "tudo",
+   "max_por_fonte": 2,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.8333333333333334,
+   "MRR@3": 0.7916666666666666,
+   "recall@5": 0.9166666666666666,
+   "MRR@5": 0.8104166666666667
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "tudo",
+   "max_por_fonte": 2,
+   "consulta": "so_pergunta",
+   "recall@1": 0.7916666666666666,
+   "MRR@1": 0.7916666666666666,
+   "recall@3": 1.0,
+   "MRR@3": 0.888888888888889,
+   "recall@5": 1.0,
+   "MRR@5": 0.888888888888889
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "tudo",
+   "max_por_fonte": null,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.8333333333333334,
+   "MRR@3": 0.7916666666666666,
+   "recall@5": 0.9583333333333334,
+   "MRR@5": 0.8208333333333333
+  },
+  {
+   "recuperador": "bm25",
+   "indice": "tudo",
+   "max_por_fonte": null,
+   "consulta": "so_pergunta",
+   "recall@1": 0.7916666666666666,
+   "MRR@1": 0.7916666666666666,
+   "recall@3": 1.0,
+   "MRR@3": 0.888888888888889,
+   "recall@5": 1.0,
+   "MRR@5": 0.888888888888889
+  },
+  {
+   "recuperador": "denso",
+   "indice": "primario",
+   "max_por_fonte": 2,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.9583333333333334,
+   "MRR@3": 0.8402777777777777,
+   "recall@5": 0.9583333333333334,
+   "MRR@5": 0.8402777777777777
+  },
+  {
+   "recuperador": "denso",
+   "indice": "primario",
+   "max_por_fonte": 2,
+   "consulta": "so_pergunta",
+   "recall@1": 0.9583333333333334,
+   "MRR@1": 0.9583333333333334,
+   "recall@3": 1.0,
+   "MRR@3": 0.9791666666666666,
+   "recall@5": 1.0,
+   "MRR@5": 0.9791666666666666
+  },
+  {
+   "recuperador": "denso",
+   "indice": "primario",
+   "max_por_fonte": null,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.75,
+   "MRR@1": 0.75,
+   "recall@3": 0.9583333333333334,
+   "MRR@3": 0.8402777777777777,
+   "recall@5": 0.9583333333333334,
+   "MRR@5": 0.8402777777777777
+  },
+  {
+   "recuperador": "denso",
+   "indice": "primario",
+   "max_por_fonte": null,
+   "consulta": "so_pergunta",
+   "recall@1": 0.9583333333333334,
+   "MRR@1": 0.9583333333333334,
+   "recall@3": 1.0,
+   "MRR@3": 0.9791666666666666,
+   "recall@5": 1.0,
+   "MRR@5": 0.9791666666666666
+  },
+  {
+   "recuperador": "denso",
+   "indice": "tudo",
+   "max_por_fonte": 2,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.7083333333333334,
+   "MRR@1": 0.7083333333333334,
+   "recall@3": 0.9166666666666666,
+   "MRR@3": 0.798611111111111,
+   "recall@5": 0.9583333333333334,
+   "MRR@5": 0.8090277777777777
+  },
+  {
+   "recuperador": "denso",
+   "indice": "tudo",
+   "max_por_fonte": 2,
+   "consulta": "so_pergunta",
+   "recall@1": 0.875,
+   "MRR@1": 0.875,
+   "recall@3": 1.0,
+   "MRR@3": 0.9375,
+   "recall@5": 1.0,
+   "MRR@5": 0.9375
+  },
+  {
+   "recuperador": "denso",
+   "indice": "tudo",
+   "max_por_fonte": null,
+   "consulta": "pergunta+frase",
+   "recall@1": 0.7083333333333334,
+   "MRR@1": 0.7083333333333334,
+   "recall@3": 0.9166666666666666,
+   "MRR@3": 0.798611111111111,
+   "recall@5": 0.9583333333333334,
+   "MRR@5": 0.8090277777777777
+  },
+  {
+   "recuperador": "denso",
+   "indice": "tudo",
+   "max_por_fonte": null,
+   "consulta": "so_pergunta",
+   "recall@1": 0.875,
+   "MRR@1": 0.875,
+   "recall@3": 1.0,
+   "MRR@3": 0.9375,
+   "recall@5": 1.0,
+   "MRR@5": 0.9375
+  }
+ ],
+ "falhas": {
+  "bm25": [
+   {
+    "id": "V01",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "caped#1",
+     "manual_estudante#1"
+    ]
+   },
+   {
+    "id": "V02",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#22",
+     "prae_guia_pdf#12",
+     "acolhe_estudante#3",
+     "acolhe_ararangua#16"
+    ]
+   },
+   {
+    "id": "V03",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "prae_guia_pdf#13",
+     "acolhe_ararangua#16",
+     "caped#1",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V04",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "caped#1",
+     "caped#3"
+    ]
+   },
+   {
+    "id": "V05",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "prae_guia_pdf#12",
+     "acolhe_estudante#1",
+     "dipece_canais#1",
+     "acolhe_ararangua#18"
+    ]
+   },
+   {
+    "id": "V06",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "dipece_canais#1",
+     "dipece#1",
+     "prae_guia_pdf#12",
+     "acolhe_estudante#1"
+    ]
+   },
+   {
+    "id": "V07",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_isencao_ru#1",
+     "prae_guia_pdf#12",
+     "acolhe_estudante#1",
+     "prae_bolsa#1",
+     "dipece_canais#1"
+    ]
+   },
+   {
+    "id": "V08",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "prae_guia_pdf#12",
+     "prae_guia_pdf#13",
+     "dipece#1",
+     "acolhe_ararangua#16"
+    ]
+   },
+   {
+    "id": "V09",
+    "primeiro_relevante": 4,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "manual_estudante#8",
+     "caped#1"
+    ]
+   },
+   {
+    "id": "V10",
+    "primeiro_relevante": 2,
+    "devolvidos": [
+     "dipece_canais#1",
+     "manual_estudante#4",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "caped#5"
+    ]
+   },
+   {
+    "id": "V11",
+    "primeiro_relevante": 4,
+    "devolvidos": [
+     "dipece_canais#1",
+     "prae_guia_pdf#13",
+     "acolhe_ararangua#16",
+     "manual_estudante#3",
+     "manual_estudante#5"
+    ]
+   },
+   {
+    "id": "V12",
+    "primeiro_relevante": 2,
+    "devolvidos": [
+     "dipece_canais#1",
+     "manual_estudante#5",
+     "acolhe_ararangua#16",
+     "manual_estudante#2",
+     "prae_guia_pdf#13"
+    ]
+   },
+   {
+    "id": "V13",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#3",
+     "acolhe_ararangua#22",
+     "acolhe_estudante#3",
+     "prae_guia_pdf#12",
+     "acolhe_ararangua#1"
+    ]
+   },
+   {
+    "id": "V14",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#3",
+     "acolhe_ararangua#22",
+     "acolhe_estudante#3",
+     "prae_guia_pdf#12",
+     "prae_guia_pdf#6"
+    ]
+   },
+   {
+    "id": "V15",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_urgencia#1",
+     "acolhe_estudante#1",
+     "acolhe_ararangua#4",
+     "caped#4",
+     "caped#3"
+    ]
+   },
+   {
+    "id": "V16",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "caped#2",
+     "prae_guia_pdf#13",
+     "acolhe_ararangua#16",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V17",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "dipece_canais#1",
+     "prae_guia_pdf#12",
+     "caped#1"
+    ]
+   },
+   {
+    "id": "V18",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "sig#1",
+     "acolhe_ararangua#22",
+     "prae_guia_pdf#13",
+     "acolhe_ararangua#1",
+     "caped#2"
+    ]
+   },
+   {
+    "id": "V19",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_ararangua#22",
+     "caped#5",
+     "prae_guia_pdf#12",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#17"
+    ]
+   },
+   {
+    "id": "V20",
+    "primeiro_relevante": null,
+    "devolvidos": [
+     "acolhe_estudante#3",
+     "acolhe_ararangua#22",
+     "acolhe_ararangua#1",
+     "caped#2",
+     "prae_guia_pdf#12"
+    ]
+   },
+   {
+    "id": "V21",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "prae_guia_pdf#12",
+     "prae_isencao_ru#1",
+     "acolhe_estudante#1",
+     "dipece_canais#1"
+    ]
+   },
+   {
+    "id": "V22",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#22",
+     "acolhe_estudante#3",
+     "acolhe_ararangua#16",
+     "manual_estudante#6"
+    ]
+   },
+   {
+    "id": "V23",
+    "primeiro_relevante": null,
+    "devolvidos": [
+     "dipece_canais#1",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13",
+     "caped#5",
+     "caped#1"
+    ]
+   },
+   {
+    "id": "V24",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "manual_estudante#5",
+     "manual_estudante#10",
+     "dipece_canais#1",
+     "prae_guia_pdf#13",
+     "acolhe_ararangua#16"
+    ]
+   }
+  ],
+  "denso": [
+   {
+    "id": "V01",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#1",
+     "acolhe_ararangua#16",
+     "acolhe_ararangua#22",
+     "manual_estudante#2",
+     "acolhe_estudante#2"
+    ]
+   },
+   {
+    "id": "V02",
+    "primeiro_relevante": 2,
+    "devolvidos": [
+     "acolhe_estudante#3",
+     "acolhe_ararangua#22",
+     "acolhe_estudante#1",
+     "acolhe#1",
+     "acolhe_ararangua#16"
+    ]
+   },
+   {
+    "id": "V03",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_ararangua#16",
+     "acolhe_ararangua#22",
+     "caped#1",
+     "dipece#1",
+     "acolhe_estudante#2"
+    ]
+   },
+   {
+    "id": "V04",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#1",
+     "dipece#1",
+     "dipece_canais#1",
+     "acolhe_ararangua#11",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V05",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "acolhe_ararangua#11",
+     "acolhe_ararangua#18",
+     "acolhe_estudante#1",
+     "caped#5"
+    ]
+   },
+   {
+    "id": "V06",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "acolhe_ararangua#22",
+     "prae_guia_pdf#12",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#13"
+    ]
+   },
+   {
+    "id": "V07",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_isencao_ru#1",
+     "prae_bolsa#1",
+     "acolhe_ararangua#18",
+     "acolhe_ararangua#11",
+     "acolhe_estudante#1"
+    ]
+   },
+   {
+    "id": "V08",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "dipece_canais#1",
+     "caped#1",
+     "acolhe_ararangua#16",
+     "prae_guia_pdf#12",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V09",
+    "primeiro_relevante": 3,
+    "devolvidos": [
+     "caped#1",
+     "acolhe_ararangua#16",
+     "manual_estudante#8",
+     "dipece_canais#1",
+     "manual_estudante#6"
+    ]
+   },
+   {
+    "id": "V10",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "manual_estudante#6",
+     "manual_estudante#4",
+     "acolhe_ararangua#22",
+     "dipece_canais#1",
+     "acolhe_ararangua#16"
+    ]
+   },
+   {
+    "id": "V11",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "manual_estudante#5",
+     "manual_estudante#6",
+     "caped#1",
+     "acolhe_estudante#2",
+     "dipece#1"
+    ]
+   },
+   {
+    "id": "V12",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "manual_estudante#5",
+     "manual_estudante#1",
+     "caped#5",
+     "acolhe_ararangua#16",
+     "dipece#1"
+    ]
+   },
+   {
+    "id": "V13",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_ararangua#22",
+     "caped#3",
+     "dipece_canais#1",
+     "acolhe_estudante#3",
+     "acolhe#1"
+    ]
+   },
+   {
+    "id": "V14",
+    "primeiro_relevante": 3,
+    "devolvidos": [
+     "acolhe_estudante#1",
+     "acolhe_estudante#3",
+     "acolhe_ararangua#22",
+     "caped#3",
+     "acolhe#1"
+    ]
+   },
+   {
+    "id": "V15",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_urgencia#1",
+     "acolhe_ararangua#4",
+     "acolhe_ararangua#1",
+     "caped#2",
+     "acolhe_estudante#1"
+    ]
+   },
+   {
+    "id": "V16",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#2",
+     "acolhe_ararangua#22",
+     "dipece_canais#1",
+     "acolhe_ararangua#16",
+     "dipece#1"
+    ]
+   },
+   {
+    "id": "V17",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_guia_pdf#13",
+     "caped#1",
+     "dipece#1",
+     "acolhe_ararangua#16",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V18",
+    "primeiro_relevante": null,
+    "devolvidos": [
+     "acolhe_ararangua#22",
+     "prae_guia_pdf#13",
+     "dipece#1",
+     "caped#6",
+     "prae_guia_pdf#18"
+    ]
+   },
+   {
+    "id": "V19",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "caped#1",
+     "dipece_canais#1",
+     "dipece#1",
+     "acolhe_ararangua#16",
+     "acolhe_ararangua#22"
+    ]
+   },
+   {
+    "id": "V20",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "acolhe_ararangua#14",
+     "acolhe_estudante#3",
+     "prae_guia_pdf#18",
+     "acolhe_estudante#1",
+     "prae_guia_pdf#17"
+    ]
+   },
+   {
+    "id": "V21",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "prae_bolsa#1",
+     "prae_isencao_ru#1",
+     "acolhe_ararangua#22",
+     "dipece_canais#1",
+     "acolhe_ararangua#18"
+    ]
+   },
+   {
+    "id": "V22",
+    "primeiro_relevante": 2,
+    "devolvidos": [
+     "acolhe_estudante#3",
+     "acolhe_ararangua#22",
+     "acolhe_estudante#1",
+     "acolhe#1",
+     "dipece#1"
+    ]
+   },
+   {
+    "id": "V23",
+    "primeiro_relevante": 1,
+    "devolvidos": [
+     "manual_estudante#6",
+     "caped#1",
+     "acolhe_ararangua#16",
+     "caped#5",
+     "manual_estudante#2"
+    ]
+   },
+   {
+    "id": "V24",
+    "primeiro_relevante": 2,
+    "devolvidos": [
+     "dipece#1",
+     "manual_estudante#5",
+     "manual_estudante#1",
+     "caped#1",
+     "acolhe_ararangua#22"
+    ]
+   }
+  ]
+ },
+ "armadilhas": {
+  "bm25": [
+   {
+    "id": "T01",
+    "primario": [
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ],
+     [
+      "caped#2",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "prae_psicologia#1",
+      "florianópolis"
+     ],
+     [
+      "prae_atend_indiv#1",
+      "florianópolis"
+     ],
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T02",
+    "primario": [
+     [
+      "acolhe_estudante#1",
+      "ufsc-geral"
+     ],
+     [
+      "caped#4",
+      "nacional"
+     ],
+     [
+      "acolhe_ararangua#8",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "acolhe_estudante#1",
+      "ufsc-geral"
+     ],
+     [
+      "acolhe_urgencia#4",
+      "florianópolis"
+     ],
+     [
+      "prae_guia_pdf#20",
+      "florianópolis"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T03",
+    "primario": [
+     [
+      "prae_isencao_ru#1",
+      "ufsc-geral"
+     ],
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ],
+     [
+      "prae_bolsa#1",
+      "ufsc-geral"
+     ]
+    ],
+    "tudo": [
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ],
+     [
+      "prae_isencao_ru#1",
+      "ufsc-geral"
+     ],
+     [
+      "prae_bolsa#1",
+      "ufsc-geral"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": false
+   },
+   {
+    "id": "T04",
+    "primario": [
+     [
+      "acolhe_estudante#3",
+      "ufsc-geral"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#1",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "acolhe_urgencia#8",
+      "outro-campus"
+     ],
+     [
+      "acolhe_urgencia#9",
+      "outro-campus"
+     ],
+     [
+      "acolhe_estudante#3",
+      "ufsc-geral"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T05",
+    "primario": [
+     [
+      "dipece_canais#1",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#25",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#16",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "dipece_canais#1",
+      "araranguá"
+     ],
+     [
+      "prae_guia_pdf#11",
+      "florianópolis"
+     ],
+     [
+      "acolhe_ararangua#25",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   }
+  ],
+  "denso": [
+   {
+    "id": "T01",
+    "primario": [
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ],
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ],
+     [
+      "caped#2",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "prae_atend_indiv#1",
+      "florianópolis"
+     ],
+     [
+      "prae_psicologia#1",
+      "florianópolis"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T02",
+    "primario": [
+     [
+      "acolhe_ararangua#10",
+      "araranguá"
+     ],
+     [
+      "acolhe_urgencia#1",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#8",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "acolhe_urgencia#4",
+      "florianópolis"
+     ],
+     [
+      "prae_guia_pdf#20",
+      "florianópolis"
+     ],
+     [
+      "acolhe_ararangua#10",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T03",
+    "primario": [
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ],
+     [
+      "prae_isencao_ru#1",
+      "ufsc-geral"
+     ],
+     [
+      "acolhe_ararangua#31",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "prae_guia_pdf#8",
+      "florianópolis"
+     ],
+     [
+      "acolhe_ararangua#23",
+      "florianópolis"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T04",
+    "primario": [
+     [
+      "acolhe_urgencia#1",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ],
+     [
+      "prae_guia_pdf#12",
+      "ufsc-geral"
+     ]
+    ],
+    "tudo": [
+     [
+      "acolhe_urgencia#8",
+      "outro-campus"
+     ],
+     [
+      "acolhe_urgencia#9",
+      "outro-campus"
+     ],
+     [
+      "acolhe_ararangua#22",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   },
+   {
+    "id": "T05",
+    "primario": [
+     [
+      "caped#5",
+      "araranguá"
+     ],
+     [
+      "acolhe_ararangua#16",
+      "araranguá"
+     ],
+     [
+      "caped#1",
+      "araranguá"
+     ]
+    ],
+    "tudo": [
+     [
+      "prae_guia_pdf#10",
+      "florianópolis"
+     ],
+     [
+      "prae_guia_pdf#9",
+      "florianópolis"
+     ],
+     [
+      "caped#5",
+      "araranguá"
+     ]
+    ],
+    "fora_do_indice_no_primario": 0,
+    "armadilha_no_topk_tudo": true
+   }
+  ]
+ },
+ "regra": {
+  "MRR@5_bm25": 0.8125,
+  "MRR@5_denso": 0.8402777777777777,
+  "diferenca": 0.02777777777777768,
+  "margem": 0.05,
+  "ic95_diferenca_bootstrap": [
+   -0.16319444444444453,
+   0.21875
+  ],
+  "escolhido": "bm25"
+ },
+ "limite_muda_topk": {
+  "bm25": {
+   "top3": 0,
+   "top5": 1
+  },
+  "denso": {
+   "top3": 1,
+   "top5": 5
+  }
+ },
+ "guia_no_topk": {
+  "bm25/primario/max=2": 0.21666666666666667,
+  "bm25/primario/max=None": 0.21666666666666667,
+  "bm25/tudo/max=2": 0.20833333333333334,
+  "bm25/tudo/max=None": 0.2,
+  "denso/primario/max=2": 0.06666666666666667,
+  "denso/primario/max=None": 0.058333333333333334,
+  "denso/tudo/max=2": 0.075,
+  "denso/tudo/max=None": 0.06666666666666667
+ }
+}

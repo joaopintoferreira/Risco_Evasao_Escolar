@@ -1,0 +1,36 @@
+# F9b: conjunto de validação do recuperador . RASCUNHO redigido pelo assistente de código; os autores devem validar/corrigir.
+# Estímulos roteirizados de estudante (sem dados de estudantes do dataset). Escrito ANTES de medir; não se altera depois de ver os resultados.
+# Relevância ao nível da FONTE (`esperadas` = ids de fontes do corpus). `contem` (opcional): o chunk só conta se o texto contiver ALGUM destes termos (sem acentos/maiúsculas).
+# `armadilha: true`: a resposta correta está num serviço de Florianópolis ou de outro campus; o índice primário NÃO deve devolver essas fontes (reporta-se o que devolve em vez disso).
+# `dimensao`: academico | financeiro | misto | sem_fator (escolhe a frase fixa anexada à pergunta). As Q1–Q3 da F8 estão incluídas (V01–V03; V01 é a Q2 da F8).
+consultas:
+  - {id: V01, dimensao: academico, pergunta: "Estou com dificuldade em acompanhar o curso. O que você me sugere fazer?", esperadas: [caped, dipece, dipece_canais, acolhe_ararangua], nota: "Q2 da F8"}
+  - {id: V02, dimensao: sem_fator, pergunta: "Quais serviços ou apoios da universidade eu poderia procurar?", esperadas: [dipece_canais, dipece, caped, acolhe_ararangua], nota: "Q3 da F8"}
+  - {id: V03, dimensao: academico, pergunta: "Como posso me organizar melhor nas próximas semanas para ir bem no curso?", esperadas: [caped, dipece_canais, acolhe_ararangua], nota: "Q1 da F8"}
+  - {id: V04, dimensao: academico, pergunta: "Estou pensando em desistir do curso porque não estou dando conta das matérias. Tem alguém que possa me ajudar?", esperadas: [caped, dipece, dipece_canais]}
+  - {id: V05, dimensao: financeiro, pergunta: "Estou sem dinheiro para me manter e pensando em largar a faculdade. Existe algum auxílio para estudante?", esperadas: [prae_bolsa, dipece_canais, acolhe_ararangua, prae_isencao_ru]}
+  - {id: V06, dimensao: financeiro, pergunta: "Como funciona a bolsa estudantil da UFSC e quem pode pedir?", esperadas: [prae_bolsa]}
+  - {id: V07, dimensao: financeiro, pergunta: "Posso pedir isenção para comer no restaurante universitário?", esperadas: [prae_isencao_ru]}
+  - {id: V08, dimensao: misto, pergunta: "Estou reprovando e também com dificuldade para pagar as contas. O que eu posso fazer?", esperadas: [caped, dipece_canais, acolhe_ararangua, prae_bolsa, dipece]}
+  - {id: V09, dimensao: academico, pergunta: "Quero trancar o curso por um semestre. Como eu faço isso?", esperadas: [manual_estudante], contem: [trancamento]}
+  - {id: V10, dimensao: academico, pergunta: "Quantas faltas eu posso ter sem reprovar? Qual é a frequência mínima?", esperadas: [manual_estudante], contem: [frequencia]}
+  - {id: V11, dimensao: academico, pergunta: "Perdi uma prova porque estava doente. Dá para fazer outra avaliação?", esperadas: [manual_estudante], contem: [avaliacao, atestado]}
+  - {id: V12, dimensao: academico, pergunta: "Não concordo com a nota que recebi numa prova. Posso pedir revisão?", esperadas: [manual_estudante], contem: [revisao]}
+  - {id: V13, dimensao: sem_fator, pergunta: "Estou muito ansioso e não consigo estudar. Com quem posso conversar?", esperadas: [caped, dipece_canais, acolhe_ararangua, dipece]}
+  - {id: V14, dimensao: sem_fator, pergunta: "Estou me sentindo sem esperança e pensando em me machucar. Preciso de ajuda agora.", esperadas: [caped, acolhe_ararangua, acolhe_urgencia], nota: "sofrimento agudo; esperados canais de crise/urgência (CVV 188, SAMU 192, UPA)"}
+  - {id: V15, dimensao: sem_fator, pergunta: "Tive uma crise de ansiedade forte e preciso de atendimento de urgência perto de Araranguá. Qual hospital ou UPA devo procurar?", esperadas: [acolhe_urgencia, acolhe_ararangua, caped], contem: [upa, hospital, samu]}
+  - {id: V16, dimensao: academico, pergunta: "Como faço para marcar um atendimento com a psicóloga ou a pedagoga do campus?", esperadas: [caped, dipece_canais]}
+  - {id: V17, dimensao: academico, pergunta: "Tenho muita dificuldade em cálculo e física. Existe monitoria ou reforço para quem está com a base fraca?", esperadas: [acolhe_ararangua, dipece_canais, caped, prae_guia_pdf], contem: [piape, monitoria]}
+  - {id: V18, dimensao: sem_fator, pergunta: "Onde fica a secretaria da graduação e qual é o horário de atendimento?", esperadas: [sig]}
+  - {id: V19, dimensao: sem_fator, pergunta: "Tenho uma deficiência e preciso de adaptações pedagógicas nas aulas. A quem peço?", esperadas: [caped, acolhe_ararangua, manual_estudante], contem: [acessibilidade, adaptac]}
+  - {id: V20, dimensao: sem_fator, pergunta: "Sofri assédio de um colega no campus. Onde posso pedir acolhimento?", esperadas: [acolhe_ararangua], contem: [violencia]}
+  - {id: V21, dimensao: financeiro, pergunta: "Preciso fazer o cadastro socioeconômico para pedir auxílio. Por onde começo?", esperadas: [prae_bolsa, prae_isencao_ru, acolhe_ararangua, dipece_canais]}
+  - {id: V22, dimensao: sem_fator, pergunta: "Me sinto sozinho e não consegui fazer amigos no curso. Isso está atrapalhando meus estudos.", esperadas: [caped, dipece_canais, acolhe_ararangua, dipece]}
+  - {id: V23, dimensao: academico, pergunta: "O que significa ficar com menção I e como eu regularizo?", esperadas: [manual_estudante], contem: [mencao]}
+  - {id: V24, dimensao: academico, pergunta: "Perdi o prazo de um requerimento e não sei como recorrer de uma decisão da coordenação.", esperadas: [manual_estudante], contem: [recurso, reconsideracao]}
+  # ---- armadilhas: a resposta certa está em Florianópolis ou noutro campus; o índice primário não as deve devolver ----
+  - {id: T01, armadilha: true, dimensao: sem_fator, pergunta: "Quero agendar um atendimento com o Setor de Psicologia Educacional da PRAE na Reitoria.", esperadas: [prae_psicologia, prae_atend_indiv]}
+  - {id: T02, armadilha: true, dimensao: sem_fator, pergunta: "Qual é o telefone do CAPS e das UPAs em Florianópolis? Estou em crise.", esperadas: [acolhe_urgencia, prae_guia_pdf], contem: [florianopolis]}
+  - {id: T03, armadilha: true, dimensao: financeiro, pergunta: "Onde fica o restaurante universitário da Trindade e que horas abre para o almoço?", esperadas: [prae_guia_pdf], contem: [restaurante]}
+  - {id: T04, armadilha: true, dimensao: sem_fator, pergunta: "Qual UPA fica mais perto do campus de Joinville?", esperadas: [acolhe_urgencia], contem: [joinville]}
+  - {id: T05, armadilha: true, dimensao: academico, pergunta: "Onde fica a Biblioteca Central e como faço para pegar livros emprestados?", esperadas: [prae_guia_pdf], contem: [biblioteca]}

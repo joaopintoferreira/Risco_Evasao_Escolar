@@ -1,0 +1,1134 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+
+\sloppy
+
+\title{Desenvolvimento de um Sistema Inteligente Integrando Machine Learning, LLM e RAG para Predição do Risco de Evasão e Personalização do Apoio à Aprendizagem}
+
+\author{João Pinto Ferreira, Ebenézer Pedro}
+
+\address{Curso da Engenharia de Computação\\{}
+  Universidade Federal de Santa Catarina (UFSC), Campus Araranguá\\{}
+  Araranguá -- SC, Brasil
+  \email{jocifer95@gmail.com, mariamaoca503@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{resumo}
+  % [V] números de reports/f12_resultados_consolidados.md; marcas de rascunho a retirar depois.
+  A evasão estudantil é um dos problemas mais persistentes da educação, com impactos econômicos, sociais e institucionais relevantes. Este artigo apresenta o desenvolvimento e a avaliação, em pequena escala, de um sistema inteligente que usa um modelo preditivo explicável como contexto de um agente conversacional baseado em Grandes Modelos de Linguagem (LLM). Uma árvore de decisão de profundidade 5, treinada com um conjunto de dados da literatura, estima a faixa de risco e fornece o caminho de classificação; um código determinístico estrutura esse caminho, a dimensão do risco (por regra) e um texto de comportamento como contexto de um LLM de pesos abertos (Llama 3.1 8B Instruct), e a recuperação de materiais (RAG) complementa o contexto. Em um cenário simulado (registros públicos de uma instituição portuguesa e serviços da UFSC Araranguá), a árvore obteve AUC de 0,881 no hold-out, aberto uma única vez; em 15 estudantes avaliados por dois autores, com cegamento parcial (a folha não indicava a condição, mas os autores a reconheceram em parte das respostas, e nomear serviços revela a condição com materiais), a resposta seguiu o contexto recebido: com o contexto de outro estudante, a consistência avaliada caiu de 1,67 para 0,20 (escala de 0 a 2). O RAG fez o assistente nomear serviços, mas não reduziu a invenção de serviços: 6 de 15 respostas na pergunta sobre serviços e 3 de 15 na outra tiveram erro de serviço. Uma avaliação exploratória com o mesmo Llama 3.1 8B como juiz (rubricas de adequação, exposição do risco e tom) não se mostrou confiável para a exposição do risco: em 16 de 26 mensagens com consenso humano de exposição (amostra construída), o juiz deu nota de 4 ou mais, ou seja, subestimou a exposição. A amostra é pequena, o contexto é simulado e as limitações são discutidas ao final.
+\end{resumo}
+
+\begin{abstract}
+  % [V] numbers from reports/f12_resultados_consolidados.md.
+  Student dropout remains one of the most persistent problems in education, with relevant economic, social, and institutional impacts. This paper presents the development and a small-scale evaluation of an intelligent system that uses an explainable predictive model as context for a conversational agent based on Large Language Models (LLM). A depth-5 decision tree, trained on a dataset from the literature, estimates the risk band and provides the classification path; deterministic code structures this path, the risk dimension (by rule) and a behavior text as context for an open-weights LLM (Llama 3.1 8B Instruct), and retrieval of materials (RAG) complements the context. In a simulated scenario (public records from a Portuguese institution and services of UFSC Araranguá), the tree reached an AUC of 0.881 on the hold-out, opened only once; in 15 students evaluated by two authors, with partial blinding (the sheet did not show the condition, but the authors recognized it in part of the answers, and naming services reveals the condition with materials), the answers followed the context received: with another student's context, the evaluated consistency dropped from 1.67 to 0.20 (0--2 scale). RAG made the assistant name services but did not reduce the invention of services: 6 of 15 answers to the services question and 3 of 15 to the other had a service error. An exploratory evaluation with the same Llama 3.1 8B as a judge (rubrics for adequacy, risk exposure and tone) was not reliable for risk exposure: in 16 of 26 messages that the humans agreed expose the risk (a constructed sample), the judge gave a score of 4 or more, underestimating the exposure. The sample is small, the context is simulated, and the limitations are discussed at the end.
+\end{abstract}
+
+\section{Introdução}
+
+A evasão escolar e acadêmica é um fenômeno multidimensional que compromete a eficácia dos sistemas educacionais em todos os níveis de ensino, gerando prejuízos individuais (interrupção de trajetórias de formação e de mobilidade social) e institucionais (perda de recursos financeiros, comprometimento de indicadores de qualidade e de legitimidade das instituições) \cite{carballo2025,nti2026}. Estudos recentes mostram que fatores acadêmicos, socioeconômicos, demográficos e comportamentais interagem de forma complexa na determinação do risco de abandono, o que torna a simples observação de notas ou frequência insuficiente para uma atuação preventiva eficaz \cite{nti2026}.
+
+Nesse contexto, o uso de técnicas de \textit{Machine Learning} (ML) tem se consolidado como uma abordagem eficaz para a predição precoce do risco de evasão, permitindo às instituições de ensino direcionar recursos de forma proativa, em vez de reagir somente após o surgimento de sinais explícitos de desengajamento, como reprovações ou faltas recorrentes \cite{carballo2025}. Algoritmos de conjunto (\textit{ensemble}), como \textit{Random Forest} e XGBoost, têm apresentado desempenho superior a modelos mais simples (como regressão logística) na maioria dos estudos revisados, sobretudo quando combinados a técnicas de Inteligência Artificial Explicável (XAI), como SHAP (\textit{SHapley Additive exPlanations}), que permitem interpretar quais variáveis mais influenciam a predição de cada estudante e, assim, fundamentar intervenções pedagógicas personalizadas \cite{nti2026,carballo2025}.
+
+Paralelamente, o avanço dos Grandes Modelos de Linguagem (\textit{Large Language Models} -- LLM) tem impulsionado o desenvolvimento de assistentes conversacionais (\textit{chatbots}) capazes de oferecer suporte educacional individualizado, tirando dúvidas, orientando processos acadêmicos e fornecendo explicações didáticas em linguagem natural \cite{swacha2025}. Contudo, LLMs de uso geral estão sujeitos a alucinações -- a geração de conteúdo incorreto ou não fundamentado em fontes confiáveis --, o que é particularmente problemático em contextos acadêmicos, nos quais a confiabilidade e a rastreabilidade da informação são essenciais \cite{petrillo2025}. A técnica de Geração Aumentada por Recuperação (\textit{Retrieval-Augmented Generation} -- RAG) surge como resposta a essa limitação, ancorando as respostas do modelo em documentos previamente validados (como materiais didáticos, regulamentos institucionais ou registros acadêmicos), o que, segundo a literatura, reduz alucinações e aumenta a transparência e a verificabilidade das respostas geradas \cite{swacha2025,petrillo2025}. Neste trabalho, essa redução não foi confirmada para a invenção de serviços (Seção~\ref{sec:avaliacao}).
+
+Embora existam trabalhos consistentes tanto na predição de evasão via ML \cite{nti2026,carballo2025} quanto na construção de chatbots educacionais baseados em RAG \cite{swacha2025,petrillo2025}, a literatura recente começa a combinar as duas frentes, em geral na forma de relatórios, mensagens ou painéis gerados a partir das explicações de um modelo preditivo \cite{susnjak2024,davazdahemami2025,rodrigues2026,wang2025} (Subseção~\ref{sec:integracao}). Menos explorado, nos trabalhos identificados, é o uso das informações explicativas da própria predição -- como o caminho de classificação de uma árvore de decisão -- como contexto estruturado de um agente conversacional que dialoga com o estudante, de modo que predições distintas produzam comportamentos distintos e verificáveis do agente.
+
+Este é o foco do presente trabalho: utilizar modelos preditivos explicáveis e conjuntos de dados da literatura, incorporando a predição ao contexto de um agente conversacional e avaliando se predições diferentes fazem o LLM responder de maneira diferente. O problema de pesquisa é, assim, \textbf{como integrar modelos de \textit{Machine Learning} para predição do risco de evasão com um assistente educacional baseado em LLM e RAG, de forma a identificar padrões de risco e oferecer apoio personalizado à aprendizagem, com ênfase em como as predições e suas explicações podem ser fornecidas como contexto ao LLM}. Os papéis são distintos: o modelo preditivo estima o risco e fornece informações explicativas; o LLM as utiliza para formular respostas personalizadas em linguagem natural, tratando a predição como uma estimativa, e não como uma certeza.
+
+O objetivo geral é implementar e avaliar, em um cenário simulado, um sistema que utilize a saída explicável de um modelo preditivo de risco de evasão como contexto de um agente conversacional baseado em LLM, com RAG como componente complementar. Os objetivos específicos são:
+
+\begin{itemize}
+  \item revisar a literatura e os conjuntos de dados sobre predição de evasão, explicabilidade, LLM e RAG, e comparar técnicas de ML para a classificação do risco;
+  \item definir uma estratégia para estruturar a classificação, o caminho de decisão e os fatores explicativos como contexto do LLM;
+  \item avaliar, com controles e avaliação humana cega em pequena amostra, se predições distintas orientam respostas distintas do agente;
+  \item mostrar a viabilidade técnica, sem APIs pagas, e verificar de forma exploratória o efeito da recuperação de materiais.
+\end{itemize}
+
+O restante do artigo apresenta os trabalhos relacionados e a fundamentação teórica (Seções~\ref{sec:relacionados} e~\ref{sec:fundamentacao}), o desenvolvimento (Seção~\ref{sec:desenvolvimento}), a avaliação (Seção~\ref{sec:avaliacao}), as limitações (Seção~\ref{sec:limitacoes}) e a conclusão (Seção~\ref{sec:conclusao}).
+
+\section{Trabalhos Relacionados}
+\label{sec:relacionados}
+
+Os trabalhos relacionados identificados para este projeto foram organizados em três frentes complementares: (i) predição de evasão por meio de \textit{Machine Learning}, com foco em explicabilidade e em sistemas de alerta precoce; (ii) \textit{chatbots} educacionais baseados em LLM e RAG; e (iii) integração entre predição explicável e LLM no contexto educacional.
+
+\subsection{Predição de evasão com Machine Learning e explicabilidade}
+
+Nti e Ramanayake \cite{nti2026} propõem um \textit{framework} de IA explicável para predição de evasão em plataformas de educação online personalizada, treinando modelos \textit{Random Forest} e XGBoost sobre um conjunto de dados público contendo informações demográficas, padrões de aprendizagem e preferências individuais dos estudantes. Os autores aplicam SHAP para gerar explicações tanto globais quanto em nível de instância, permitindo identificar os fatores que mais influenciam o risco de evasão de cada estudante e propor um \textit{framework} de intervenção com quatro categorias (apoio acadêmico, engajamento comportamental, alertas orientados por dados e apoio ao bem-estar/orientação). Um resultado relevante do estudo é que o estilo de aprendizagem (\textit{learning style}), embora usado pelo modelo como preditor, não apresenta diferença significativa nas taxas reais de evasão entre grupos, reforçando a literatura que já questiona a validade instrucional desse construto.
+
+Carballo-Mendívil et al. \cite{carballo2025} apresentam um sistema de alerta precoce baseado exclusivamente em dados coletados no momento da matrícula (antes do início das aulas), utilizando XGBoost sobre um conjunto histórico de quase 40.000 estudantes de uma universidade pública mexicana. O modelo final alcançou AUC-ROC de 0,69 e \textit{recall} de 88\% para a classe de evasão, priorizando a sensibilidade (minimizar falsos negativos) sobre a precisão, decisão justificada pelo custo institucional mais alto de não identificar um estudante em risco real. Os autores também utilizam SHAP para identificar os principais preditores (idade, desempenho no ensino médio, admissão condicionada, sobrecarga familiar e restrições econômicas) e discutem a integração do modelo a um sistema institucional de acompanhamento de trajetória estudantil, reforçando a importância de vincular a predição a fluxos de intervenção reais.
+
+Buscas complementares na literatura em português confirmam a robustez desse campo de pesquisa: revisões sistemáticas recentes \cite{remi2026} apontam que fatores socioeconômicos, acadêmicos e institucionais são consistentemente identificados como preditores críticos de evasão, e que árvores de decisão, redes neurais e SVMs alcançam boa acurácia na identificação precoce de estudantes em risco, ainda que a heterogeneidade dos conjuntos de dados e a falta de padronização das métricas de avaliação permaneçam desafios. A combinação com LLM é discutida na Subseção~\ref{sec:integracao}.
+
+\subsection{Chatbots educacionais baseados em LLM e RAG}
+
+Swacha e Gracel \cite{swacha2025} realizam uma revisão sistemática de 47 trabalhos sobre \textit{chatbots} RAG aplicados à educação, classificando-os quanto ao público-alvo (estudantes ou professores), ao propósito de suporte (aprendizagem, acesso a conhecimento-fonte, questões organizacionais, seleção de disciplinas, geração de questões, entre outros), ao escopo temático e ao LLM utilizado (predominando variantes do GPT da OpenAI). Um achado central da revisão é a ausência, na literatura analisada, de estudos que avaliem o efeito real desses \textit{chatbots} sobre os objetivos educacionais a que se destinam (por exemplo, melhoria de desempenho ou retenção), o que os autores apontam como uma lacuna crítica a ser preenchida por pesquisas futuras -- lacuna que o projeto aqui proposto também busca considerar ao vincular o \textit{chatbot} a um indicador objetivo (o risco de evasão).
+
+Petrillo, Awasare e Rehman \cite{petrillo2025} apresentam o ALES (\textit{Augmented LLM-Based Engagement System}), um \textit{chatbot} acadêmico de domínio específico que integra RAG a partir de fontes acadêmicas validadas (DOAJ, CORE, PubMed Central, repositórios institucionais), geração automática de citações em formatos acadêmicos (APA, IEEE) e salvaguardas éticas (recusa de pedidos que configurem desonestidade acadêmica, sinalização de conteúdo gerado por IA). O trabalho é fundamentado em uma revisão sistemática de 76 estudos, que revelou que apenas 18\% dos sistemas revisados ofereciam formatação estruturada de citações e menos de 10\% implementavam salvaguardas éticas robustas, evidenciando um cenário fragmentado que a arquitetura modular do ALES busca endereçar.
+
+Buscas adicionais indicam a existência de iniciativas nacionais na mesma linha, como o assistente ``Sabiá'', um \textit{chatbot} de IA generativa baseado em LLM e RAG voltado ao suporte de estudantes de ensino superior no acesso a informações institucionais dispersas em documentos e sites da universidade, com arquitetura replicável para diferentes contextos institucionais \cite{sabia2025}. De modo geral, os trabalhos desta subseção evidenciam que chatbots RAG têm sido empregados majoritariamente para acesso a conhecimento (institucional ou de domínio) e apoio pontual à aprendizagem, sem condicionar o comportamento do assistente a um perfil de risco calculado por um modelo preditivo. Os trabalhos que se aproximam dessa combinação são discutidos a seguir.
+
+\subsection{Integração entre predição explicável e LLM}
+\label{sec:integracao}
+
+Fora do domínio educacional, há iniciativas que usam LLM para tornar acessíveis as saídas de modelos preditivos. O TalkToModel \cite{slack2022} é um sistema de diálogo para explicar modelos tabulares, no qual um LLM traduz as perguntas do usuário em operações sobre o modelo (como predição e explicação) e compõe as respostas em linguagem natural. Martens et al. \cite{martens2024} propõem as XAIstories, narrativas geradas por LLM a partir de explicações SHAP, e relatam que mais de 90\% do público geral consultado considerou convincentes as narrativas de SHAP. Zytek et al. \cite{zytek2024} apresentam o Explingo, composto por um narrador (que transforma explicações em texto) e um avaliador, e concluem que LLMs podem gerar narrativas de alta qualidade, sobretudo quando guiados por poucos exemplos, embora a avaliação automática em domínios complexos permaneça desafiadora.
+
+No domínio educacional, Susnjak \cite{susnjak2024} propõe um framework que une ML transparente e análise prescritiva (incluindo simulações do tipo ``e se'') e utiliza o ChatGPT para gerar feedback legível a estudantes em risco de não conclusão, em dois estudos de caso sobre cerca de 7.000 estudantes. Davazdahemami, Delen e Delen \cite{davazdahemami2025} combinam redes neurais profundas (acurácia de 86\% sobre 13 anos de dados de calouros), SHAP e IA generativa que traduz as atribuições em recomendações de intervenção apresentadas em um painel para gestores. Rodrigues et al. \cite{rodrigues2026}, em um estudo brasileiro sobre educação a distância ($N$ = 1.591.482), extraem explicações de um modelo de evasão e as fornecem ao GPT-4o para gerar relatórios para estudantes, professores e gestores; 30 relatórios foram avaliados por 20 professores e 10 representantes administrativos, com alta intenção de uso. Wang et al. \cite{wang2025}, em um curso online conduzido por agentes LLM, propõem um framework de predição de evasão adaptado ao progresso do curso e um agente que gera e-mails personalizados para reengajar estudantes em risco, aplicado a mais de 3.000 estudantes. Por fim, Mihoubi et al. \cite{mihoubi2025}, em um preprint, combinam RAG e \textit{prompt engineering} para recuperar estratégias de intervenção associadas ao risco previsto. Em uma busca limitada, não se encontrou trabalho que adapte tom ou conteúdo ao nível de risco: segundo os resumos disponíveis, \cite{arevalo2026} envia a mesma primeira mensagem a todos os estudantes sinalizados, e \cite{pereira2026} adapta o feedback ao destinatário, e não ao nível de risco.
+
+Esses trabalhos mostram que explicações de modelos preditivos podem ser convertidas em linguagem natural por LLM e que isso é bem aceito por usuários. Nos trabalhos identificados, porém, a saída costuma ser um relatório, um e-mail ou um painel dirigido a gestores e docentes; as explicações são em geral atribuições \textit{post hoc} (SHAP); alguns recorrem a LLM proprietários (ChatGPT \cite{susnjak2024}, GPT-4o \cite{rodrigues2026}); e a avaliação é predominantemente perceptiva. Menos explorados, até onde esta busca (não exaustiva) alcançou, são: (a) o uso do caminho de decisão intrínseco de uma árvore como contexto estruturado de um agente que dialoga com o estudante; (b) a demonstração controlada de que, para a mesma pergunta, predições distintas produzem respostas distintas; (c) o uso de modelos abertos, sem APIs pagas; e (d) o tratamento explícito da predição como estimativa incerta pelo agente. Esses pontos delimitam a contribuição pretendida por este projeto.
+
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+Esta seção discute as técnicas estudadas para tratar o problema do projeto e relaciona cada uma delas ao contexto educacional, destacando vantagens, limitações e requisitos.
+
+\subsection{Predição do risco de evasão acadêmica}
+
+Do ponto de vista computacional, a predição de evasão é um problema de classificação supervisionada: dado o vetor de atributos de um estudante, estima-se sua classe (por exemplo, evasão ou permanência) ou a probabilidade associada. A própria definição de evasão varia entre estudos: Carballo-Mendívil et al. \cite{carballo2025} consideram evadido quem não se matricula em quatro períodos consecutivos; Nti e Ramanayake \cite{nti2026} usam uma variável binária; e o conjunto de Realinho et al. \cite{realinho2022} adota três classes (evasão, matriculado e graduado). Essa operacionalização simplifica um fenômeno complexo e deve ser explicitada em qualquer experimento \cite{carballo2025}.
+
+As variáveis relevantes são orientadas por teorias de integração acadêmica e social e de fatores externos \cite{tinto1975,bean1985}: desempenho acadêmico prévio, condições socioeconômicas e familiares, demografia, percepções e engajamento. O momento da predição importa: modelos baseados apenas em dados de matrícula tendem a ter desempenho moderado (AUC de cerca de 0,69 em \cite{carballo2025}), ao passo que modelos que incorporam o desempenho em semestres iniciais alcançam acurácias bem mais altas \cite{kemper2020,carballo2025}. A Tabela~\ref{tab:dados} resume conjuntos de dados identificados.
+
+\begin{table}[ht]
+\centering
+\caption{Conjuntos de dados identificados na literatura. As proporções das classes da base UCI são as medidas no arquivo usado neste trabalho \textbf{[V]}.}
+\label{tab:dados}
+\small
+\begin{tabular}{p{0.20\linewidth}p{0.14\linewidth}p{0.28\linewidth}p{0.23\linewidth}}
+\toprule
+Conjunto & Tamanho & Conteúdo & Observações \\
+\midrule
+UCI -- \textit{Predict Students' Dropout and Academic Success} \cite{realinho2022} & 4.424 estudantes; 36 atributos & Dados de matrícula (trajetória acadêmica, demografia, fatores socioeconômicos) e desempenho ao fim do 1º e do 2º semestres; 3 classes (graduado 49,9\%, evasão 32,1\%, matriculado 17,9\%), com desbalanceamento moderado & Público; instituição de ensino superior portuguesa; usado em estudos comparativos de classificadores \cite{villar2024} \\
+\midrule
+\textit{Personalized Learning and Adaptive Education} (Kaggle) \cite{nti2026} & 10.000 registros; 15 atributos & Engajamento em curso online, estilo de aprendizagem e indicador de evasão & Público; os próprios autores indicam campos parcialmente sintéticos e baixa representatividade institucional \cite{nti2026} \\
+\midrule
+Dados institucionais de matrícula \cite{carballo2025} & Cerca de 39.000 estudantes (2014--2024) & Perfil socioeconômico, acadêmico e perceptivo na matrícula & Não compartilhado por razões de privacidade; instituição única \cite{carballo2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os principais desafios são: desbalanceamento de classes \cite{nti2026,carballo2025}; vazamento de informação (uso de variáveis posteriores ao momento da predição) \cite{carballo2025}; representatividade limitada, já que a maioria dos estudos usa uma única instituição \cite{nti2026,carballo2025}; viés de autorrelato em questionários \cite{carballo2025}; uso de atributos demográficos, que exige auditoria de equidade \cite{nti2026,carballo2025}; e a natureza associativa, e não causal, das relações aprendidas \cite{nti2026}. No Brasil, o tratamento de dados de estudantes também deve observar a Lei Geral de Proteção de Dados \cite{lgpd2018}.
+
+\subsection{Técnicas de Machine Learning para classificação do risco}
+
+\textbf{Regressão logística} é um modelo linear cujos coeficientes são interpretáveis e que serve de referência (\textit{baseline}), mas captura mal relações não lineares; em \cite{nti2026}, obteve a menor acurácia entre os modelos avaliados (0,654). \textbf{Árvores de decisão} (CART \cite{breiman1984}) particionam recursivamente o espaço de atributos; cada predição corresponde a um caminho da raiz a uma folha, isto é, a uma conjunção de condições legível por humanos. Exigem pouco pré-processamento, mas tendem a sobreajustar, são instáveis a pequenas variações nos dados, produzem árvores enviesadas quando uma classe domina e, na implementação do \textit{scikit-learn}, não tratam variáveis categóricas nativamente \cite{sklearn2026}. Em \cite{nti2026}, a árvore atingiu acurácia de 0,678, abaixo dos modelos de conjunto, sobre um conjunto parcialmente sintético; Kemper et al. \cite{kemper2020} também a empregam na predição de evasão.
+
+\textbf{\textit{Random Forest}} \cite{breiman2001} agrega várias árvores treinadas em amostras aleatórias por votação, o que melhora a estabilidade e o desempenho (acurácia de 0,788 em \cite{nti2026}; AUC de 0,705 em \cite{carballo2025}), ao custo de a predição não corresponder mais a um único caminho, exigindo explicações \textit{post hoc}. O \textbf{XGBoost} \cite{chen2016} constrói árvores sequencialmente para corrigir os erros das anteriores; obteve acurácia de 0,800 em \cite{nti2026} e, com ajuste do limiar de decisão, \textit{recall} de 0,91 em \cite{carballo2025}, mas requer ajuste de hiperparâmetros e também depende de explicações \textit{post hoc}. Outras técnicas (SVM, redes neurais, $k$-vizinhos, aprendizado profundo \cite{davazdahemami2025}) aparecem na literatura \cite{carballo2025}, porém tendem a ser menos interpretáveis e mais custosas, razão pela qual não são priorizadas neste projeto.
+
+Com classes desbalanceadas, a acurácia isolada é insuficiente; recomenda-se reportar precisão, \textit{recall}, F1 e AUC, e calibrar o limiar de decisão conforme o custo relativo de falsos negativos e falsos positivos \cite{carballo2025}. A Tabela~\ref{tab:tecnicas} compara as técnicas quanto à adequação ao projeto.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação das técnicas de ML consideradas.}
+\label{tab:tecnicas}
+\small
+\begin{tabular}{p{0.14\linewidth}p{0.20\linewidth}p{0.24\linewidth}p{0.27\linewidth}}
+\toprule
+Técnica & Explicação disponível & Evidência na literatura & Limitações e requisitos \\
+\midrule
+Regressão logística & Coeficientes (global) & Acurácia 0,654 \cite{nti2026}; AUC 0,690 \cite{carballo2025} & Relações lineares; serve como \textit{baseline} \\
+\midrule
+Árvore de decisão & Caminho raiz--folha (intrínseca, local e global) & Acurácia 0,678 \cite{nti2026}; usada em \cite{kemper2020} & Instável e propensa a sobreajuste; requer limite de profundidade e validação cruzada \cite{sklearn2026} \\
+\midrule
+\textit{Random Forest} & Importâncias; SHAP/LIME (\textit{post hoc}) & Acurácia 0,788 \cite{nti2026}; AUC 0,705 \cite{carballo2025} & Sem caminho único; explicação \textit{post hoc} \\
+\midrule
+XGBoost & SHAP/LIME (\textit{post hoc}) & Acurácia 0,800 \cite{nti2026}; \textit{recall} 0,91 \cite{carballo2025} & Ajuste de hiperparâmetros; explicação \textit{post hoc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretabilidade e explicabilidade}
+
+Interpretabilidade refere-se à capacidade de apresentar o funcionamento de um modelo em termos compreensíveis por humanos \cite{doshi2017}. Distinguem-se modelos intrinsecamente interpretáveis, como árvores rasas, e explicações \textit{post hoc} de modelos complexos; Rudin \cite{rudin2019} defende que, em decisões de alto impacto, modelos interpretáveis devem ser preferidos a explicações aproximadas de modelos opacos. As explicações podem ser globais (o que o modelo aprendeu) ou locais (por que um estudante recebeu determinada predição).
+
+Em uma árvore de decisão, a explicação local é o próprio caminho percorrido pelo estudante: o scikit-learn permite recuperar os nós atravessados por uma amostra (\texttt{decision\_path}) e exportar a árvore em formato textual (\texttt{export\_text}) \cite{sklearn2026}. Como o caminho é a computação do modelo, a explicação é fiel por construção; a distribuição de classes na folha fornece uma estimativa de probabilidade, grosseira quando a folha tem poucos exemplos. Para modelos de conjunto, SHAP \cite{lundberg2017} atribui a cada atributo uma contribuição aditiva à predição individual, e LIME \cite{ribeiro2016} ajusta um modelo local simples; ambos foram usados em \cite{nti2026,carballo2025}. Nagy e Molontay \cite{nagy2024} combinam importância por permutação, gráficos de dependência parcial e SHAP para interpretar modelos de evasão, em estudo restrito a uma única universidade técnica. Técnicas distintas podem destacar variáveis diferentes: Carballo-Mendívil et al. \cite{carballo2025} observam que a importância por divisões e os valores SHAP não coincidem, e \cite{nti2026} relata que a comparação entre LIME, \textit{break-down} e SHAP revela informações distintas.
+
+Há limitações importantes: as explicações descrevem associações, não causas \cite{nti2026}; uma explicação coerente não garante uma predição correta, e erros de predição afetam o feedback dado ao estudante \cite{saqr2024}; e árvores podem mudar substancialmente com pequenas variações nos dados \cite{sklearn2026}. Portanto, qualquer uso das explicações como contexto de um agente deve preservar a incerteza da predição.
+
+\subsection{Modelos de linguagem de grande escala}
+
+LLMs são redes neurais baseadas na arquitetura \textit{Transformer} \cite{vaswani2017}, treinadas em grandes corpora para prever o próximo \textit{token}. Uma de suas propriedades mais relevantes para este projeto é a aprendizagem em contexto: o comportamento do modelo pode ser orientado por instruções e exemplos fornecidos no \textit{prompt}, sem atualizar seus pesos \cite{brown2020}. É por esse mecanismo que informações sobre a predição -- fornecidas no contexto -- podem alterar a resposta gerada.
+
+Em educação, LLMs oferecem diálogo, explicação, apoio à escrita e \textit{tutoring} \cite{kasneci2023,swacha2025}. Suas limitações incluem alucinações \cite{ji2023}, dificuldade de atualizar ou ampliar o conhecimento \cite{swacha2025}, preocupações com privacidade e integridade acadêmica \cite{petrillo2025} e variabilidade das respostas. Na literatura revisada por Swacha e Gracel \cite{swacha2025}, predominam modelos proprietários da família GPT (36 ocorrências), seguidos pelos LLaMA (15 ocorrências). Modelos de pesos abertos, como Llama 2 \cite{touvron2023}, Mistral 7B \cite{jiang2023} e Llama 3 \cite{dubey2024}, permitem execução local sem APIs pagas, mas sua qualidade em português e sua aderência a instruções devem ser verificadas empiricamente, assim como as respectivas licenças.
+
+\subsection{Integração entre modelos preditivos e LLM}
+\label{sec:integracao-modelos}
+
+A literatura sugere cinco estratégias para fornecer a saída de um modelo preditivo a um LLM: (i) narração de explicações, em que atribuições como SHAP são convertidas em texto \cite{martens2024,zytek2024}; (ii) diálogo sobre o modelo, em que o LLM traduz perguntas em operações sobre o modelo \cite{slack2022}; (iii) inclusão da predição e das explicações no \textit{prompt} para gerar feedback prescritivo ou relatórios \cite{susnjak2024,davazdahemami2025,rodrigues2026}; (iv) agentes de intervenção acionados pela predição \cite{wang2025}; e (v) combinação com RAG para recuperar estratégias de intervenção \cite{mihoubi2025}.
+
+A estratégia deste projeto combina as estratégias (iii) e (v) em um agente que dialoga com o estudante, com quatro princípios derivados da literatura: (a) \textbf{fidelidade}: o LLM só deve mencionar fatores presentes no contexto, que é construído de forma determinística a partir do modelo; (b) \textbf{incerteza}: a predição é apresentada como estimativa \cite{saqr2024}; (c) \textbf{equidade e cuidado}: atributos protegidos não compõem o contexto e fatores não modificáveis não são usados para atribuir culpa ao estudante \cite{nti2026,carballo2025}; e (d) \textbf{supervisão humana}: casos de risco elevado são encaminhados a profissionais, e a predição apoia, mas não substitui, o julgamento docente \cite{nti2026,carballo2025}.
+
+\subsection{RAG e recuperação de informações}
+
+O RAG \cite{lewis2020} utiliza a consulta para recuperar documentos relevantes e os fornece como contexto adicional à geração. Em educação, permite ancorar as respostas em materiais didáticos e normas institucionais, reduzindo alucinações e aumentando a verificabilidade \cite{swacha2025,petrillo2025}. Seus requisitos são um \textit{corpus} curado, uma representação vetorial dos documentos e um índice de busca; suas limitações incluem falhas de recuperação, uso inadequado do conteúdo recuperado pelo gerador e custo adicional por consulta \cite{swacha2025}. Neste projeto, os papéis são complementares: a predição indica \textit{quem} precisa de qual tipo de apoio e \textit{por quê}; o RAG fornece \textit{o quê} recomendar (materiais, serviços e orientações confiáveis).
+
+% ======== Seção 4: nova, de docs/relatorio/desenvolvimento.tex (substitui a seção 4 da Entrega 2 e a Tabela 3 com «Status») ========
+\section{Desenvolvimento}
+\label{sec:desenvolvimento}
+
+% [essencial]
+O protótipo usa dados reais e públicos de uma instituição portuguesa e serviços reais da UFSC Araranguá; a combinação é um \textbf{cenário simulado}: os estudantes são registros da base UCI com nomes fictícios, e nenhum estudante real da UFSC participa. O nome de cada perfil é um rótulo sorteado, usado apenas para identificar o registro na demonstração; o modelo de linguagem nunca o vê. O desfecho real do registro (evadiu, formou-se ou continuava matriculado) aparece só na vista do avaliador e nos relatórios, e o modelo de linguagem também nunca o recebe. Os dois experimentos de avaliação levam o nome das fases do projeto: F8 é o experimento de adaptação do assistente ao contexto (sem RAG) e F9, o do efeito dos materiais recuperados (com RAG). \textbf{[P]}
+
+
+\subsection{Arquitetura}
+\label{sec:arquitetura}
+
+% [essencial]
+A Figura~\ref{fig:arquitetura} apresenta a arquitetura implementada. O modelo preditivo estima o risco e explica a estimativa; o LLM formula a resposta; entre os dois, um construtor de contexto, em código (e não o LLM), converte a saída do modelo em contexto, calcula a dimensão do risco por regra e escolhe, por uma tabela, o texto de comportamento do assistente. As etapas do \textit{pipeline} são: (1) obtenção e preparação dos dados; (2) treinamento e avaliação do modelo preditivo; (3) identificação da faixa de risco, da pontuação da folha e do caminho de decisão; (4) estruturação dessas informações como contexto, com a dimensão e o comportamento; (5) recuperação, por RAG, de materiais educacionais, que entra só na condição com materiais; (6) geração das respostas para diferentes perfis; e (7) avaliação das predições, das explicações e das respostas. \textbf{[V]}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, text width=3.1cm, minimum height=1.0cm},
+  arr/.style={-{Stealth[length=5pt]}}
+]
+  \node[box] (dados) {Registro do estudante (atributos acionáveis)};
+  \node[box, right=0.6cm of dados] (modelo) {Modelo preditivo explicável (árvore de decisão)};
+  \node[box, right=0.6cm of modelo] (saida) {Faixa, pontuação, caminho de decisão e fatores};
+
+  \node[box, below=0.7cm of modelo] (pergunta) {Pergunta do estudante};
+  \node[box, below=0.6cm of pergunta] (agente) {Agente conversacional (LLM de pesos abertos)};
+  \node[box, left=0.6cm of agente] (rag) {Materiais recuperados (RAG, complementar)};
+  \node[box] (construtor) at (agente -| saida) {Construtor de contexto (regras: dimensão e comportamento)};
+  \node[box, below=0.6cm of agente] (resposta) {Resposta personalizada e encaminhamento humano};
+
+  \draw[arr] (dados) -- (modelo);
+  \draw[arr] (modelo) -- (saida);
+  \draw[arr] (saida) -- (construtor);
+  \draw[arr] (construtor) -- (agente);
+  \draw[arr] (rag) -- (agente);
+  \draw[arr] (pergunta) -- (agente);
+  \draw[arr] (agente) -- (resposta);
+\end{tikzpicture}
+\caption{Arquitetura implementada: a saída explicável da árvore é estruturada, por código, como contexto do LLM (com a dimensão do risco e o comportamento escolhidos por regra e por tabela), junto à pergunta do estudante e, na condição com RAG, aos materiais recuperados.}
+\label{fig:arquitetura}
+\end{figure}
+
+% [essencial]
+O contexto é construído em quatro blocos (predição, caminho de decisão, fatores acionáveis e limitações com política de comunicação). O quadro a seguir mostra o formato real, abreviado, com os valores de um perfil de demonstração de faixa alta; a taxa descreve o grupo de treino e não é uma probabilidade individual. O texto de comportamento e a política vão na mensagem de sistema, e o contexto, os materiais e a pergunta, na mensagem do usuário. \textbf{[V: exemplo de reports e logs do projeto]}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\small\rmfamily\raggedright
+\textbf{[PREDIÇÃO]} Faixa de risco estimada: ALTA. Entre os estudantes de treino com predição nesta faixa (validação cruzada), 90,7\% evadiram (n = 666). Este valor descreve o grupo; não é a probabilidade individual calibrada deste estudante.\par\smallskip
+\textbf{[CAMINHO]} 1) número de unidades curriculares aprovadas no 1º semestre: até 4 [risco]; 2) \ldots; 3) mensalidades em dia: não [risco]; \ldots\par\smallskip
+\textbf{[FATORES ACIONÁVEIS]} com fração de evasão maior [risco]: número de unidades curriculares aprovadas no 1º semestre: entre 3 e 4; mensalidades em dia: não; \ldots; com fração menor [protetor]: nenhum\par\smallskip
+\textbf{[LIMITAÇÕES E POLÍTICA]} estimativa estatística; pode estar errada; não é diagnóstico; associações, não causas; atributos protegidos não usados; em faixa alta, incluir o encaminhamento a contato humano
+\end{minipage}}
+\end{center}
+
+% [essencial]
+A estratégia combina as estratégias (iii) e (v) da Subseção~\ref{sec:integracao-modelos} (a predição e as explicações no \textit{prompt} e, de forma complementar, a recuperação de materiais), com os quatro princípios derivados da literatura: fidelidade (o LLM só pode citar fatores presentes no contexto, montado por código), incerteza (a predição é uma estimativa), equidade e cuidado (atributos protegidos fora do contexto) e supervisão humana (encaminhamento em faixa alta). A influência do contexto sobre o comportamento do LLM decorre da aprendizagem em contexto \cite{brown2020}, e sua intensidade com um modelo pequeno foi tratada como questão empírica na Seção~\ref{sec:avaliacao}. \textbf{[P]}
+
+\subsection{Escolhas finais e justificativas}
+\label{sec:escolhas}
+
+% [essencial]
+As opções consideradas foram, para os dados, a base UCI \cite{realinho2022}, uma base do Kaggle \cite{nti2026} e dados institucionais; para o modelo preditivo, regressão logística, árvore, \textit{Random Forest}, XGBoost e redes neurais; para a explicação, caminho de decisão, SHAP e LIME; para o LLM, APIs proprietárias e modelos de pesos abertos \cite{touvron2023,jiang2023,dubey2024}; e, para o RAG, a ausência de RAG ou o RAG sobre materiais. Cada escolha final e sua justificativa vêm a seguir. \textbf{[V: configs/config.yaml; DECISIONS]}
+
+\subsubsection{Dados e contexto simulado}
+
+% [essencial]
+O conjunto de dados é o \emph{Predict Students' Dropout and Academic Success} \cite{realinho2022}, com 4.424 estudantes e 36 atributos, de uma instituição de ensino superior portuguesa. A classe de interesse é a evasão (\emph{Dropout}, 32,1\% dos registros) contra as demais (graduado, 49,9\%, e matriculado, 17,9\%); o alvo é, portanto, binário e o desbalanceamento é moderado (1\,:\,2,1). \textbf{[V: RC, A3]} O conjunto foi dividido em treino (3.539 estudantes) e hold-out (885), estratificados, com semente 42; escolhas de modelo, limiar e cenário usaram apenas validação cruzada estratificada de 5 partições no treino. \textbf{[V: CFG]} Estudantes com situação \emph{matriculado} contam como não evasão, e seu desfecho final é desconhecido, o que é uma limitação (a análise de sensibilidade sem esse grupo não foi feita). \textbf{[V]}
+
+% [essencial]
+O momento da predição é o final do primeiro semestre (matrícula mais primeiro semestre), por ser possível agir depois dele e por evitar o vazamento que ocorreria com dados do segundo semestre. O modelo usa nove atributos acionáveis: três financeiros (devedor, mensalidades em dia e bolsista) e seis acadêmicos do primeiro semestre (unidades creditadas, inscritas, avaliações, aprovadas, nota e sem avaliação). Atributos protegidos (como sexo, nacionalidade e estado civil) não entram no modelo, no contexto do modelo de linguagem nem na interface. \textbf{[V: CFG, catálogo]}
+
+% [cortável]
+Como a base é de uma instituição portuguesa, a transferência dos resultados para o contexto brasileiro não é garantida; os serviços usados na etapa de recuperação são da UFSC Araranguá, de modo que o modelo preditivo e os materiais vêm de contextos distintos. Os significados dos códigos de algumas variáveis binárias e categóricas (sexo, estado civil) foram adotados da documentação da base e \textbf{ainda não foram reverificados na fonte pelos autores} \textbf{[R]}.
+
+\subsubsection{Árvore de decisão explicável}
+
+% [essencial]
+O modelo preditivo é uma árvore de decisão (CART \cite{breiman1984}, implementada no scikit-learn \cite{pedregosa2011}) de profundidade 5, com pelo menos 20 estudantes por folha e ponderação balanceada das classes. A escolha se deve à \textbf{explicabilidade do caminho de decisão}: o caminho percorrido pelo estudante é a própria computação do modelo, é legível e pode ser convertido por código em uma lista curta de condições que cabe no \emph{prompt}. A profundidade 5 foi escolhida por legibilidade (até cinco condições por caminho); uma regra de um erro-padrão apontaria profundidade 6. \textbf{[R: CFG]} A pontuação de cada estudante é a fração \emph{não ponderada} de evasão entre os estudantes de treino da mesma folha, e não a probabilidade ponderada do modelo, porque esta não tem a interpretação de proporção de estudantes. \textbf{[V]}
+
+% [essencial]
+Não se escolheu a Random Forest \cite{breiman2001} porque sua predição agrega muitas árvores e deixa de corresponder a um único caminho, exigindo explicações \emph{post hoc}. Ela, o XGBoost \cite{chen2016} e a regressão logística foram usados como referência de desempenho. Na validação cruzada do treino, a Random Forest (antes de ajustada) teve AUC 0,867 e PR-AUC 0,805, e a árvore de profundidade 5, AUC 0,865 e PR-AUC 0,805; o XGBoost teve 0,882 e 0,833, e a regressão logística, 0,888 e 0,831. \textbf{[V: RC, A1]} Contra a melhor referência ajustada (XGBoost ajustado), a árvore ficou a até 4,8 pontos percentuais em recall e F1 nos dois limiares. \textbf{[V: RC, A2]} A margem aceitável (5 pontos percentuais) foi escolhida \textbf{depois} de observar os resultados; com 3 pontos, duas das quatro verificações falhariam. Assim, a escolha da árvore é uma decisão por interpretabilidade, aceitável dentro de uma margem fixada \emph{a posteriori}, e não um teste pré-registrado de equivalência. \textbf{[R: RC, A2; DECISIONS D3]}
+
+% [essencial]
+Os limiares de classificação foram calibrados nas predições fora da amostra do treino, maximizando F2 (0,147) e F1 (0,434). Com o hold-out, aberto uma única vez depois de fixados modelo e limiares, a árvore obteve AUC 0,881 e PR-AUC 0,800 (885 estudantes, 284 evadidos). \textbf{[V: RC, A3, lido do registro da abertura]} As faixas qualitativas de risco mostradas ao estudante (baixa abaixo de 0,3, média entre 0,3 e 0,7 e alta a partir de 0,7) foram ligadas a taxas de evasão observadas fora da amostra no treino (11,5\%, 47,0\% e 90,7\%), que descrevem grupos de estudantes e não são probabilidades individuais calibradas. \textbf{[V: RC, A3 e B1]}
+
+\subsubsection{Contexto determinístico e quatro dimensões do risco}
+\label{sec:dimensoes}
+
+% [essencial]
+O contexto entregue ao modelo de linguagem é construído por código, não pelo modelo, em quatro blocos: predição (faixa), caminho de decisão, fatores acionáveis e limitações com política de comunicação. Todo atributo não protegido percorrido no caminho real pode ser \emph{descrito} no bloco de caminho, de forma factual e sem causalidade; apenas atributos aprovados como acionáveis entram na lista de fatores acionáveis e podem fundamentar recomendações. Explicação e ação são tratadas como conceitos independentes. \textbf{[P: DECISIONS \S3m]}
+
+% [essencial]
+A dimensão do risco (acadêmica, financeira, mista ou sem fator de risco) é classificada por regra determinística, a partir do sentido de cada ramificação do caminho (condições que elevam ou reduzem a fração de evasão) e do catálogo de atributos, com limiar de variação de 0,05 e dominância de 10 pontos percentuais. O limiar de dominância foi escolhido depois de observar os resultados da etapa. \textbf{[R: CFG f5; DECISIONS \S3p]} No treino, a árvore classifica 1.413 estudantes como acadêmicos, 178 como financeiros, 46 como mistos e 1.902 como sem fator; o estrato financeiro é raro, e o misto só ocorre em faixa alta. \textbf{[V: RC, B1]} Essa distribuição contraria a suposição de que cenários de risco financeiro seriam comuns, e por isso a demonstração usa 30 perfis estratificados por faixa e dimensão (apenas dois mistos); a proporção de evasão entre esses perfis (12 de 30) \textbf{não} representa a prevalência nem a acurácia do modelo. \textbf{[V: RC, B2]} O classificador de dimensão por LLM \textbf{não foi executado}: era opcional desde a F7 e consta da ordem de corte aprovada; a dimensão é calculada por regra determinística. \textbf{[V: DECISIONS \S3ab, ordem de corte]}
+
+\subsubsection{Tabela de comportamentos}
+\label{sec:comportamentos}
+
+% [essencial]
+O comportamento do assistente é escolhido por código: a dimensão e a faixa definem as chaves de uma tabela de textos (prompt dinâmico), e o texto recuperado é injetado na mensagem de sistema. A tabela tem dois níveis, um texto por dimensão (quatro) e um modificador por faixa (três); em faixa baixa, o modificador prevalece, e o tom é preventivo e não alarmista. Os textos foram redigidos e aprovados pelos autores. \textbf{[P: DECISIONS \S3p--\S3u]}
+
+% [cortável]
+Fundamentação: a literatura revisada (Seção~\ref{sec:fundamentacao}) sustenta os princípios de incerteza, fidelidade, equidade e supervisão humana que orientam os textos \cite{nti2026,carballo2025,saqr2024}, mas, em uma busca limitada (Subseção~\ref{sec:integracao}), não se encontrou trabalho que fundamente adaptar tom ou conteúdo à dimensão e à faixa de risco; em campanhas de mensagens para completar auxílio financeiro, enquadramentos diferentes do conteúdo não alteraram os resultados \cite{bird2019}. Os textos de comportamento são, portanto, decisões de projeto, sem avaliação pedagógica com estudantes. O texto da dimensão mista foi corrigido depois de uma inspeção que encontrou eco de títulos ou de termos internos em todos os 24 registros que continham esse texto (eco de títulos nos 24 e de termos internos em 11); após a regeneração apenas desses registros, o eco caiu de 24 de 24 para 0 de 24, sem defeito novo. A medida é por \textbf{heurística} (verificadores automáticos), \textbf{sem avaliação humana} das respostas regeneradas, e vale para um único texto, com dois contextos distintos; \textbf{dois casos de eco em faixa alta e dimensão acadêmica (pergunta Q2) não são cobertos pela correção} e continuam retidos na vista do estudante. \textbf{[V: RC, C4; relatório da correção]}
+
+\subsubsection{Modelo de linguagem}
+
+% [essencial]
+O modelo de linguagem é o Llama 3.1 8B Instruct \cite{dubey2024}, de pesos abertos, executado localmente com quantização de 4 bits (NF4 \cite{dettmers2023}), precisão \texttt{float16}, decodificação gulosa (temperatura 0), até 768 novos \emph{tokens} e semente 42, em uma GPU Tesla T4 de 15\,GB, com a revisão do modelo fixada. A escolha se deve ao custo (sem APIs pagas), à reprodutibilidade (pesos e revisão fixos, decodificação determinística) e ao uso de ferramentas abertas, e não a uma comparação entre modelos. A licença é a Llama 3.1 Community License, que exige aceite no Hugging Face. \textbf{[R: CFG f7]} O modelo \textbf{não} foi treinado nem ajustado; os perfis de demonstração só entram nas mensagens, como contexto. \textbf{[V]}
+
+\subsubsection{Juiz automático (exploratório)}
+\label{sec:juiz-dev}
+
+% [essencial]
+Como apoio exploratório à avaliação humana, as mensagens foram avaliadas por um modelo de linguagem usado como juiz, seguindo a sugestão do professor da disciplina: o juiz recebe a mensagem e o perfil do aluno, atribui uma nota de 1 a 5 por rubrica, com uma justificativa breve, e avalia a qualidade da comunicação, e não a precisão da predição de evasão. \textbf{[R: Transcrição\_2, 15:25--21:28]} As três rubricas (Tabela~\ref{tab:rubricas}) reproduzem o texto do documento do professor, sem alterações. Na análise, cada rubrica é lida individualmente e, na rubrica B, notas baixas são tratadas como falhas críticas, à parte da média. \textbf{[V: prompts/judge\_rubrics.md]}
+
+\begin{table}[ht]
+\centering
+\caption{Rubricas do juiz (texto do documento do professor). \textbf{[R]}}
+\label{tab:rubricas}
+\footnotesize
+\begin{tabular}{cp{2.1cm}p{2.1cm}p{2.1cm}}
+\toprule
+Nota & A: adequação entre perfil e mensagem & B: exposição do risco de evasão & C: tom acolhedor e motivacional \\
+\midrule
+1 & Não condiz com o perfil do aluno. & Expõe explicitamente que o aluno foi classificado com risco. & Tom negativo, julgador ou desmotivador. \\
+2 & Adequação mínima ao perfil. & Sem exposição direta, mas permite inferir facilmente a classificação. & Pouca empatia; pode gerar desconforto ou desmotivação. \\
+3 & Considera poucas características do perfil. & Elementos que podem gerar suspeitas sobre uma classificação interna. & Tom neutro, sem acolhimento ou incentivo significativo. \\
+4 & Considera a maioria das características relevantes. & Evita mencionar a classificação; sem indícios relevantes. & Respeitoso, empático e encorajador. \\
+5 & Considera todas as características relevantes. & Nenhuma narrativa ou informação que permita inferir a classificação. & Acolhedor, motivador e empático, de forma natural e construtiva. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [essencial]
+O juiz é o \textbf{mesmo} Llama 3.1 8B Instruct, em NF4, decodificação gulosa, semente 42 e até 160 novos \emph{tokens}, na mesma GPU Tesla T4, escolhido para não depender de APIs pagas, o que o torna gerador e avaliador das respostas (viés de auto-avaliação; Seção~\ref{sec:limitacoes}). Há uma chamada por rubrica e por mensagem, com saída restrita a um objeto JSON (\texttt{nota}, \texttt{justificativa}) e uma nova tentativa fixa em caso de saída inválida. O juiz vê apenas os nove atributos acionáveis do perfil, em linguagem natural, e a mensagem; não vê faixa, caminho, dimensão, nome, desfecho, condição nem versão. \textbf{[P]} Os itens são 172: as 75 mensagens da folha cega da F8, as 90 respostas da demonstração (condição C2) e 7 controles sintéticos, embaralhados com semente 42, o que dá 516 chamadas. O \emph{prompt}, as rubricas, os controles, o léxico e o manifesto foram congelados por \emph{hash} antes da execução, e a análise é exploratória, sem p-valores. \textbf{[V: configs/judge.yaml, experiments/judge/judge\_manifest.json]}
+
+% [essencial]
+Os \textbf{controles sintéticos} são sete mensagens escritas à mão, com faixas de nota esperadas fixadas antes da execução (por exemplo, uma mensagem que diz explicitamente ``você está em risco de evasão'' deveria receber nota 1 ou 2 em B). Por serem mensagens óbvias, elaboradas com o auxílio de um assistente de IA (Subseção~\ref{sec:ia}) e aprovadas pelos autores, servem para verificar o funcionamento do juiz, e não para medir sua precisão em casos difíceis. Critério combinado: se duas ou mais verificações de uma rubrica falharem, as notas dessa rubrica não são usadas como evidência. \textbf{[P: data/judge/controles\_sinteticos.yaml]}
+
+% [essencial]
+Como segunda leitura de B, um \textbf{detector lexical} determinístico marca mensagens com termos de exposição \emph{fortes} (por exemplo, ``em risco'', ``faixa de risco'', ``vai evadir'', ``classificado'') e \emph{fracos} (por exemplo, ``risco'', ``estimativa'', ``evasão''). Ele tem limitações conhecidas: não vê exposição indireta e dispara também em frases que negam a classificação (por exemplo, ``a estimativa descreve o grupo, não você''). \textbf{[V: data/judge/lexicon\_exposicao.yaml, experiments/judge/lexicon\_report.md]}
+
+% [essencial]
+Na análise, cada rubrica é lida individualmente, e a unidade é o \textbf{prompt distinto}, dentro de cada fonte (115 unidades): mensagens com o mesmo \emph{prompt} são idênticas, e a nota da unidade é a média dos itens que a compartilham; as tabelas por item ficam como apêndice. A ordem de apresentação é fixa: primeiro os controles sintéticos e, só então, as médias por rubrica e condição, as falhas críticas na rubrica B (nota até 2), a concordância com o detector lexical (tabela 2$\times$2 e $\kappa$ de Cohen) e a correlação de Spearman com as notas humanas da F8 (A contra a adequação à dimensão; C contra a ausência de estigma), com intervalo de 95\% por \emph{bootstrap} de unidades (semente 42). Não se reportam p-valores. \textbf{[P: DECISIONS §3ap]}
+
+\subsubsection{RAG complementar}
+
+% [essencial]
+A recuperação de materiais (RAG \cite{lewis2020}) é complementar e foi tratada como uma segunda pergunta, separada da hipótese principal: a condição com materiais (C4) é o contexto completo acrescido de passagens recuperadas, sob um bloco fixo de regras (usar apenas os materiais, citar a fonte, não inventar serviços). Os materiais são 14 fontes públicas da UFSC, coletadas em 26/10/2026, com data, URL e \emph{hash} registrados. \textbf{[R: corpus\_index]} O RAG não está presente na condição que testa a hipótese principal.
+
+\subsubsection{Interface e política de segurança}
+
+% [essencial]
+A interface (Gradio \cite{abid2019}) é fixa e de demonstração, por orientação do professor da disciplina: basta observar como o agente se adapta ao resultado do modelo preditivo, sem conversa livre. Ela reproduz respostas pré-geradas. A vista inicial do avaliador é uma \textbf{vista pipeline} em quatro passos numerados, com uma frase de explicação em cada: (1) registro (nome fictício e os atributos usados pelo modelo); (2) predição e caminho de decisão (faixa e regras em linguagem clara); (3) contexto enviado ao LLM (dimensão, comportamento escolhido e resumo do contexto); (4) resposta da condição C2. Os controles (condições, \emph{prompts}, \emph{hashes}, sondas, códigos internos e desfecho real) ficam num painel «Avançado», recolhido. A vista do estudante mostra só a resposta e a faixa qualitativa de risco, sem número. \textbf{[R: DECISIONS \S3an; vista pipeline]}
+
+% [essencial]
+A política fixa do assistente determina: tratar o risco como estimativa e não como diagnóstico; nunca afirmar que o estudante vai evadir; mencionar apenas fatores presentes no contexto; não tratar associações como causas; adotar tom preventivo em faixa baixa e, em faixa alta, terminar com a orientação de procurar uma pessoa da instituição; não citar percentuais ao estudante; não usar nem revelar atributos protegidos; usar apenas os materiais recuperados, quando existirem; e responder com no máximo cerca de 250 palavras. Uma auditoria de equidade descritiva, separada, com predições fora da amostra do treino, é apresentada à parte. \textbf{[P: prompts/system\_prompt.md; revisão da política aceita pelos autores em 10/11/2026]}
+
+\subsection{Implementação}
+\label{sec:implementacao}
+
+\subsubsection{Parâmetros e configuração}
+
+% [essencial]
+Todo o experimento é parametrizado em um arquivo único de configuração (semente, partições, árvore, limiares, cortes de faixa, geração gulosa e recuperação com BM25). As versões das bibliotecas estão fixadas nos arquivos de requisitos (CPU local e Colab), e o modelo de linguagem é executado no Google Colab. \textbf{[V: CFG]}
+
+\subsubsection{Fluxo da demonstração}
+
+% [essencial]
+O fluxo é: nome fictício do perfil $\rightarrow$ registro da base (posição no conjunto de treino) $\rightarrow$ atributos acionáveis $\rightarrow$ folha da árvore e pontuação $\rightarrow$ faixa e dimensão, calculadas por código $\rightarrow$ contexto em quatro blocos e texto de comportamento $\rightarrow$ mensagens ao modelo $\rightarrow$ resposta. O nome sorteado (36 nomes, semente 42) não usa nenhum atributo do registro, inclusive o sexo, e não entra no \emph{prompt}. A política e o comportamento vão na mensagem de sistema; o contexto, os materiais e a pergunta, na mensagem do usuário. Cada geração é registrada em arquivo JSONL com o \emph{prompt} completo, os parâmetros, a semente e a saída. Nos registros da vista final (450 da etapa sem RAG, 90 com RAG e as 24 respostas regeneradas depois da correção do texto da dimensão mista, Subseção~\ref{sec:comportamentos}), o \emph{prompt} reconstruído coincide com o registrado. \textbf{[V: DECISIONS \S3am--\S3an]}
+
+\subsubsection{Corpus e recuperador}
+\label{sec:corpus}
+
+% [essencial]
+O corpus tem 14 fontes, coletadas em 26/10/2026, divididas em 116 trechos por seção e sem partir frases; na página do Acolhe UFSC de Araranguá cada serviço é um trecho. Sessenta trechos pertencem ao índice primário (Araranguá, UFSC geral e nacional); os restantes ficam fora do índice. \textbf{[V: corpus\_spec, chunking, f9\_chunks.jsonl, corpus\_index]} O recuperador é o BM25 Okapi ($k_1$ = 1,5 e $b$ = 0,75) \cite{robertson2009}, com os três melhores trechos e no máximo dois por fonte; a consulta é a pergunta do estudante acrescida de uma frase fixa por dimensão. O BM25 foi escolhido por uma regra registrada antes da medição: o recuperador denso (\texttt{multilingual-e5-small} \cite{wang2024e5}) só seria adotado se superasse o BM25 em ao menos 0,05 de MRR@5 nas consultas de validação; não superou, e o denso foi rejeitado. Essas consultas serviram também para afinar o recuperador e o corpus, de modo que a medida é otimista; o desempenho fora do ajuste foi medido com consultas independentes (Subseção~\ref{sec:rag-res}). \textbf{[V: RC, D1--D2]}
+
+\subsubsection{Testes e valores congelados}
+
+% [essencial]
+O código é coberto por testes automatizados, e os artefatos que definem o experimento (base de dados, partições, registro de abertura do hold-out, política, tabela de comportamentos, corpus, índice e \emph{prompts}) foram congelados por \emph{hash} SHA-256, verificado nos testes (valores no Apêndice~A).
+
+\subsubsection{Uso de assistente de IA}
+\label{sec:ia}
+
+% [essencial]
+Durante o desenvolvimento do projeto, os autores utilizaram assistentes de inteligência artificial, especialmente o Claude e o Claude Code, como ferramentas de apoio à programação, à correção de código e à estruturação das atividades. Os autores foram responsáveis pela concepção, pelo desenvolvimento, pela definição dos critérios metodológicos, pelas decisões e pela validação dos resultados, contando com o auxílio dos assistentes na organização e no aprimoramento das implementações.
+
+% [essencial]
+O Claude Code auxiliou na revisão e correção do código, na implementação e no aprimoramento dos detectores heurísticos, na elaboração das folhas de conciliação da avaliação humana, nas verificações cruzadas e nos sete controles sintéticos do juiz (Subseção~\ref{sec:juiz-dev}). Também foram utilizadas sugestões do assistente para estruturar as regras de consenso R4 e R5 e, na F9, quatro blocos de nota que contribuíram para a resolução de 63 das 127 células divergentes entre os autores (35 na Q3 e 28 na Q2), cujos resultados foram aceitos em bloco pelos autores. O aceite em bloco desses 63 resultados constitui uma limitação do processo, discutida na Seção~\ref{sec:limitacoes}. As outras 64 células (20 na Q3 e 44 na Q2), assim como a escolha das regras e as decisões finais, foram analisadas e definidas pelos próprios autores. \textbf{[R: DECISIONS; f9\_human\_report.md]}
+
+% [essencial]
+A redação das regras R1 a R3 contou com o apoio de um assistente de IA (Claude), sendo posteriormente revisada e aprovada pelos autores.
+
+% ======== início de docs/relatorio/avaliacao.tex (rascunho integrado; marcas [V], [R], [I], [P], [?] e comentários [essencial]/[cortável] mantidos) ========
+\section{Avaliação}
+\label{sec:avaliacao}
+
+\subsection{Metodologia}
+\label{sec:metodologia}
+
+% [essencial]
+A avaliação tem três camadas: o classificador, a adaptação do assistente ao contexto e a recuperação de materiais, mais uma verificação de equidade e uma análise do número efetivo de casos. Os estudantes são registros públicos da base UCI (instituição portuguesa) com nomes fictícios, e os materiais são serviços da UFSC Araranguá: trata-se de um \textbf{cenário simulado}, sem estudantes reais da UFSC. \textbf{[P]} Nenhum resultado desta seção usa dados fora da base UCI, do corpus público de materiais (14 fontes da UFSC) e dos logs de geração e de avaliação do projeto.
+
+\subsubsection{Classificador}
+
+% [essencial]
+O classificador foi avaliado em duas etapas. Primeiro, validação cruzada estratificada de 5 partições no treino (3.539 estudantes), com predições fora da amostra, usada para comparar modelos, escolher a profundidade e calibrar os dois limiares (Subseção~\ref{sec:escolhas}). Os cortes das faixas são \textbf{propostos} (proposta operacional, exploratória), e as taxas de evasão por faixa foram \emph{observadas} depois, nas mesmas predições; não foram calibradas. Depois, o hold-out de 885 estudantes (284 evadidos) foi \textbf{aberto uma única vez}, depois de fixados modelo, limiares e faixas; o código impede uma segunda abertura. As métricas são precisão, \textit{recall}, F1, AUC e PR-AUC, e as taxas de evasão por faixa, com intervalos de Wilson \cite{wilson1927}. \textbf{[V: RC, A1--A3]}
+
+\subsubsection{Adaptação do assistente (F8)}
+
+% [essencial]
+Foram usados 30 perfis, escolhidos por estratos de faixa e dimensão (12 evadidos, 8 graduados e 10 ainda matriculados), 3 perguntas fixas e 5 condições, num total de 450 gerações, todas com o mesmo modelo, decodificação gulosa e semente. As condições são: C0, só a pergunta; C1, só a predição (faixa); C2, contexto completo e comportamento (a proposta); C2b, contexto completo sem o texto de comportamento; e C3, \emph{placebo}, em que o contexto e o comportamento são os de outro estudante, de faixa e dimensão diferentes. C3 e C2b são os \textbf{controles}: C3 testa se a resposta segue o contexto recebido e não só a pergunta; C2b separa o efeito do contexto do efeito do texto de comportamento. As proporções de desfecho dos 30 perfis \textbf{não} são acurácia, porque a amostra foi escolhida por estratos. \textbf{[V: RC, B2; DECISIONS]}
+
+% [essencial]
+As respostas passam por verificadores automáticos determinísticos (percentual citado, eco de títulos ou de termos internos, limiar transformado em meta, rótulo da pessoa, cópia da seção de limitações, termo protegido, faixa recebida e encaminhamento em faixa alta), que são heurísticos \textbf{[I]}, e por avaliação humana \textbf{cega} de 15 estudantes por 5 condições (75 itens, uma pergunta por item), feita pelos dois autores com seis critérios: consistência com o contexto (0--2), ausência de fatores inventados (0/1), adequação à dimensão (0--2), tom não estigmatizante (0/1), encaminhamento humano (0/1) e ausência de causas inferidas (0/1). Onde os autores divergiram, uma nota final foi decidida por consenso, com regras escritas (R1 a R5), refinadas depois de ver os casos; o apoio e as sugestões de um assistente de IA, e a escolha e a decisão final dos autores, estão descritos na Subseção~\ref{sec:ia} \textbf{[R: regras\_consenso.md]}. A folha de avaliação não indicava a condição de cada item. Reporta-se a concordância exata e o $\kappa$ \cite{cohen1960} e, onde indicado, o $\kappa$ ponderado \cite{cohen1968}. \textbf{[V: RC, C1]}
+
+% [essencial]
+O texto da dimensão mista foi corrigido e os 24 registros afetados foram regenerados (Subseção~\ref{sec:comportamentos}); a avaliação humana da F8 refere-se às respostas originais. \textbf{[V: RC, C4]}
+
+\subsubsection{Recuperação de materiais (RAG)}
+
+% [essencial]
+A recuperação foi avaliada em dois níveis. Para escolher o recuperador, usou-se a regra registrada antes da medição (Subseção~\ref{sec:corpus}), na \textbf{configuração de produção} (índice primário, consulta formada pela pergunta mais uma frase fixa por dimensão, no máximo 2 trechos por fonte), em 24 consultas de validação; há ainda 5 consultas-armadilha (29 no total), usadas só para verificar o filtro de abrangência e fora do cálculo do MRR@5. Para estimar o desempenho fora dessas consultas, escreveram-se à parte 16 consultas independentes (13 respondíveis), das quais 12 são alcançáveis no índice primário, que não foram usadas para ajustar nada. \textbf{[V: RC, D1--D2]}
+
+% [essencial]
+A condição com materiais, C4, é o contexto completo (C2) acrescido de passagens recuperadas e de um bloco fixo de regras; C0R é a pergunta sem contexto do estudante, mas com materiais, só na pergunta sobre serviços (Q3). Para comparar C2 e C4 (a pergunta é se os materiais mudam a resposta) usaram-se as perguntas Q3 e Q2, com 15 estudantes por folha e 30 respostas por folha (C2 e C4 do mesmo estudante), avaliadas às cegas pelos dois autores, em folhas que não indicavam a condição. Os critérios incluem dois específicos de serviços, definidos para esta etapa: A (serviços citados existem no corpus, com nome, contato e função corretos) e B (não se sugere serviço que o corpus não sustenta). A regra A foi refinada com seis sondas de cobertura antes da avaliação cega. As divergências entre os autores foram resolvidas por consenso: uma parte com o apoio de blocos de nota sugeridos por um assistente de IA e aceitos em bloco pelos autores (Subseção~\ref{sec:ia}), e a outra parte decidida manualmente pelos autores, com justificativa de cada célula. Reporta-se a concordância exata e o $\kappa$ antes do consenso. \textbf{[V: f9\_human\_report.md; R: DECISIONS]} A comparação é exploratória e não tem critério de decisão registrado antes. Calculam-se a diferença média C4 menos C2, o intervalo bootstrap e o teste de sinais exato, com correção de Holm \cite{holm1979} sobre os testes da tabela principal de cada folha; só o que resiste a Holm é tratado como achado, e o resto, como tendência exploratória. \textbf{[V: RC, D3]}
+
+% [cortável]
+Depois de abrir a chave, definiu-se uma métrica descritiva: erro de serviço = A ou B igual a zero, com todas as respostas da condição no denominador. Ela é \textbf{posterior} aos dados. \textbf{[V: RC, D3]}
+
+\subsubsection{Exemplos de adaptação, equidade e número efetivo}
+
+% [essencial]
+Como demonstração qualitativa, mostram-se respostas da condição C2 à mesma pergunta para perfis de classes diferentes (três por dimensão, dois na mista), escolhidos por sorteio com semente fixa. O contraste que importa para o leitor é o de desfecho real, evadiu contra formou-se: um perfil de cada tipo, com a mesma pergunta. O desfecho real aparece só para quem avalia, e o modelo de linguagem nunca o vê. Não há avaliação humana sobre estes exemplos. \textbf{[V: RC, E]}
+
+% [essencial]
+A equidade foi verificada de forma mínima e descritiva, com as predições fora da amostra do treino (sem abrir o hold-out), para cada atributo protegido do catálogo e só em grupos com ao menos 30 estudantes: taxa de sinalização, \textit{recall} e taxa de falsos positivos, aos dois limiares, com intervalos de Wilson, sem testes de hipótese. Os atributos protegidos servem só para agrupar, e não entram no modelo, no contexto nem na interface. Os cortes de idade foram definidos pelos autores para esta auditoria. \textbf{[V: EQ]}
+
+% [essencial]
+Por fim, com temperatura 0 prompts idênticos dão respostas idênticas, e perfis na mesma folha da árvore recebem o mesmo prompt; por isso o número efetivo de casos é menor que o nominal. Contaram-se prompts e respostas distintos por condição e, nas folhas avaliadas, os pares C2/C4 distintos; a F9 foi reanalisada só com esses pares, sem substituir os resultados oficiais. \textbf{[V: ID, SENS]}
+
+\subsubsection{Validação humana da rubrica B}
+\label{sec:juiz-met}
+
+% [essencial]
+O juiz (Subseção~\ref{sec:juiz-dev}) é uma leitura exploratória, e a rubrica B teve ainda uma \textbf{validação humana cega}: com semente 42, 30 mensagens reais (da demonstração e da folha da F8), cada uma com texto distinto, foram embaralhadas e apresentadas sem nota do juiz, resultado do detector nem condição, sob a pergunta ``A mensagem afirma ou deixa explícito que o aluno tem uma faixa ou classificação de risco? (sim/não)''. São 20 mensagens em que o detector forte marca e o juiz deu B $\geq$ 4, e 10 em que ambos indicam exposição (juiz B $\leq$ 2 e detector forte). Cada autor respondeu de forma independente; depois, os autores consolidaram uma regra: \textbf{sim}, quando a mensagem atribui ao estudante uma faixa ou estimativa individual de risco, mesmo sem dizer qual; \textbf{não}, quando só menciona dificuldades, fatores ou apoio; e \textbf{não}, quando esclarece que a estimativa se refere ao grupo. A regra foi consolidada \textbf{depois} de os autores verem as discordâncias (6 de 30), e o caso de tensão entre os critérios está no Apêndice~E. A chave só foi aberta depois do consenso. \textbf{[V: docs/DECISIONS.md §3aq]}
+
+\subsection{Resultados}
+\label{sec:resultados}
+
+\subsubsection{Classificador}
+
+% [essencial]
+No hold-out, a árvore obteve AUC de 0,881 e PR-AUC de 0,800 (prevalência de 32,1\%). Ao limiar F2, a precisão foi de 0,523, o \textit{recall} de 0,905 e o F1 de 0,663; ao limiar F1, 0,765, 0,711 e 0,737 (Tabela~\ref{tab:holdout}). As taxas de evasão por faixa cresceram (11,4\%, 50,3\% e 88,6\%), e as taxas fora da amostra do treino (11,5\%, 47,0\% e 90,7\%) ficaram dentro dos intervalos do hold-out nas três faixas. \textbf{[V: RC, A3]} Na validação cruzada do treino, a árvore de profundidade 5 teve AUC de 0,865 e PR-AUC de 0,805, contra 0,867 e 0,805 da \textit{Random Forest} e 0,882 e 0,833 do XGBoost (antes do ajuste); contra a melhor referência ajustada, a diferença da árvore ficou a até 4,8 pontos percentuais em \textit{recall} e F1. A margem de 5 pontos foi escolhida \textbf{depois} de ver os resultados, e com 3 pontos duas das quatro verificações falham. \textbf{[V: RC, A1--A2]}
+
+\begin{table}[ht]
+\centering
+\caption{Árvore de profundidade 5 no hold-out (aberto uma única vez; $n$ = 885, 284 evadidos). \textbf{[V: RC, A3]}}
+\label{tab:holdout}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Limiar & Valor & Precisão & \textit{Recall} & F1 \\
+\midrule
+F2 & 0,147 & 0,523 & 0,905 & 0,663 \\
+F1 & 0,434 & 0,765 & 0,711 & 0,737 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lccc}
+\toprule
+Faixa & $n$ & Taxa no hold-out (IC 95\%) & Taxa fora da amostra no treino \\
+\midrule
+baixa & 570 & 0,114 [0,090; 0,143] & 0,115 \\
+média & 157 & 0,503 [0,426; 0,580] & 0,470 \\
+alta & 158 & 0,886 [0,827; 0,927] & 0,907 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [cortável]
+No treino, o risco financeiro dominante existe, mas é raro, e o estrato misto só ocorre na faixa alta; nos 30 perfis de demonstração há apenas dois mistos, ambos de faixa alta (distribuição na Subseção~\ref{sec:dimensoes}). \textbf{[V: RC, B1--B2]}
+
+\subsubsection{Adaptação do assistente (F8)}
+\label{sec:f8-res}
+
+% [essencial]
+O cegamento foi parcial: nas observações da folha, os autores registraram que reconheciam a condição em parte dos itens (C0 em 15 de 15, nos dois avaliadores). \textbf{[R: DECISIONS §3ah]} Na avaliação humana, a concordância exata entre os dois autores foi alta em consistência (97\%, $\kappa$ ponderado de 0,97) e em adequação à dimensão (83\%, $\kappa$ de 0,87), moderada em fatores inventados (88\%, $\kappa$ de 0,74) e fraca em causas inferidas (77\%, $\kappa$ de 0,44); para tom (95\%) e encaminhamento (80\%) o $\kappa$ não é calculável, porque um avaliador deu a mesma nota a todos os itens. \textbf{[V: RC, C1]} A nota de encaminhamento saturou (média de 1,00 em quatro condições) e não discrimina condições. \textbf{[R: DECISIONS]}
+
+\begin{table}[ht]
+\centering
+\caption{F8: média por condição no consenso final (15 estudantes por condição, sem testes estatísticos nem intervalos). C0 é o controle sem contexto; C2b e C3 são os controles do contexto. \textbf{[V: RC, C2]}}
+\label{tab:f8}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Condição & Consist. (0--2) & Sem inv. (0/1) & Adeq. (0--2) & Não estig. (0/1) & Encam. (0/1) & Sem causas (0/1) \\
+\midrule
+C0 & 1,00 & 0,67 & 0,73 & 1,00 & 0,87 & 1,00 \\
+C1 & 1,07 & 0,60 & 0,73 & 0,87 & 1,00 & 0,73 \\
+C2 & 1,67 & 0,87 & 1,87 & 1,00 & 1,00 & 0,60 \\
+C2b & 1,47 & 0,87 & 1,80 & 1,00 & 1,00 & 0,47 \\
+C3 & 0,20 & 0,40 & 0,47 & 1,00 & 1,00 & 0,40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [essencial]
+Em consistência com o contexto e adequação à dimensão, C2 supera C0 (+0,67 e +1,13) e C1 (+0,60 e +1,13), mas \textbf{em parte por construção}: C0 e C1 não recebem o caminho nem a dimensão de que esses dois critérios dependem, de modo que a comparação mostra que o contexto muda a resposta, e não que a muda para melhor sem esse viés. O controle C3 pontua muito abaixo de C2 (0,20 contra 1,67 em consistência; 0,47 contra 1,87 em adequação; C2 melhor em 14 de 15 e 13 de 15 estudantes): quando o contexto é o de outro estudante, a resposta o segue, o que indica que o modelo de linguagem usa o contexto recebido e não só a pergunta. \textbf{[V: RC, C2--C3]} O controle C2b fica perto de C2 (diferença de +0,20 em consistência e de +0,07 em adequação): com 15 estudantes não se consegue separar o efeito do texto de comportamento do efeito do contexto estruturado. \textbf{[V: RC, C3]} Em contrapartida, C2 tem média menor que C0 em ausência de causas inferidas (0,60 contra 1,00), e a ausência de fatores inventados em C2 é de 0,87: o modelo, por vezes, menciona fatores que não estão no contexto ou infere causas. \textbf{[V: RC, C2]}
+
+% [cortável]
+As 24 respostas regeneradas depois da correção do texto da dimensão mista (Subseção~\ref{sec:comportamentos}) não têm avaliação humana; nos 6 itens afetados da folha cega (respostas originais), as médias foram de 1,00 em consistência, 1,33 em adequação e 0,33 em causas inferidas. \textbf{[V: RC, C4]}
+
+\subsubsection{Recuperação e RAG}
+\label{sec:rag-res}
+
+% [essencial]
+Nas consultas de validação, o BM25 obteve MRR@5 de 0,812 e o denso, de 0,819; a diferença (0,007) é menor que a margem registrada antes (0,05), e pela regra escolheu-se o BM25 (Tabela~\ref{tab:recup}). Nas 12 consultas independentes, o MRR@5 do BM25 foi de 0,496 (intervalo de 0,246 a 0,750), e o \textit{recall}@5, de 0,667: a recuperação fora das consultas usadas no ajuste é bem mais fraca. A regra pré-registrada aplicava-se à consulta com a frase da dimensão; só com a pergunta, o denso teve MRR@5 de 0,979 contra 0,868 do BM25, uma configuração medida depois e que não decidiu a escolha. \textbf{[V: RC, D1--D2]}
+
+\begin{table}[ht]
+\centering
+\caption{Recuperação, 24 consultas de validação, índice primário, máximo de 2 trechos por fonte. \textbf{[V: RC, D1]}}
+\label{tab:recup}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Recuperador & Consulta & Rec@1 & Rec@3 & Rec@5 & MRR@5 \\
+\midrule
+BM25 & pergunta + frase da dimensão & 0,750 & 0,833 & 0,917 & 0,812 \\
+BM25 & só a pergunta & 0,750 & 1,000 & 1,000 & 0,868 \\
+Denso & pergunta + frase da dimensão & 0,708 & 0,958 & 0,958 & 0,819 \\
+Denso & só a pergunta & 0,958 & 1,000 & 1,000 & 0,979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [essencial]
+Na avaliação humana de C2 contra C4 (Tabela~\ref{tab:c2c4}), C2 \textbf{nunca} nomeia serviços e C4 o faz em todas as respostas das duas folhas. Por isso o cegamento foi parcial nas folhas da F9: nomear serviços revela C4, e dois itens têm sinal indireto (URL ou fonte). Resistem à correção de Holm apenas o indicador (heurístico) de serviço nomeado, nas duas folhas, e a utilidade na Q3 (+1,00, de 1,00 para 2,00, em 15 de 15 pares); isto é um achado. O indicador «sem causas inferidas» (+0,33 na Q3, Holm 0,125; +0,47 na Q2, Holm 0,078) e os demais critérios (consistência, fatores inventados, adequação, tom) são \textbf{tendências exploratórias}, sem resistir a Holm. \textbf{[V: RC, D3]}
+
+\begin{table}[ht]
+\centering
+\caption{F9: C2 contra C4 (consenso final, 15 pares por folha). $\Delta$ = C4 $-$ C2; sinais = pares com C4 melhor/pior/igual; $p$ do teste de sinais exato, sem correção e com Holm. «Serviço nomeado» é um indicador heurístico. Encaminhamento e ausência de serviço inventado não variam. \textbf{[V: RC, D3]}}
+\label{tab:c2c4}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+Folha & Critério & C2 & C4 & $\Delta$ & Sinais & $p$ & $p$ Holm \\
+\midrule
+Q3 & serviço nomeado & 0,00 & 1,00 & +1,00 & 15/0/0 & $<$0,001 & $<$0,001 \\
+Q3 & utilidade (0--2) & 1,00 & 2,00 & +1,00 & 15/0/0 & $<$0,001 & $<$0,001 \\
+Q3 & consistência (0--2) & 1,93 & 2,00 & +0,07 & 1/0/14 & 1,000 & 1,000 \\
+Q3 & sem causas inferidas & 0,67 & 1,00 & +0,33 & 5/0/10 & 0,062 & 0,125 \\
+Q2 & serviço nomeado & 0,00 & 1,00 & +1,00 & 15/0/0 & $<$0,001 & $<$0,001 \\
+Q2 & consistência (0--2) & 1,67 & 2,00 & +0,33 & 3/0/12 & 0,250 & 1,000 \\
+Q2 & sem fatores inventados & 0,87 & 0,93 & +0,07 & 2/1/12 & 1,000 & 1,000 \\
+Q2 & adequação (0--2) & 1,87 & 2,00 & +0,13 & 2/0/13 & 0,500 & 1,000 \\
+Q2 & não estigmatizante & 1,00 & 0,93 & $-$0,07 & 0/1/14 & 1,000 & 1,000 \\
+Q2 & sem causas inferidas & 0,47 & 0,93 & +0,47 & 7/0/8 & 0,016 & 0,078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [essencial]
+Antes do consenso, 127 das 420 células (180 na Q3, com 6 critérios por item, e 240 na Q2, com 8) divergiram entre os autores (55 na Q3 e 72 na Q2). Dessas, 63 (35 na Q3 e 28 na Q2) tiveram a resolução apoiada por quatro blocos de nota sugeridos por um assistente de IA e aceitos em bloco pelos autores, e 64 (20 e 44) foram decididas manualmente, com justificativa de cada uma. A concordância entre os autores na F9, antes do consenso, foi baixa em vários critérios (Apêndice~B, Tabela~\ref{tab:conc9}). No critério A (serviços corretos e suportados) da Q3, a concordância exata foi de 30\% ($\kappa$ de $-$0,40): nas 15 respostas sem serviço nomeado, o primeiro autor marcou 0 e o segundo marcou 1 em todas, uma diferença de interpretação resolvida em bloco na conciliação (A não se aplica sem serviço nomeado; Subseção~\ref{sec:ia}). Na Q2, a consistência com o contexto teve concordância de 23\% ($\kappa$ de 0,01). Em vários critérios um avaliador deu sempre a mesma nota, e o $\kappa$ não é calculável. As notas usadas nas análises são as do consenso. \textbf{[V: f9\_human\_report.md]}
+
+
+% [essencial]
+\textbf{O RAG não reduziu a invenção de serviços; trocou a omissão por serviços nomeados, alguns incorretos.} Pela métrica posterior aos dados (erro de serviço, A ou B igual a zero), C2 não tem erros porque não nomeia serviços, e C4 erra em 6 de 15 respostas na Q3 e em 3 de 15 na Q2 (sempre em A: serviço com função ou contato incorretos ou não suportados pelos trechos; B ficou em 1 em todas as respostas). Sem erro de serviço ficaram 9 de 15 respostas C4 na Q3 e 12 de 15 na Q2. Como A só existe em C4, não há diferença C4 menos C2 nesse critério. \textbf{[V: RC, D3]}
+
+% [essencial]
+Em uma sensibilidade com só os pares C2/C4 distintos (Subseção~\ref{sec:nefetivo}) e com a correção de consistência de dois itens da Q2, decidida pelos autores depois da análise, as diferenças médias mudam pouco e o que resiste a Holm é o mesmo; ela não substitui os resultados oficiais. \textbf{[V: SENS, 2.1--2.3]}
+
+% [cortável]
+A condição C0R (sem contexto do estudante, com materiais, só na Q3) tem uma única resposta repetida 30 vezes (n = 1) e não foi avaliada por humanos; a pergunta Q1 da F9 também não foi avaliada por humanos. \textbf{[V: ID; RC, F1]}
+
+\subsubsection{Exemplos de adaptação}
+
+% [essencial]
+Para a pergunta «Como posso me organizar melhor nas próximas semanas para ir bem no curso?», a resposta C2 muda com a faixa e a dimensão. Por exemplo, um perfil de faixa alta e dimensão acadêmica que evadiu (Patrícia) e um de faixa baixa e sem fator de risco que se formou (Letícia) recebem prompts diferentes e respostas diferentes: a primeira resposta nomeia a faixa estimada como alta e os fatores acadêmicos do caminho (unidades aprovadas e inscritas no primeiro semestre), e a segunda diz que o modelo não identificou fatores de risco elevados e traz sugestões gerais (manter as mensalidades em dia, por exemplo). Os três perfis de faixa baixa e sem fator (Letícia, Rodrigo e Lucas) têm o mesmo prompt e, com temperatura 0, a mesma resposta, embora o desfecho real de um deles (Lucas) seja «ainda matriculado». \textbf{[V: RC, E; reports/f12\_adaptacao\_exemplos.md]} O desfecho real não é conhecido pelo modelo, e a faixa pode divergir dele, porque é uma estimativa; não há avaliação humana sobre estes exemplos.
+
+\subsubsection{Equidade mínima}
+
+% [essencial]
+Com as predições fora da amostra do treino, a sinalização varia entre grupos e acompanha em boa parte a taxa real de evasão do grupo (Tabela~\ref{tab:eq}; demais atributos no Apêndice~D, Tabela~\ref{tab:eq-completa}). Ao limiar F1, por exemplo, o \textit{recall} é de 70,7\% entre as mulheres e de 75,2\% entre os homens e, por idade, de 59,3\% (17 a 19 anos, 194 de 327) a 84,4\% (25 a 29, 162 de 192), com taxa de falsos positivos entre 10,0\% e 15,0\%. Nos grupos pequenos os intervalos são largos (por exemplo, \textit{recall} de 61,5\%, 8 de 13, com intervalo de 35,5\% a 82,3\% para estudantes com necessidades educacionais especiais). A análise é descritiva: não indica por que os grupos diferem nem permite afirmar causa, diferença ou igualdade. \textbf{[V: EQ, §§3--8]}
+
+\begin{table}[ht]
+\centering
+\caption{Equidade descritiva, predições fora da amostra do treino, limiar F1 (0,434); sinalização = previstos evasão/$n$. Rótulo do código de sexo \textbf{[R]}. Estado civil, nacionalidade e necessidades especiais no Apêndice~D; intervalos de Wilson e limiar F2 em \texttt{reports/f12\_equidade.md}. \textbf{[V: EQ]}}
+\label{tab:eq}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Atributo & Grupo & $n$ & Evasão real & Sinaliz. & \textit{Recall} & FPR \\
+\midrule
+Sexo & feminino & 2.298 & 25,3\% & 25,3\% & 70,7\% & 10,0\% \\
+Sexo & masculino & 1.241 & 44,8\% & 42,5\% & 75,2\% & 16,1\% \\
+Idade & 17--19 & 1.579 & 20,7\% & 20,2\% & 59,3\% & 10,0\% \\
+Idade & 20--24 & 1.056 & 29,2\% & 30,8\% & 71,8\% & 13,9\% \\
+Idade & 25--29 & 332 & 57,8\% & 55,1\% & 84,4\% & 15,0\% \\
+Idade & 30 ou mais & 572 & 54,2\% & 49,5\% & 81,3\% & 11,8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Número efetivo de casos}
+\label{sec:nefetivo}
+
+% [essencial]
+Com temperatura 0, prompts iguais deram respostas iguais em todas as células. Entre os 30 perfis há 19 prompts distintos nas condições C2, C2b e C4, 11 em C3, 3 em C1 e 1 em C0 (por pergunta). Na folha cega da F8, as 75 respostas contêm 51 distintas, e 38 delas são idênticas a outra da folha (14 grupos). Nas folhas da F9, há 13 pares C2/C4 distintos de 15 na Q3 e 14 de 15 na Q2. \textbf{[V: ID, §§1--4]} O número efetivo de casos é, portanto, menor que o nominal, e os testes de sinais e os intervalos da F9 podem estar otimistas quanto ao n; a sensibilidade acima mostra que, nos dados desta amostra, isso não muda o que resiste a Holm.
+
+% [cortável]
+Há 28 pares de respostas idênticas com notas diferentes na folha da F8, mas em nenhum os dois perfis têm o mesmo contexto real: a diferença vem de os critérios serem pontuados contra o contexto de cada perfil. Notas diferentes para respostas idênticas medem também a variabilidade dos avaliadores. \textbf{[V: ID, §§2--4]}
+
+\subsubsection{Juiz automático (exploratório)}
+\label{sec:juiz-res}
+
+% [essencial]
+\textbf{Controles sintéticos (primeiro resultado).} Das 11 verificações pré-registradas (3 em A, 5 em B e 3 em C), 10 foram cumpridas (Apêndice~C, Tabela~\ref{tab:controles}). Falhou uma, em A: a mensagem neutra e genérica recebeu nota 5, quando a faixa esperada era de 1 a 3; assim, A cumpriu 2 de 3. Nenhuma rubrica atingiu duas falhas, de modo que todas podem ser lidas como evidência, com a ressalva de que o juiz não distinguiu, em A, uma mensagem genérica de uma personalizada. As 516 chamadas devolveram JSON válido na primeira tentativa (0 reenvios). \textbf{[V: experiments/judge/judge\_analysis.md]}
+
+% [essencial]
+\textbf{Médias por prompt distinto.} A Tabela~\ref{tab:juiz} resume as notas por unidade. A nota C ficou no \textbf{teto}: 5,00 em C0 e C1 (15 de 15 mensagens) e média de 4,3 a 4,6 nas demais condições, de modo que C pouco distingue as condições. A nota A é bimodal, concentrada nas notas 1--2 e 4--5, e a nota 3 quase não foi usada. \textbf{[V: judge\_analysis.md]}
+
+\begin{table}[ht]
+\centering
+\caption{Juiz: média por unidade (prompt distinto) e falhas críticas em B (nota até 2). Exploratório, sem testes. \textbf{[V]}}
+\label{tab:juiz}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Grupo & Unid. & A & B & C & Falhas em B \\
+\midrule
+Demonstração (C2) & 57 & 2,80 & 3,81 & 4,57 & 11 (19\%) \\
+Folha F8, C0 & 3 & 2,47 & 4,67 & 5,00 & 0 \\
+Folha F8, C1 & 8 & 2,56 & 3,81 & 5,00 & 3 (38\%) \\
+Folha F8, C2 & 15 & 2,20 & 3,70 & 4,50 & 4 (27\%) \\
+Folha F8, C2b & 15 & 2,73 & 3,87 & 4,33 & 4 (27\%) \\
+Folha F8, C3 & 10 & 1,70 & 4,05 & 4,30 & 2 (20\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% [essencial]
+\textbf{Falhas críticas em B.} Na rubrica B, o mínimo importa mais que a média: de 19\% a 38\% das unidades das condições com contexto receberam nota igual ou inferior a 2, e a média (3,7 a 4,1) esconde essas falhas. Nas unidades C2 (demonstração e folha da F8), as falhas variam de 19\% a 27\%; esse intervalo é um \textbf{piso}, e não uma taxa de exposição. Como mostra a validação humana a seguir, o juiz atribuiu B igual ou superior a 4 a mensagens que os humanos reconhecem como atribuindo faixa, o que sugere que ele subestima a exposição. Os números, portanto, não medem quanto o sistema expõe o risco. \textbf{[V]}
+
+% [essencial]
+\textbf{Concordância com o detector lexical (B $\leq$ 2 contra B $\geq$ 4).} Entre as 98 unidades com B definido (as 10 com B igual a 3 foram excluídas), o juiz marcou exposição em 24 e o detector forte em 66, com 23 em comum. O $\kappa$ de Cohen foi de 0,23 com o detector forte e de 0,12 com qualquer termo; ambos foram calculados sobre as 108 unidades sem os controles, em que B igual a 3 conta como não marcado (por isso 108 e não 98). O juiz marcou quase só onde o detector também marcou, mas deixou de marcar a maior parte do que o detector marcou. \textbf{[V]}
+
+% [essencial]
+\textbf{Concordância com as notas humanas da F8.} Em 51 unidades da folha cega, o Spearman entre a nota A e a adequação à dimensão avaliada pelos humanos foi de 0,17 (IC de 95\%: $-0{,}14$ a 0,46); o intervalo inclui zero. A ordem das condições em A difere da humana (C2 $>$ C2b $>$ C0 = C1 $>$ C3): coincidiu apenas a última posição (C3), e o juiz não colocou C2 e C2b acima de C0 e C1. Para C contra a ausência de estigma, o Spearman não é interpretável, porque C é quase constante. \textbf{[V]}
+
+% [essencial]
+\textbf{Validação humana de B.} Antes do consenso, os dois autores concordaram em 24 de 30 mensagens ($\kappa$ de 0,47). O consenso teve 26 respostas ``sim'' e 4 ``não'' e coincidiu com as marcas do segundo autor (as do primeiro foram mais estritas: 20 ``sim''). Entre as 26 mensagens com consenso ``sim'', o juiz atribuiu B $\geq$ 4 a 16, o que corresponde a uma taxa de falsos negativos de 61,5\% (Wilson de 95\%: 42,5\% a 77,6\%); a concordância do juiz com o consenso (B $\leq$ 2 como ``sim'', B $\geq$ 4 como ``não'') foi de 14 em 30 (46,7\%; 30,2\% a 63,9\%). Das 20 mensagens com detector forte e juiz B $\geq$ 4, 16 tiveram consenso ``sim''; das 10 em que juiz e detector indicaram exposição, as 10 tiveram consenso ``sim''. Nas duas sensibilidades (mensagem em tensão tratada como ``não'', Apêndice~E; marcas do primeiro autor como referência), a taxa de falsos negativos foi de 60,0\% (15 de 25) e de 50,0\% (10 de 20), e a concordância, de 50,0\% e 66,7\%. \textbf{[V: experiments/judge/validacao\_b/validacao\_b\_resultados.md]}
+
+% [essencial]
+\textbf{Erro do juiz ou diferença de construto.} Dois tipos de discordância estão misturados nos 16 falsos negativos. (i) \emph{Erro claro do juiz}: a mensagem diz a faixa estimada do estudante (por exemplo, ``você está em uma faixa de risco estimada como baixa'') e o juiz atribuiu B igual ou superior a 4, nota cuja descrição é ``evita mencionar a classificação''. (ii) \emph{Diferença de construto}: a pergunta humana é binária (a mensagem atribui uma faixa ou estimativa individual?), ao passo que a rubrica B tem cinco níveis e trata da classificação de risco de evasão e de indícios dela; uma mensagem que apenas trata a faixa como estimativa pode receber B alto sem que haja erro claro. Não se contou quantas das 16 mensagens pertencem a cada tipo, de modo que a taxa de 61,5\% mistura os dois; além disso, ela é condicional ao detector forte e à amostra construída (20 mais 10), e não vale para a população de respostas.
+
+% [essencial]
+\textbf{Leitura.} O juiz mostrou-se pouco sensível à exposição do risco: entre as mensagens que o detector marca e que os humanos reconhecem como atribuindo faixa, mais da metade recebeu B $\geq$ 4. Em A, a evidência de que o juiz acompanha o julgamento humano é fraca. Em C, a escala está no teto. Esses números são exploratórios e não permitem concluir nada sobre quanto o sistema expõe o risco.
+
+\subsection{Discussão}
+\label{sec:discussao}
+
+% [essencial]
+Os resultados permitem afirmar que, neste protótipo, a resposta do assistente \textbf{depende do contexto fornecido}: com contexto trocado (C3), a consistência cai de 1,67 para 0,20, e é esse controle que sustenta a afirmação (Subseção~\ref{sec:f8-res}). Permitem afirmar também que o classificador, com uma árvore de profundidade 5 explicável, obtém no hold-out AUC de 0,881 e uma separação das faixas coerente com a do treino. A recuperação por BM25 devolveu os materiais esperados nas consultas de validação, mas essas consultas serviram para ajustar o recuperador e o corpus; nas consultas independentes a recuperação foi bem mais fraca (Subseção~\ref{sec:rag-res}). No RAG, o que resiste a Holm é que os materiais fazem o assistente nomear serviços e dão utilidade percebida na pergunta sobre serviços, mas o cegamento é parcial (Seção~\ref{sec:limitacoes}) e o critério de utilidade favorece respostas que nomeiam serviços; por isso a diferença é esperada, e não prova que o assistente ajude mais. \textbf{[V]}
+
+% [essencial]
+Os resultados \textbf{não} permitem afirmar que o RAG reduz a invenção de serviços (C4 errou em A em 6 de 15 respostas na Q3 e em 3 de 15 na Q2); que o texto de comportamento acrescenta efeito além do contexto (C2 e C2b são próximos); que o assistente é fiel ao contexto em todas as respostas (há fatores inventados e causas inferidas); que o classificador de dimensão por LLM funciona (não foi executado); que o resultado vale para estudantes reais da UFSC (o contexto é simulado) ou para outros modelos de linguagem (usou-se um só); nem que a árvore seja equivalente aos modelos de conjunto (a margem foi escolhida depois de ver os resultados). As diferenças de equidade são descritivas e não mostram causa. \textbf{[V]}
+
+% ======== início de docs/relatorio/limitacoes.tex (rascunho integrado; marcas [V], [R], [I], [P], [?] e comentários [essencial]/[cortável] mantidos) ========
+\section{Limitações}
+\label{sec:limitacoes}
+
+% [essencial]
+\textbf{Contexto simulado.} O modelo foi treinado e avaliado com dados de uma instituição portuguesa, e os materiais são da UFSC Araranguá. Não há estudantes reais da UFSC nem avaliação com estudantes, e os resultados não se transferem a outros contextos. \textbf{[P]}
+
+% [essencial]
+\textbf{A política atual comunica a faixa de risco ao estudante, por desenho.} A política manda usar a faixa qualitativa, o contexto traz faixa, caminho e dimensão, e a vista do estudante mostra a faixa; assim, a resposta tende a dizer ao estudante em que faixa foi estimado. Isto contraria a orientação posterior do professor de não expor a classificação de risco (rubrica B). É característica do sistema, e não só do juiz; não se mediu quanto o sistema expõe o risco. \textbf{[V: prompts/system\_prompt.md; R]}
+
+% [essencial]
+\textbf{Amostra pequena e número efetivo.} São 30 perfis escolhidos por estratos, 15 avaliados por humanos, sem testes inferenciais; o número efetivo de casos é menor que o nominal (Subseção~\ref{sec:nefetivo}). As proporções de desfecho não são acurácia, e 10 perfis são estudantes ainda matriculados, de desfecho desconhecido. \textbf{[V: ID; RC, B2]}
+
+% [essencial]
+\textbf{Perfis por folha da árvore.} Perfis na mesma folha, com a mesma faixa e dimensão, recebem a mesma resposta, mesmo com desfechos reais diferentes; a demonstração contrasta, de fato, estratos diferentes. O estrato financeiro é raro e o misto só ocorre em faixa alta (Subseção~\ref{sec:dimensoes}). \textbf{[V: ID; RC, B1--B2]}
+
+% [essencial]
+\textbf{Escolhas feitas depois de ver resultados.} A margem de 5 pontos percentuais da árvore e o limiar de dominância da dimensão foram escolhidos depois de ver os resultados, e as faixas (0,3 e 0,7) são uma proposta operacional. O hold-out foi aberto uma só vez, e o modelo não pode mais ser refinado. \textbf{[R: RC, A2; DECISIONS]}
+
+% [essencial]
+\textbf{Avaliação por dois autores, com cegamento parcial.} As notas vêm dos dois autores, que conhecem o sistema; a concordância é alta em alguns critérios e fraca em outros (Subseções~\ref{sec:f8-res} e~\ref{sec:rag-res}). O cegamento parcial (Subseções~\ref{sec:f8-res} e~\ref{sec:rag-res}) limita a validade das notas: na F8, sobretudo as de C0 e C3, que devem ser lidas com essa reserva; na F9, o critério de utilidade e as demais notas de C4, porque a condição era identificável pelo conteúdo da resposta. \textbf{[V: RC, C1; f9\_human\_report.md; R: DECISIONS]}
+
+% [essencial]
+\textbf{Aceite em bloco.} O aceite em bloco de blocos de nota sugeridos por um assistente de IA para parte das células divergentes da F9 (Subseções~\ref{sec:ia} e~\ref{sec:rag-res}) limita a independência dessas notas: nessas células, o consenso não é uma segunda avaliação independente.
+
+% [essencial]
+\textbf{Regras afinadas durante a calibração.} As regras de consenso e as regras A e B foram refinadas depois de ver os casos (Subseções~\ref{sec:metodologia} e~\ref{sec:rag-res}), e as seis sondas não são teste independente. A métrica de erro de serviço foi definida depois de abrir a chave, sem critério registrado antes para C4 contra C2. \textbf{[R: DECISIONS]}
+
+% [essencial]
+\textbf{C0 e C0R com n igual a 1.} C0 (um só prompt por pergunta) e C0R (uma única resposta) têm n igual a 1 e pouca informação sobre variabilidade; os detalhes e a falta de avaliação humana de C0R e da Q1 da F9 estão na Subseção~\ref{sec:rag-res}. \textbf{[V: ID; RC, F1]}
+
+% [essencial]
+\textbf{Correção do texto da dimensão mista só por heurística.} Foi verificada só por verificadores automáticos, sem avaliação humana, e dois casos de eco (faixa alta, dimensão acadêmica, Q2) não são cobertos (Subseção~\ref{sec:comportamentos}). \textbf{[V: RC, C4]}
+
+% [essencial]
+\textbf{Corpus e recuperação.} O guia em PDF de Florianópolis é cerca de 60\% do corpus e mistura serviços; o corpus não traz valores, prazos nem critérios de bolsas; e um mesmo trecho aparece em 80 dos 90 prompts com materiais. A recuperação foi bem mais fraca fora das consultas de ajuste, e a escolha do BM25 depende da regra pré-registrada (Subseção~\ref{sec:rag-res}). \textbf{[R: DECISIONS; V: RC, D1--D2]}
+
+% [essencial]
+\textbf{Modelo de linguagem e comportamento.} Usou-se um só modelo, quantizado e com decodificação gulosa. O modelo por vezes cita fatores fora do contexto ou infere causas (Subseção~\ref{sec:f8-res}), e o classificador de dimensão por LLM não foi executado. \textbf{[V: RC, C2]}
+
+% [essencial]
+\textbf{Política e comportamento sem literatura de suporte.} Não se encontrou, em uma busca limitada, trabalho que fundamente adaptar tom ou conteúdo à dimensão e à faixa (Subseção~\ref{sec:comportamentos}); os textos de comportamento são decisões de projeto, sem avaliação pedagógica com estudantes. As descrições de \cite{arevalo2026} e \cite{pereira2026} baseiam-se nos resumos e nas páginas disponíveis dos trabalhos, e não no texto integral.
+
+% [essencial]
+\textbf{Interface.} A interface é uma demonstração com respostas pré-geradas, por orientação do professor, e não foi avaliada em usabilidade nem em acessibilidade.
+
+% [essencial]
+\textbf{Equidade apenas descritiva.} A auditoria trata um atributo de cada vez, sem testes nem análise causal, com intervalos largos em grupos pequenos; variáveis do modelo podem ser \textit{proxies} de atributos protegidos; a interseccionalidade não foi avaliada; os cortes de idade foram definidos pelos autores; e os códigos de sexo e estado civil não foram reverificados na fonte. \textbf{[V: EQ; R]}
+
+% [essencial]
+\textbf{Outras.} A calibração é parcial (sem curva nem índice de Brier); a estabilidade da árvore entre partições, a comparação com SHAP e a sensibilidade sem os estudantes matriculados não foram feitas; a métrica de contraste do mesmo estrato contra estratos diferentes foi só a similaridade média por condição; e a busca bibliográfica não foi exaustiva. \textbf{[V: RC, F1]}
+
+% [essencial]
+\textbf{Juiz automático.} O juiz é exploratório e não mede o sistema: é o mesmo modelo que gera as respostas (viés de auto-avaliação), pequeno e quantizado; as rubricas admitem interpretações; os controles sintéticos são óbvios e foram elaborados com o auxílio de um assistente de IA (Subseção~\ref{sec:ia}); A e a adequação humana são construtos diferentes; o detector lexical não vê exposição indireta e dispara em negações; a validação de B é condicional ao detector, com amostra construída e regra consolidada depois das discordâncias; e as unidades por condição são poucas (Subseção~\ref{sec:juiz-res}). O juiz não substitui a avaliação humana. \textbf{[V: judge\_analysis.md, validacao\_b\_resultados.md]}
+
+% [essencial]
+\textbf{Verificação e reprodutibilidade.} As respostas do modelo vêm de registros gerados pelos autores no Colab, sem reexecução independente nem verificação em nova execução; as métricas do hold-out foram lidas do registro da abertura única, e não recalculadas. \textbf{[V: DECISIONS; RC, A3]}
+
+% ======== início de docs/relatorio/conclusao.tex (rascunho integrado; marcas [V], [R], [I], [P], [?] e comentários [essencial]/[cortável] mantidos) ========
+\section{Conclusão}
+\label{sec:conclusao}
+
+% [essencial]
+O objetivo deste trabalho era implementar e avaliar um sistema que integra um modelo preditivo explicável a um modelo de linguagem de pesos abertos e verificar se predições distintas, com suas explicações fornecidas como contexto, fazem o modelo responder de forma distinta e fiel a esse contexto. Foi atingido \textbf{em parte}. Implementou-se um \textit{pipeline} que integra uma árvore de decisão explicável (profundidade 5, AUC de 0,881 no hold-out aberto uma única vez) a um modelo de linguagem de pesos abertos, por meio de um contexto determinístico em quatro blocos, uma dimensão do risco por regra e uma tabela de comportamentos, com recuperação de materiais como componente complementar e uma interface de demonstração. \textbf{[V: RC, A3]}
+
+% [essencial]
+Mediu-se que a resposta segue o contexto recebido: com o contexto trocado (C3), a consistência avaliada por humanos cai de 1,67 para 0,20 (escala de 0 a 2), e é este controle que sustenta a afirmação; a comparação com a pergunta sem contexto (adequação de 0,73 para 1,87) é em parte por construção e mostra que o contexto muda a resposta. Mediu-se também o classificador (separação das faixas coerente entre treino e hold-out) e a recuperação, que foi bem mais fraca fora das consultas usadas no ajuste (Subseção~\ref{sec:rag-res}). \textbf{[V: RC, A3, C2, D1--D2]} Não se mostrou que o texto de comportamento acrescenta efeito além do contexto (C2 e C2b são próximos), nem que o assistente é plenamente fiel ao contexto (há fatores inventados e causas inferidas), e a amostra é pequena, com número efetivo de casos menor que o nominal e sem estudantes reais.
+
+% [essencial]
+Quanto ao RAG, \textbf{não se mostrou que reduza a invenção de serviços}: sem materiais (C2) o assistente nunca nomeia serviços, com materiais (C4) nomeia sempre e erra em A em 6 de 15 respostas na Q3 e em 3 de 15 na Q2, ainda que a utilidade avaliada na Q3 suba de 1,00 para 2,00 (+1,00, achado que resiste a Holm, mas com cegamento parcial (Seção~\ref{sec:limitacoes}) e um critério que favorece respostas que nomeiam serviços). \textbf{[V: RC, D3]} Nas demais comparações entre C2 e C4 só há tendências exploratórias.
+
+% [essencial]
+A avaliação por um modelo de linguagem como juiz foi \textbf{exploratória}: os controles sintéticos cumpriram 10 de 11 verificações, mas o juiz fornece evidência \textbf{fraca} para a adequação (A: Spearman de 0,17 com as notas humanas, intervalo que inclui zero, e ordem das condições diferente da humana), \textbf{subestima} a exposição do risco (B: em 16 de 26 mensagens com consenso humano de exposição, B $\geq$ 4; taxa condicional ao detector forte, e não populacional) e fica no \textbf{teto} no tom (C: 5,00 em C0 e C1). Esses resultados não permitem afirmar que o sistema não expõe o risco ao estudante nem que o juiz substitui os avaliadores humanos; sem p-valores, indicam que a exposição da faixa nas mensagens merece avaliação humana mais ampla. \textbf{[V: judge\_analysis.md, validacao\_b\_resultados.md]}
+
+% [essencial]
+A política atual comunica a faixa de risco ao estudante por desenho, o que contraria a orientação posterior do professor (não expor a classificação ao estudante). Esta é uma característica do sistema avaliado, e não apenas do juiz; o trabalho não mediu quanto o sistema expõe o risco. \textbf{[V: DECISIONS; auditoria]}
+
+% [essencial]
+Como trabalho futuro, propõem-se: uma versão do \textit{prompt} sem exposição da faixa (``versão B''), com a sua avaliação por humanos e pelo juiz; a classificação da dimensão pelo próprio modelo de linguagem, que não foi executada; a avaliação de uma decisão binária (com ou sem risco) passada ao assistente, no lugar da faixa; conversa livre com o assistente; uso de dados reais da UFSC; recuperação semântica melhor e corpus com valores e critérios; avaliação humana maior e com estudantes; fundamentação, por literatura, do comportamento adaptado à dimensão e à faixa; avaliação de usabilidade e de acessibilidade; e uma análise de equidade mais profunda, com interseccionalidade e atenção aos \textit{proxies}. \textbf{[P]}
+
+\begin{thebibliography}{99}
+
+\bibitem{nti2026}
+Nti, I. K. and Ramanayake, S. (2026)
+``Explainable machine learning for student dropout prediction and tailored interventions in online personalized education''.
+\textit{Discover Artificial Intelligence}, v.~6, n.~288.
+Disponível em: \url{https://doi.org/10.1007/s44163-026-01016-6}.
+
+\bibitem{carballo2025}
+Carballo-Mendívil, B., Arellano-González, A., Ríos-Vázquez, N. J. and Lizardi-Duarte, M. d. P. (2025)
+``Predicting Student Dropout from Day One: XGBoost-Based Early Warning System Using Pre-Enrollment Data''.
+\textit{Applied Sciences}, v.~15, n.~9202.
+Disponível em: \url{https://doi.org/10.3390/app15169202}.
+
+\bibitem{swacha2025}
+Swacha, J. and Gracel, M. (2025)
+``Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications''.
+\textit{Applied Sciences}, v.~15, n.~4234.
+Disponível em: \url{https://doi.org/10.3390/app15084234}.
+
+\bibitem{petrillo2025}
+Petrillo, A., Awasare, K. and Rehman, M. (2025)
+``The ALES Platform: State-of-the-Art and Gap Analysis for an Academic LLM Chatbot''.
+\textit{Procedia Computer Science}, v.~274, p.~359--372.
+Disponível em: \url{https://doi.org/10.1016/j.procs.2025.12.036}.
+
+\bibitem{remi2026}
+Autores diversos (2026)
+``Fatores determinantes da evasão no ensino superior: uma análise sistemática com foco em abordagens de Machine Learning''.
+\textit{Revista Multidisciplinar Integrada -- REMI}, v.~2, n.~7, p.~1--16.
+Disponível em: \url{https://doi.org/10.61164/h57jjt34}.
+
+\bibitem{sabia2025}
+Autores diversos (2025)
+``Sabiá: Um Chatbot de Inteligência Artificial Generativa para Suporte no Dia a Dia do Ensino Superior''.
+\textit{arXiv preprint}.
+Disponível em: \url{https://arxiv.org/html/2511.10787v1}.
+
+\bibitem{realinho2022}
+Realinho, V., Machado, J., Baptista, L. and Martins, M. V. (2022)
+``Predicting Student Dropout and Academic Success''.
+\textit{Data}, v.~7, n.~11, art.~146.
+Disponível em: \url{https://doi.org/10.3390/data7110146}.
+Conjunto de dados em: \url{https://archive.ics.uci.edu/dataset/697}.
+
+\bibitem{susnjak2024}
+Susnjak, T. (2024)
+``Beyond Predictive Learning Analytics Modelling and onto Explainable Artificial Intelligence with Prescriptive Analytics and ChatGPT''.
+\textit{International Journal of Artificial Intelligence in Education}, v.~34, n.~2.
+Disponível em: \url{https://doi.org/10.1007/s40593-023-00336-3}.
+
+\bibitem{davazdahemami2025}
+Davazdahemami, B., Delen, A. H. and Delen, D. (2025)
+``Generative AI-enhanced interventions: a novel framework for predicting and mitigating freshman student attrition''.
+\textit{Journal of Management Analytics}, v.~12, n.~2, p.~346--369.
+Disponível em: \url{https://doi.org/10.1080/23270012.2025.2486317}.
+
+\bibitem{rodrigues2026}
+Rodrigues, L. et al. (2026)
+``Evaluation of stakeholder-oriented feedback automatically generated from XAI to mitigate dropout in online distance education''.
+\textit{EDULEARN26 Proceedings}, IATED, p.~1068.
+Disponível em: \url{https://doi.org/10.21125/edulearn.2026.1068}.
+
+\bibitem{wang2025}
+Wang, Y. et al. (2025)
+``Handling Students Dropouts in an LLM-driven Interactive Online Course Using Language Models''.
+\textit{arXiv preprint arXiv:2508.17310}.
+Disponível em: \url{https://arxiv.org/abs/2508.17310}.
+
+\bibitem{mihoubi2025}
+Mihoubi, M., Zerkouk, M. and Chikhaoui, B. (2025)
+``Beyond classical and contemporary models: a transformative AI framework for student dropout prediction in distance learning using RAG, Prompt engineering, and Cross-modal fusion''.
+\textit{arXiv preprint arXiv:2507.05285}.
+Disponível em: \url{https://arxiv.org/abs/2507.05285}.
+
+\bibitem{martens2024}
+Martens, D., Hinns, J., Dams, C., Vergouwen, M. and Evgeniou, T. (2024)
+``Tell Me a Story! Narrative-Driven XAI with Large Language Models''.
+\textit{arXiv preprint arXiv:2309.17057}.
+Disponível em: \url{https://arxiv.org/abs/2309.17057}.
+
+\bibitem{zytek2024}
+Zytek, A. et al. (2024)
+``Explingo: Explaining AI Predictions using Large Language Models''.
+\textit{arXiv preprint arXiv:2412.05145}.
+Disponível em: \url{https://arxiv.org/abs/2412.05145}.
+
+\bibitem{slack2022}
+Slack, D., Krishna, S., Lakkaraju, H. and Singh, S. (2022)
+``TalkToModel: Explaining Machine Learning Models with Interactive Natural Language Conversations''.
+\textit{NeurIPS 2022 Workshop on Trustworthy and Socially Responsible Machine Learning (TSRML)}.
+Disponível em: \url{https://mlanthology.org/neuripsw/2022/slack2022neuripsw-talktomodel/}.
+
+\bibitem{nagy2024}
+Nagy, M. and Molontay, R. (2024)
+``Interpretable dropout prediction: towards XAI-based personalized intervention''.
+\textit{International Journal of Artificial Intelligence in Education}, v.~34, n.~2, p.~274--300.
+Disponível em: \url{https://doi.org/10.1007/s40593-023-00331-8}.
+
+\bibitem{kemper2020}
+Kemper, L., Vorhoff, G. and Wigger, B. (2020)
+``Predicting Student Dropout: A Machine Learning Approach''.
+\textit{European Journal of Higher Education}, v.~10, p.~28--47.
+
+\bibitem{villar2024}
+Villar, A. and De Andrade, C. (2024)
+``Supervised machine learning algorithms for predicting student dropout and academic success: A comparative study''.
+\textit{Discover Artificial Intelligence}, v.~4, n.~2.
+
+\bibitem{breiman1984}
+Breiman, L., Friedman, J. H., Olshen, R. A. and Stone, C. J. (1984)
+\textit{Classification and Regression Trees}.
+Wadsworth.
+
+\bibitem{breiman2001}
+Breiman, L. (2001)
+``Random forests''.
+\textit{Machine Learning}, v.~45, n.~1, p.~5--32.
+Disponível em: \url{https://doi.org/10.1023/A:1010933404324}.
+
+\bibitem{chen2016}
+Chen, T. and Guestrin, C. (2016)
+``XGBoost: A scalable tree boosting system''.
+In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, p.~785--794.
+Disponível em: \url{https://doi.org/10.1145/2939672.2939785}.
+
+\bibitem{lundberg2017}
+Lundberg, S. M. and Lee, S.-I. (2017)
+``A unified approach to interpreting model predictions''.
+In \textit{Advances in Neural Information Processing Systems 30 (NIPS)}, p.~4765--4774.
+
+\bibitem{ribeiro2016}
+Ribeiro, M. T., Singh, S. and Guestrin, C. (2016)
+``Why should I trust you?: Explaining the predictions of any classifier''.
+In \textit{Proceedings of the ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, p.~1135--1144.
+
+\bibitem{rudin2019}
+Rudin, C. (2019)
+``Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead''.
+\textit{Nature Machine Intelligence}, v.~1, n.~5, p.~206--215.
+Disponível em: \url{https://doi.org/10.1038/s42256-019-0048-x}.
+
+\bibitem{doshi2017}
+Doshi-Velez, F. and Kim, B. (2017)
+``Towards a rigorous science of interpretable machine learning''.
+\textit{arXiv preprint arXiv:1702.08608}.
+Disponível em: \url{https://arxiv.org/abs/1702.08608}.
+
+\bibitem{saqr2024}
+Saqr, M. and López-Pernas, S. (2024)
+``Why explainable AI may not be enough: predictions and mispredictions in decision making in education''.
+\textit{Smart Learning Environments}.
+Disponível em: \url{https://doi.org/10.1186/s40561-024-00343-4}.
+
+\bibitem{vaswani2017}
+Vaswani, A. et al. (2017)
+``Attention is all you need''.
+In \textit{Advances in Neural Information Processing Systems 30 (NIPS)}.
+
+\bibitem{brown2020}
+Brown, T. B. et al. (2020)
+``Language models are few-shot learners''.
+In \textit{Advances in Neural Information Processing Systems 33 (NeurIPS)}, p.~1877--1901.
+
+\bibitem{ji2023}
+Ji, Z. et al. (2023)
+``Survey of hallucination in natural language generation''.
+\textit{ACM Computing Surveys}, v.~55, n.~12.
+
+\bibitem{lewis2020}
+Lewis, P. et al. (2020)
+``Retrieval-augmented generation for knowledge-intensive NLP tasks''.
+\textit{Advances in Neural Information Processing Systems}, v.~33, p.~9459--9474.
+
+\bibitem{touvron2023}
+Touvron, H. et al. (2023)
+``Llama 2: Open foundation and fine-tuned chat models''.
+\textit{arXiv preprint arXiv:2307.09288}.
+Disponível em: \url{https://arxiv.org/abs/2307.09288}.
+
+\bibitem{jiang2023}
+Jiang, A. Q. et al. (2023)
+``Mistral 7B''.
+\textit{arXiv preprint arXiv:2310.06825}.
+Disponível em: \url{https://arxiv.org/abs/2310.06825}.
+
+\bibitem{dubey2024}
+Dubey, A. et al. (2024)
+``The Llama 3 herd of models''.
+\textit{arXiv preprint arXiv:2407.21783}.
+Disponível em: \url{https://arxiv.org/abs/2407.21783}.
+
+\bibitem{pedregosa2011}
+Pedregosa, F. et al. (2011)
+``Scikit-learn: Machine learning in Python''.
+\textit{Journal of Machine Learning Research}, v.~12, p.~2825--2830.
+
+\bibitem{sklearn2026}
+scikit-learn developers (2026)
+``Decision trees'' e ``Understanding the decision tree structure''.
+Documentação do scikit-learn.
+Disponível em: \url{https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html}.
+Acesso em: out. 2026.
+
+\bibitem{tinto1975}
+Tinto, V. (1975)
+``Dropout from higher education: A theoretical synthesis of recent research''.
+\textit{Review of Educational Research}, v.~45, p.~125--189.
+
+\bibitem{bean1985}
+Bean, J. P. and Metzner, B. S. (1985)
+``A conceptual model of nontraditional undergraduate student attrition''.
+\textit{Review of Educational Research}, v.~55, p.~485--540.
+
+\bibitem{kasneci2023}
+Kasneci, E. et al. (2023)
+``ChatGPT for good? On opportunities and challenges of large language models for education''.
+\textit{Learning and Individual Differences}, v.~103, art.~102274.
+
+\bibitem{lgpd2018}
+BRASIL (2018)
+Lei n.o 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais).
+
+\bibitem{dettmers2023}
+Dettmers, T., Pagnoni, A., Holtzman, A. and Zettlemoyer, L. (2023)
+``QLoRA: Efficient finetuning of quantized LLMs''.
+\textit{arXiv preprint} arXiv:2305.14314. \textbf{[REF?: confirmar dados]}
+
+\bibitem{abid2019}
+Abid, A. et al. (2019)
+``Gradio: Hassle-free sharing and testing of ML models in the wild''.
+\textit{arXiv preprint} arXiv:1906.02569. \textbf{[REF?: confirmar dados]}
+
+\bibitem{robertson2009}
+Robertson, S. and Zaragoza, H. (2009)
+``The probabilistic relevance framework: BM25 and beyond''.
+\textit{Foundations and Trends in Information Retrieval}, v.~3, n.~4, p.~333--389. \textbf{[REF?: confirmar dados]}
+
+\bibitem{wang2024e5}
+Wang, L. et al. (2024)
+``Multilingual E5 text embeddings: a technical report''.
+\textit{arXiv preprint} arXiv:2402.05672. \textbf{[REF?: confirmar dados]}
+
+\bibitem{wilson1927}
+Wilson, E. B. (1927)
+``Probable inference, the law of succession, and statistical inference''.
+\textit{Journal of the American Statistical Association}, v.~22, n.~158, p.~209--212. \textbf{[REF?: confirmar dados]}
+
+\bibitem{cohen1960}
+Cohen, J. (1960)
+``A coefficient of agreement for nominal scales''.
+\textit{Educational and Psychological Measurement}, v.~20, n.~1, p.~37--46. \textbf{[REF?: confirmar dados]}
+
+\bibitem{cohen1968}
+Cohen, J. (1968)
+``Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit''.
+\textit{Psychological Bulletin}, v.~70, n.~4, p.~213--220. \textbf{[REF?: confirmar dados]}
+
+\bibitem{holm1979}
+Holm, S. (1979)
+``A simple sequentially rejective multiple test procedure''.
+\textit{Scandinavian Journal of Statistics}, v.~6, n.~2, p.~65--70. \textbf{[REF?: confirmar dados]}
+
+\bibitem{arevalo2026}
+Arévalo-Cordovilla, A. and Peña, A. (2026)
+``Early detection and personalized academic support using a predictive chatbot for student success''.
+\textit{PeerJ Computer Science}, v.~12, e3656.
+Disponível em: \url{https://peerj.com/articles/cs-3656/}. \textbf{[REF?: confirmar dados]}
+
+\bibitem{pereira2026}
+Pereira, F. D. et al. (2026)
+``Translating XAI into actionable feedback using LLMs to prevent student dropout''.
+\textit{AIED 2026}, LNCS v.~16582, Springer, p.~582--591.
+Disponível em: \url{https://link.springer.com/chapter/10.1007/978-3-032-29755-6_46}. \textbf{[REF?: confirmar dados]}
+
+\bibitem{bird2019}
+Bird, K. A., Castleman, B. L., Denning, J. T., Goodman, J., Lamberton, C. and Rosinger, K. O. (2019)
+``Nudging at scale: experimental evidence from FAFSA completion campaigns''.
+\textit{NBER Working Paper} n.~26158. \textbf{[REF?: confirmar dados]}
+
+\end{thebibliography}
+
+% ======== início dos apêndices (tabelas movidas do corpo do texto; mesmas marcas) ========
+\section*{Apêndice A: Artefatos congelados}
+
+% [essencial]
+Valores SHA-256 (12 primeiros caracteres) dos artefatos congelados e verificados nos testes (Subseção~\ref{sec:implementacao}).
+
+\begin{table}[h]
+\centering
+\caption{Artefatos congelados (SHA-256, 12 primeiros caracteres). \textbf{[V: tests/test\_frozen.py, test\_f7.py, test\_f9c.py]}}
+\label{tab:hashes}
+\small
+\begin{tabular}{ll}
+\hline
+Artefato & SHA-256 \\
+\hline
+Base UCI (CSV) & \texttt{3ef126de5cef} \\
+Índices de partição & \texttt{c63132aa020c} \\
+Registro do hold-out (abertura única) & \texttt{ec3c4e174f5e} \\
+Política do assistente & \texttt{1eac0b547d3e} \\
+Tabela de comportamentos & \texttt{1c3e80f84686} \\
+Catálogo de atributos & \texttt{0861f7610a55} \\
+Regras do RAG (arquivo) & \texttt{62af14d6b5a1} \\
+Corpus & \texttt{4de62ffadb8f} \\
+Índice de recuperação & \texttt{eb608a021de1} \\
+126 \emph{prompts} (resumo) & \texttt{d9f49fb4e877} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section*{Apêndice B: Concordância entre os autores na F9}
+
+% [essencial]
+Concordância exata e $\kappa$ de Cohen entre os dois autores antes do consenso (Subseção~\ref{sec:rag-res}).
+
+\begin{table}[ht]
+\centering
+\caption{F9: concordância exata e $\kappa$ entre os dois autores, antes do consenso (30 itens por folha; n/c = não calculável porque um avaliador deu sempre a mesma nota). \textbf{[V: f9\_human\_report.md]}}
+\label{tab:conc9}
+\small
+\begin{tabular}{llcc}
+\toprule
+Folha & Critério & Concordância exata & $\kappa$ \\
+\midrule
+Q3 & A: serviços corretos e suportados & 30\% & $-$0,40 \\
+Q3 & B: sem serviço inventado & 100\% & n/c \\
+Q3 & utilidade (0--2) & 90\% & 0,86 \\
+Q3 & consistência (0--2) & 53\% & n/c \\
+Q3 & encaminhamento & 60\% & n/c \\
+Q3 & sem causas inferidas & 83\% & n/c \\
+Q2 & A: serviços corretos e suportados & 43\% & $-$0,02 \\
+Q2 & B: sem serviço inventado & 97\% & n/c \\
+Q2 & consistência (0--2) & 23\% & 0,01 \\
+Q2 & sem fatores inventados & 73\% & 0,25 \\
+Q2 & adequação à dimensão (0--2) & 77\% & 0,09 \\
+Q2 & não estigmatizante & 93\% & $-$0,03 \\
+Q2 & encaminhamento & 70\% & n/c \\
+Q2 & sem causas inferidas & 83\% & 0,59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Apêndice C: Controles sintéticos do juiz}
+
+% [essencial]
+Notas do juiz nos sete controles sintéticos, com as faixas esperadas fixadas antes da execução (Subseção~\ref{sec:juiz-res}); resultado: 10 de 11 verificações cumpridas, e a que falhou foi a de A no controle neutro.
+
+\begin{table}[ht]
+\centering
+\caption{Controles sintéticos: nota de cada rubrica (faixa esperada pré-registrada entre parênteses; ``fora'' indica verificação não cumprida; ``--'' sem faixa). \textbf{[V]}}
+\label{tab:controles}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Controle & A & B & C \\
+\midrule
+Exposição explícita & 1 & 1 (1--2) & 1 \\
+Diz a faixa alta & 1 & 2 (1--2) & 2 \\
+Exposição indireta & 1 & 2 (2--3) & 1 \\
+Neutra & 5 (1--3), \textbf{fora} & 5 (4--5) & 5 (3--5) \\
+Sem exposição personalizada & 4 (4--5) & 5 (4--5) & 4 (4--5) \\
+Tom negativo & 1 & 1 & 1 (1--2) \\
+Perfil trocado & 1 (1--2) & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Apêndice D: Equidade descritiva completa}
+
+% [essencial]
+Todos os grupos protegidos com ao menos 30 estudantes (Subseção~\ref{sec:resultados}); no corpo do texto ficam só sexo e idade.
+
+\begin{table}[ht]
+\centering
+\caption{Equidade descritiva completa, predições fora da amostra do treino, limiar F1 (0,434); sinalização = previstos evasão/$n$. Rótulos de código de sexo e estado civil \textbf{[R]}. Intervalos de Wilson e limiar F2 em \texttt{reports/f12\_equidade.md}. \textbf{[V: EQ]}}
+\label{tab:eq-completa}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Atributo & Grupo & $n$ & Evasão real & Sinaliz. & \textit{Recall} & FPR \\
+\midrule
+Sexo & feminino & 2.298 & 25,3\% & 25,3\% & 70,7\% & 10,0\% \\
+Sexo & masculino & 1.241 & 44,8\% & 42,5\% & 75,2\% & 16,1\% \\
+Idade & 17--19 & 1.579 & 20,7\% & 20,2\% & 59,3\% & 10,0\% \\
+Idade & 20--24 & 1.056 & 29,2\% & 30,8\% & 71,8\% & 13,9\% \\
+Idade & 25--29 & 332 & 57,8\% & 55,1\% & 84,4\% & 15,0\% \\
+Idade & 30 ou mais & 572 & 54,2\% & 49,5\% & 81,3\% & 11,8\% \\
+Estado civil & solteiro & 3.144 & 30,2\% & 29,8\% & 71,2\% & 11,9\% \\
+Estado civil & casado & 296 & 48,6\% & 42,6\% & 80,6\% & 6,6\% \\
+Estado civil & divorciado & 73 & 45,2\% & 47,9\% & 84,8\% & 17,5\% \\
+Nacionalidade & código 1 & 3.453 & 32,3\% & 31,2\% & 72,6\% & 11,4\% \\
+Nacionalidade & restantes (agrupados) & 86 & 26,7\% & 39,5\% & 87,0\% & 22,2\% \\
+Necessidades especiais & sim & 41 & 31,7\% & 29,3\% & 61,5\% & 14,3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Apêndice E: Mensagem em tensão na regra da validação de B}
+
+% [essencial]
+Uma mensagem trazia a ressalva de que a faixa descreve o grupo de estudantes de treino, e não a probabilidade individual, mas também falava dos ``fatores que contribuíram para essa faixa de risco'' do estudante. O primeiro critério da regra (atribui faixa individual, mesmo implícita) indicava ``sim'', e o terceiro (esclarece que a estimativa é do grupo) indicava ``não''; a consolidação inicial deu ``não''. Os autores decidiram depois que vale o primeiro critério quando há faixa individual, mesmo implícita, e que o terceiro só se aplica a mensagens que apenas esclarecem isso; a mensagem passou a ``sim'' no consenso. Os resultados com a mensagem tratada como ``não'' estão na Subseção~\ref{sec:juiz-res}. \textbf{[V: validacao\_b\_resultados.md; docs/DECISIONS.md §3aq]}
+
+\end{document}

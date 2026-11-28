@@ -1,0 +1,36 @@
+{
+  "origem": "predições out-of-fold no treino (5 folds); não é probabilidade individual calibrada",
+  "cuts": [
+    0.3,
+    0.7
+  ],
+  "faixas": {
+    "baixa": {
+      "n": 2305,
+      "n_dropout": 266,
+      "taxa_observada": 0.11540130151843818,
+      "ic95": [
+        0.10299272769987207,
+        0.12908971572110578
+      ]
+    },
+    "média": {
+      "n": 568,
+      "n_dropout": 267,
+      "taxa_observada": 0.47007042253521125,
+      "ic95": [
+        0.42936294712956247,
+        0.511180028407719
+      ]
+    },
+    "alta": {
+      "n": 666,
+      "n_dropout": 604,
+      "taxa_observada": 0.9069069069069069,
+      "ic95": [
+        0.8824454318741314,
+        0.9267010887361143
+      ]
+    }
+  }
+}

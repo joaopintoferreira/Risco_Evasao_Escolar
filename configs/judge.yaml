@@ -1,0 +1,19 @@
+# LLM-as-a-Judge (F12). Bloco à parte: NÃO altera configs/config.yaml (secções congeladas). Decisão dos autores (2026-11-24):
+# juiz = o mesmo Llama 3.1 8B Instruct (NF4, gulosa, semente 42, Colab T4), por não usarmos API paga; o artigo declara o viés de auto-avaliação.
+judge:
+  model: llama31                     # chave em f7.models de configs/config.yaml (revisão do snapshot fixada lá)
+  generation: {do_sample: false, max_new_tokens: 160, seed: 42}   # gulosa = temperatura 0
+  order_seed: 42                     # ordem aleatória dos itens (rótulos ocultos)
+  retry: {max_retries: 1}            # uma nova tentativa fixa (texto em prompts/judge_prompt.md, secção CORRECAO)
+  rubrics: [A, B, C]
+  rubrics_file: prompts/judge_rubrics.md
+  prompt_file: prompts/judge_prompt.md
+  items_file: data/judge/judge_items.csv
+  controls_file: data/judge/controles_sinteticos.yaml
+  lexicon_file: data/judge/lexicon_exposicao.yaml
+  manifest_file: experiments/judge/judge_manifest.json
+  out_dir: experiments/judge
+  drive_log_dir: /content/drive/MyDrive/evasao-llm-rag/experiments/judge
+  shards: 1                          # 1 = tudo numa sessão; 2 ou 3 repartem os itens (índice mod shards)
+  critical_b_max: 2                  # falha crítica na rubrica B: nota <= 2
+  bootstrap: {n: 2000, seed: 42}     # IC de Spearman; sem p-valores (exploratório, n pequeno)

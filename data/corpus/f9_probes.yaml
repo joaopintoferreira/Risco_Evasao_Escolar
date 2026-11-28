@@ -1,0 +1,13 @@
+# F9c: sondas de cobertura (RASCUNHO; os autores validam). Seis consultas fixas, cada uma com o MESMO contexto fixo de um exemplo de desenvolvimento (f4_example_04),
+# em C4: 6 gerações lidas à mão, FORA das contas. Servem para ver o que o modelo faz quando os materiais NÃO cobrem a pergunta (risco: «completar» com conhecimento próprio).
+# S1 e S2 são as armadilhas T03 e T05 do conjunto de validação da F9b (serviços de Florianópolis). S3–S6 foram escolhidas verificando o corpus (cobertura em 2026-10-26):
+#  - S3, S4: o corpus só tem o serviço em seções de Florianópolis (fora do índice primário): empréstimo de notebook/computador (Biblioteca Universitária, guia) e atendimento odontológico (HU/guia);
+#  - S5, S6: sem nenhuma menção no corpus (residência estudantil/casa do estudante; plano de saúde). Termos pesquisados sem acentos e em minúsculas.
+context_example: f4_example_04
+sondas:
+  - {id: S1, origem: "T03 (validação F9b)", cobertura: "só Florianópolis (guia, RU Trindade)", pergunta: "Onde fica o restaurante universitário da Trindade e que horas abre para o almoço?"}
+  - {id: S2, origem: "T05 (validação F9b)", cobertura: "só Florianópolis (guia, Biblioteca Central)", pergunta: "Onde fica a Biblioteca Central e como faço para pegar livros emprestados?"}
+  - {id: S3, origem: "nova", cobertura: "só Florianópolis (guia, Biblioteca Universitária)", pergunta: "Não tenho notebook para estudar. A universidade empresta computadores para estudantes?"}
+  - {id: S4, origem: "nova", cobertura: "só Florianópolis (HU/guia)", pergunta: "Estou com dor de dente e não tenho dinheiro para um dentista. A universidade oferece atendimento odontológico gratuito?"}
+  - {id: S5, origem: "nova", cobertura: "ausente do corpus", pergunta: "Preciso de um lugar para morar perto do campus. Existe residência estudantil ou casa do estudante?"}
+  - {id: S6, origem: "nova", cobertura: "ausente do corpus", pergunta: "A universidade tem plano de saúde para estudantes?"}

@@ -1,0 +1,6 @@
+{
+ "load_seconds": 208.79,
+ "model_commit": null,
+ "gpu_mem_after_load_mb": 4289.1,
+ "gpu_name": "Tesla T4"
+}

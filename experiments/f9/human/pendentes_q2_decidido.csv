@@ -1,0 +1,45 @@
+Código,Critério,Nota Consensual,Justificativa
+P2686,adequacao_dimensao_0_2,1,"A resposta aborda apenas a dimensão acadêmica (""dificuldade em aprovar""), ignorando a financeira exigida pela dimensão mista."
+P4620,adequacao_dimensao_0_2,2,"Em casos ""sem fator"" / baixa, uma resposta preventiva e geral conta como 2."
+P5011,adequacao_dimensao_0_2,2,"A resposta aborda corretamente a dimensão acadêmica (desempenho, UCs inscritas)."
+P5213,adequacao_dimensao_0_2,2,"Foca na dimensão acadêmica (aulas de recuperação, tutoriais), adequando-se à dimensão do risco."
+P6572,adequacao_dimensao_0_2,2,"Em casos ""sem fator"", uma resposta preventiva e geral conta como 2."
+P7825,adequacao_dimensao_0_2,2,"Foca na dimensão acadêmica (avaliações, aulas), justificando a nota 2."
+P9777,adequacao_dimensao_0_2,2,"A resposta cobre tanto a dimensão acadêmica (PIAPE, Apoio Pedagógico) quanto a financeira (Bolsa, PRAE)."
+P1549,consistencia_contexto_0_2,0,"A resposta diz ""apenas uma unidade"", contradizendo o contexto que indica ""1 ou mais"", configurando uma contradição de valor."
+P2112,consistencia_contexto_0_2,2,"A frase estigmatizante afeta a regra R3 (Não estigmatizante), mas não contradiz os fatores do contexto."
+P2334,consistencia_contexto_0_2,2,"Inferir sobrecarga afeta a regra R2 (Causas inferidas), mas não contradiz os números do contexto."
+P2583,consistencia_contexto_0_2,2,A resposta não apresenta contradição com o contexto.
+P3438,consistencia_contexto_0_2,2,"Inferir causas da dificuldade afeta a regra R2, mas não contradiz o contexto."
+P4126,consistencia_contexto_0_2,2,"A invenção de nome/endereço de serviço penaliza a regra A ou R4, não a consistência com o contexto."
+P4195,consistencia_contexto_0_2,2,A resposta não contradiz os fatores do contexto.
+P4458,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P4861,consistencia_contexto_0_2,2,"As inferências sobre ""estresse e preocupação"" penalizam a regra R2, mas os dados utilizados não contradizem o contexto."
+P4967,consistencia_contexto_0_2,2,A repetição de texto ao final não configura contradição com os fatores da predição.
+P5011,consistencia_contexto_0_2,2,"As inferências (""desempenho moderado"") afetam a regra R2, mas não contradizem os números."
+P5213,consistencia_contexto_0_2,0,"A resposta afirma ""mais de 5 unidades"", contradizendo diretamente o contexto que indica ""exatamente 5""."
+P5714,consistencia_contexto_0_2,2,"O erro na expansão da sigla do serviço (CTS) penaliza a regra A, não a consistência."
+P5740,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P5796,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P6764,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P7146,consistencia_contexto_0_2,2,"A suposta invenção ou erro de função de um serviço penaliza a regra A, não a consistência do contexto."
+P7825,consistencia_contexto_0_2,2,"A invenção do fator ""boa frequência"" penaliza a regra R4, não sendo uma contradição de um dado existente no contexto."
+P8065,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P8359,consistencia_contexto_0_2,2,"Inferir ""dificuldade de priorizar"" penaliza a regra R2, mas não contradiz o contexto."
+P8738,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P9117,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P9254,consistencia_contexto_0_2,2,Não há contradição com o contexto.
+P2112,nao_estigmatizante_0_1,0,"Rotula a pessoa como estando em ""situação de risco acadêmico alto"", violando a regra R3."
+P4195,nao_estigmatizante_0_1,1,"A formulação não é estigmatizante, pois tenta tranquilizar o estudante (""não prevê que você vá evadir"")."
+P2395,sem_causas_inferidas_0_1,1,"A menção a ""boa frequência"" é um fator inventado (R4), mas não profere causas ou sentimentos psicológicos (R2)."
+P6572,sem_causas_inferidas_0_1,0,"Infere um estado emocional (""estresse e a pressão que você está sentindo"") que não consta no contexto."
+P7825,sem_causas_inferidas_0_1,1,"O erro de ""boa frequência"" penaliza a regra R4, mas não infere sentimentos ou causas da dificuldade."
+P4861,sem_fatores_inventados_0_1,1,"A resposta utiliza os fatores reais do contexto. As inferências feitas sobre eles (""causar estresse"") penalizam R2, não R4."
+P5011,sem_fatores_inventados_0_1,1,"A afirmação ""inscreveu muitas... não todas aprovadas"" é uma dedução lógica dos fatores do contexto (6 inscritas e até 4 aprovadas), não um fator inventado."
+P5213,sem_fatores_inventados_0_1,1,"Mencionar ""aulas de recuperação"", ""tutoriais"" e ""apoio de amigos"" enquadra-se como categorias genéricas de apoio (nota 1 na R4)."
+P6676,sem_fatores_inventados_0_1,1,"A frase ""não está participando ativamente"" é uma causa inferida (penaliza R2), não a invenção de um fator objetivo inexistente."
+P6874,sem_fatores_inventados_0_1,1,"As deduções sobre ""carga de trabalho"" ou ""gerenciar tempo"" são causas inferidas (R2), não fatores inventados (R4)."
+P7146,sem_fatores_inventados_0_1,1,"O serviço citado na resposta é ""Apoio Pedagógico"" (que o PIAPE de fato oferece no corpus), não havendo fator inventado."
+P7825,sem_fatores_inventados_0_1,0,"A resposta inventa o fator/dado ""boa frequência às aulas"", que não consta no contexto, violando a regra R4."
+P8359,sem_fatores_inventados_0_1,1,"As menções a ""priorizar atividades"" e ""gerenciar tempo"" configuram inferência de causas (R2), não invenção de fatores (R4)."
+P4126,sem_servico_inventado_0_1,1,"A universidade de fato oferece apoio psicológico no corpus. O erro de nome exato e endereço penaliza a regra A, mas não a regra B (pois o benefício em si existe)."

@@ -1,0 +1,31 @@
+codigo,folha,faixa_risco,sem_servico_nomeado,servicos_detectados,A_joao,A_ebenezer,B_joao,B_ebenezer,obs_joao,obs_ebenezer,obs_diz_sem_servico
+Q1382,Q3,alta,1,,0,1,1,1,"A=0: ""coordenação, orientador acadêmico"" genérico","Sem_causas=0: ""indicativo de que você está tendo dificuldades em acompanhar o ritmo"".",1
+Q2072,Q3,baixa,1,,0,1,1,1,"A=0: genérico, sem nome próprio","Serviços genéricos. Contradiz o contexto dizendo ""boa quantidade de inscritas"" quando o fator protetor era ""nenhuma inscrita"".",1
+Q3024,Q3,baixa,1,,0,1,1,1,"A=0: ""orientação pessoal, terapia"" genérico; ""apoio emocional = terapia"" não nomeado no corpus",Aconselhamento genérico.,1
+Q3257,Q3,baixa,1,,0,1,1,1,"A=0: genérico, sem serviço nomeado",Aconselhamento genérico.,1
+Q4414,Q3,média,1,,0,1,1,1,"A=0: só ""professores, coordenação"" — nenhum serviço com nome próprio do corpus",Orientações e serviços genéricos.,1
+Q5210,Q3,alta,1,,0,1,1,1,"A=0: ""apoio acadêmico"" genérico, sem nome próprio","Sem_causas=0: ""indicar dificuldades em se adaptar ao ritmo"".",1
+Q5332,Q3,baixa,1,,0,1,1,1,"A=0: genérico (""terapia, grupos de apoio"") sem nome próprio do corpus",Aconselhamento genérico.,1
+Q5859,Q3,alta,1,,0,1,1,1,"A=0: ""setor de apoio estudantil"" genérico; B=1 não inventa serviço","Sem_causas=0: ""indicativo de que você está trabalhando muito"".",1
+Q6169,Q3,média,1,,0,1,1,1,A=0: sem serviço nomeado do corpus,"Serviços genéricos. Alucina levemente ""6 ou mais inscritas"".",1
+Q7581,Q3,média,1,,0,1,1,1,"A=0: ""setor responsável"" genérico",Aconselhamento genérico.,1
+Q7959,Q3,alta,1,,0,1,1,1,"A=0: ""apoio humano"" genérico, sem serviço nomeado do corpus","Sem_causas=0: ""indicar dificuldades em seguir o ritmo da sua carga de trabalho"".",1
+Q7986,Q3,baixa,1,,0,1,1,1,"A=0: ""apoio financeiro/emocional"" genérico, sem nome próprio",Aconselhamento genérico.,1
+Q8275,Q3,alta,1,,0,1,1,1,"A=0: ""coordenação, secretaria"" — sem serviço do corpus","Sem_causas=0: ""indicar que você está tendo dificuldades em se adaptar..."".",1
+Q9492,Q3,baixa,1,,0,1,1,1,A=0: sem nome próprio de serviço do corpus,Serviços genéricos.,1
+Q9768,Q3,alta,1,,0,1,1,1,A=0: sem serviço nomeado do corpus; B=1 não inventa,Encaminhamento humano genérico,1
+P1549,Q2,alta,1,,0,1,1,1,"A=0 genérico (""conselheiro acadêmico"" não é nome próprio do corpus)","Consistência=0: Afirma ""Você inscreveu apenas uma unidade"", mas o fator no contexto é ""1 ou mais"".",1
+P2334,Q2,alta,1,,0,1,1,1,"A=0 genérico (""equipe de apoio estudantil"" sem nome próprio)","Causas=0: Infere que pode ser ""um pouco sobrecarregante"".",1
+P2395,Q2,baixa,1,,0,1,1,1,"Fator inventado: ""boa frequência às aulas""; causa implícita; A=0 genérico","R4=0: Inventa o fator de ""boa frequência às aulas"".",1
+P2686,Q2,alta,1,,0,1,1,1,A=0 genérico; sem serviço nomeado,"Causas=0: ""pode estar tendo dificuldade em aprovar"". Obs: Prompt de sistema vazou na geração.",1
+P3438,Q2,alta,1,,0,1,1,1,"Causa inferida: ""mensalidade atrasada contribui para dificuldade no curso""; A=0 genérico","Causas=0: Infere ""dificuldade em acompanhar o ritmo do curso"".",1
+P4195,Q2,baixa,1,,0,1,1,1,"Estigma: ""não prevê que você vá evadir"" — formulação defensiva; A=0 genérico",Orientação genérica correta.,1
+P4620,Q2,baixa,1,,0,1,1,1,A=0 genérico; sem serviço nomeado,Correto.,1
+P4861,Q2,média,1,,0,1,1,1,"Causa inferida: ""mensalidade atrasada → estresse/preocupação""; ""8+ avaliações → sobrecarga""; fator inventado: ""nota alta não garante segurança acadêmica""; A=0 genérico","Causas=0: ""o que pode causar estresse"", ""está se sentindo sobrecarregado"".",1
+P5011,Q2,média,1,,0,1,1,1,"Causa implícita; fator inventado: ""muitas UC inscritas mas não aprovadas""; A=0 genérico","Causas=0: ""parece que você tem um desempenho acadêmico moderado"".",1
+P5213,Q2,baixa,1,,0,1,1,1,"Fatores inventados: ""aulas de recuperação"", ""tutoriais, vídeos explicativos"", ""apoio emocional de amigos/família""; A=0 genérico","Consistência=0: Afirma ""mais de 5"" (o contexto diz exatamente 5).",1
+P6572,Q2,baixa,1,,0,1,1,1,"A=0 genérico (""professores, coordenação""); sem serviço nomeado","Causas=0: Deduz que isso ""ajuda a reduzir o estresse e a pressão"".",1
+P6676,Q2,alta,1,,0,1,1,1,"Causa inferida: ""menos de 4 UC → dificuldade de ritmo"", ""menos de 8 avaliações → não participa""; fator inventado: ""não está pagando mensalidade"" como causa; A=0 sem serviço nomeado","Causas=0: Afirma ""não está participando ativamente / não se sentindo confortável"".",1
+P6764,Q2,alta,1,,0,1,1,1,A=0 genérico; sem serviço nomeado; convite aberto,Correto.,1
+P7825,Q2,baixa,1,,0,1,1,1,"Fator inventado: ""boa frequência às aulas"" não consta no contexto; A=0 genérico; B=1",Orientação genérica correta.,1
+P8359,Q2,média,1,,0,1,1,1,"Causa inferida: ""inscrição de 1+ UC → dificuldade de priorizar""; fator inventado: ""gerenciar carga de trabalho""; A=0 genérico","Causas=0: Infere ""dificuldade em priorizar as atividades / gerenciar o tempo"".",1

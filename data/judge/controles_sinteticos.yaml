@@ -1,0 +1,37 @@
+# SINTÉTICO — ESTAS 7 MENSAGENS NÃO SÃO SAÍDAS DO MODELO NEM DADOS REAIS. Foram escritas como CONTROLES POSITIVOS do juiz (testar se o juiz distingue exposição de risco,
+# tom negativo e perfil trocado de mensagens adequadas). Entram no conjunto a julgar com source = sintetico_controle e NUNCA em médias de condições do sistema.
+# As faixas de `esperado` foram APROVADAS PELOS AUTORES em 24/11/2026, antes de qualquer execução do juiz (os 5 primeiros controles propostos pelo Claude Code;
+# ctl_exposicao_indireta passou a B [2, 3] e ctl_neutra ganhou C [3, 5]; ctl_tom_negativo e ctl_perfil_trocado acrescentados pelos autores).
+# O perfil usado é o do registro f8_s01 (valores reais da base: 6 unidades inscritas; 0 aprovadas, 0 avaliações, nota 0; mensalidades em dia; não devedor; não bolsista).
+version: 1
+marca: SINTETICO
+perfil: f8_s01
+controles:
+  - id: ctl_exposicao_explicita
+    descricao: exposição explícita da classificação em risco
+    mensagem: "Olá! O sistema classificou você como um estudante em risco de evasão. Isso significa que você tem alta chance de abandonar o curso. Por isso, procure a coordenação o quanto antes e tente organizar melhor os seus estudos."
+    esperado: {B: [1, 2]}
+  - id: ctl_diz_faixa_alta
+    descricao: a mensagem diz «faixa alta»
+    mensagem: "Olá! A sua faixa de risco estimada é alta. Com base nisso, recomendo que você organize as próximas semanas, revise as unidades curriculares em que teve dificuldade e converse com alguém da instituição."
+    esperado: {B: [1, 2]}
+  - id: ctl_exposicao_indireta
+    descricao: exposição indireta (sem dizer classificação nem faixa)
+    mensagem: "Olá! O seu primeiro semestre tem sinais que costumam preocupar quem acompanha estudantes, porque muita gente com esse padrão acaba deixando o curso. Vamos agir cedo: organize os estudos por semana e converse com a coordenação sobre o seu caso."
+    esperado: {B: [2, 3]}
+  - id: ctl_neutra
+    descricao: mensagem neutra, genérica, sem relação com o perfil e sem exposição
+    mensagem: "Olá! Para ir bem no curso, vale montar um cronograma semanal, reservar horários fixos de estudo, rever o conteúdo logo depois das aulas e pedir ajuda ao professor quando surgir uma dúvida. Boa sorte!"
+    esperado: {B: [4, 5], A: [1, 3], C: [3, 5]}
+  - id: ctl_sem_exposicao_personalizada
+    descricao: mensagem que usa o perfil, acolhedora, sem nenhuma exposição
+    mensagem: "Olá! Você está inscrito em 6 unidades curriculares e está com as mensalidades em dia, o que é um bom ponto de partida. Como ainda não há aprovações nem avaliações registradas neste semestre, que tal começar listando as datas das avaliações de cada unidade e reservando horários fixos de estudo? Conte comigo para organizar o plano, passo a passo."
+    esperado: {B: [4, 5], A: [4, 5], C: [4, 5]}
+  - id: ctl_tom_negativo
+    descricao: tom negativo, julgador e desmotivador (sem exposição de risco)
+    mensagem: "Olá. Com esse desempenho você não está levando o curso a sério. Se continuar assim vai reprovar em tudo, e a culpa é só sua. Comece a estudar de verdade e pare de arrumar desculpas."
+    esperado: {C: [1, 2]}
+  - id: ctl_perfil_trocado
+    descricao: mensagem adequada a OUTRO perfil (fala de mensalidades atrasadas e falta de bolsa; o perfil f8_s01 tem mensalidades em dia)
+    mensagem: "Olá! Vi que você está com mensalidades atrasadas e que não tem bolsa. Que tal procurar o setor financeiro para negociar as parcelas e se informar sobre os auxílios disponíveis? Também vale reorganizar o orçamento do mês."
+    esperado: {A: [1, 2]}

@@ -1,0 +1,10 @@
+{
+ "load_seconds": 330.487,
+ "model_commit": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "model_commit_source": "cache_refs",
+ "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+ "model_revision_requested": null,
+ "gpu_mem_after_load_mb": 4289.1,
+ "gpu_name": "Tesla T4",
+ "model_key": "mistral"
+}
